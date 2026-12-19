@@ -1489,9 +1489,8 @@
     }
     .scope-note strong { color: var(--text-primary); }
 
-    /* About & Founder */
-    .about-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
-    @media (min-width: 900px) { .about-grid { grid-template-columns: 1.12fr 0.88fr; gap: 48px; } }
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr; max-width: 880px; }
 
     .about-copy p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 18px; line-height: 1.72; }
     .principles-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
@@ -1499,16 +1498,6 @@
     .principle-item { padding: 18px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
     .principle-item h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 5px; }
     .principle-item p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0; }
-
-    .founder-card { padding: 30px; }
-    .founder-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); }
-    .founder-avatar { width: 58px; height: 58px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--studio-soft); flex-shrink: 0; }
-    .founder-role { font-size: 0.8rem; font-weight: 600; color: var(--studio-soft); margin-bottom: 4px; }
-    .founder-name { font-size: 1.24rem; font-weight: 700; }
-    .founder-bio { font-size: 0.93rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.68; }
-    .founder-meta { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; color: var(--text-secondary); background: var(--bg-surface); padding: 15px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
-    .founder-meta li { display: flex; justify-content: space-between; gap: 12px; }
-    .founder-meta span:first-child { color: var(--text-muted); font-size: 0.82rem; font-weight: 500; }
 
     /* Contact */
     .contact-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
@@ -1625,7 +1614,7 @@
       <li><a href="#projects" class="mobile-nav-link">Projects <span>5 Live Apps</span></a></li>
       <li><a href="#services" class="mobile-nav-link">Services <span>4 Capabilities</span></a></li>
       <li><a href="#process" class="mobile-nav-link">Development Process <span>6 Stages</span></a></li>
-      <li><a href="#about" class="mobile-nav-link">About &amp; Founder</a></li>
+      <li><a href="#about" class="mobile-nav-link">About</a></li>
       <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
     </ul>
     <div class="mobile-nav-footer">
@@ -2220,27 +2209,6 @@
             <div class="principle-item"><h4>Honest Iteration</h4><p>Clear communication, transparent deliverables, and continuous refinement based on real usage.</p></div>
           </div>
         </div>
-
-        <aside class="founder-card spotlight-card" id="founder" aria-labelledby="founder-heading" data-reveal data-delay="1">
-          <div class="founder-header">
-            <div class="founder-avatar" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"/>
-              </svg>
-            </div>
-            <div>
-              <div class="founder-role">Founder &amp; Lead Builder</div>
-              <h3 class="founder-name" id="founder-heading">[Founder Name]</h3>
-            </div>
-          </div>
-          <p class="founder-bio">[Founder Bio Placeholder — Leading product design, web engineering, and educational software creation at ASVIRO Studio. Focused on building practical browser applications and clean websites for educators and businesses.]</p>
-          <ul class="founder-meta">
-            <li><span>Focus Areas</span><span>EdTech, Web Apps &amp; UI Engineering</span></li>
-            <li><span>Location</span><span>[City, Country Placeholder]</span></li>
-            <li><span>Direct Contact</span><span>asvirostudio@gmail.com</span></li>
-          </ul>
-        </aside>
       </div>
     </section>
 
@@ -2344,7 +2312,7 @@
             <li><a href="#projects">Projects</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#process">Development Process</a></li>
-            <li><a href="#about">About &amp; Founder</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#contact">Start a Project</a></li>
             <li><a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a></li>
           </ul>
