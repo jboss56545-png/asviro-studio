@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASVIRO Studio — Ideas into Intelligent Experiences | Software & Digital Product Studio</title>
+  <title>ASVIRO Studio — Ideas into Intelligent Experiences | Software &amp; Digital Product Studio</title>
   <meta name="description" content="ASVIRO Studio designs and builds intelligent educational platforms, computer-based testing systems, interactive STEM simulations, productivity tools, and custom business websites.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#060B16">
   <link rel="canonical" href="https://asviro-studio.vercel.app/">
 
-  <!-- Open Graph / Social Metadata -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASVIRO Studio">
   <meta property="og:title" content="ASVIRO Studio — Build Smarter. Create Better.">
@@ -17,22 +16,18 @@
   <meta property="og:url" content="https://asviro-studio.vercel.app/">
   <meta property="og:image" content="https://asviro-studio.vercel.app/logo.png">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ASVIRO Studio — Build Smarter. Create Better.">
   <meta name="twitter:description" content="AI-powered educational platforms, interactive browser simulations, productivity apps, and custom web engineering.">
   <meta name="twitter:image" content="https://asviro-studio.vercel.app/logo.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="alternate icon" type="image/png" href="/logo.png">
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Structured Data (Schema.org JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,59 +40,14 @@
         "logo": "https://asviro-studio.vercel.app/logo.svg",
         "slogan": "Ideas into Intelligent Experiences.",
         "description": "Independent software and digital product studio building AI-assisted educational tools, computer-based examination platforms, interactive STEM simulations, productivity applications, and custom business websites.",
-        "email": "asvirostudio@gmail.com",
-        "knowsAbout": [
-          "AI Product Development",
-          "Educational Technology",
-          "Computer-Based Testing Systems",
-          "Interactive Web Applications",
-          "Business Website Development"
-        ]
+        "email": "asvirostudio@gmail.com"
       },
       {
         "@type": "WebSite",
         "@id": "https://asviro-studio.vercel.app/#website",
         "url": "https://asviro-studio.vercel.app/",
         "name": "ASVIRO Studio",
-        "publisher": {
-          "@id": "https://asviro-studio.vercel.app/#organization"
-        }
-      },
-      {
-        "@type": "ItemList",
-        "name": "ASVIRO Studio Digital Products",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "ASVIRO CBT Test Studio",
-            "url": "https://asviro-studio.vercel.app/cbt/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "ASVIRO Practical Lab",
-            "url": "https://asviro-studio.vercel.app/practical-lab/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "HabitTracker Pro",
-            "url": "https://asviro-studio.vercel.app/habit-tracker/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Ekagrata Focus System",
-            "url": "https://asviro-studio.vercel.app/ekagrata/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "Winter Arc",
-            "url": "https://asviro-studio.vercel.app/winter-arc/"
-          }
-        ]
+        "publisher": { "@id": "https://asviro-studio.vercel.app/#organization" }
       }
     ]
   }
@@ -133,11 +83,7 @@
       --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -147,7 +93,6 @@
       font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
@@ -158,31 +103,12 @@
       overflow-x: hidden;
     }
 
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent-cyan);
-      outline-offset: 3px;
-    }
+    :focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
 
     .skip-link {
       position: fixed;
@@ -195,12 +121,8 @@
       border-radius: var(--radius-sm);
       font-weight: 600;
       font-size: 0.875rem;
-      transition: top var(--transition);
     }
-
-    .skip-link:focus {
-      top: 16px;
-    }
+    .skip-link:focus { top: 16px; }
 
     .container {
       width: 100%;
@@ -208,20 +130,14 @@
       margin: 0 auto;
       padding: 0 20px;
     }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
 
-    @media (min-width: 768px) {
-      .container {
-        padding: 0 32px;
-      }
-    }
-
-    /* Header & Navigation */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
       height: var(--header-height);
-      background: rgba(6, 11, 22, 0.88);
+      background: rgba(6, 11, 22, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -246,18 +162,8 @@
       color: var(--text-primary);
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
+    .brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text { display: flex; align-items: baseline; gap: 6px; }
     .brand-sub {
       font-family: var(--font-mono);
       font-size: 0.6875rem;
@@ -267,17 +173,8 @@
       text-transform: uppercase;
     }
 
-    .nav-desktop {
-      display: none;
-      align-items: center;
-      gap: 28px;
-    }
-
-    @media (min-width: 880px) {
-      .nav-desktop {
-        display: flex;
-      }
-    }
+    .nav-desktop { display: none; align-items: center; gap: 28px; }
+    @media (min-width: 880px) { .nav-desktop { display: flex; } }
 
     .nav-link {
       font-size: 0.9rem;
@@ -286,17 +183,9 @@
       transition: color var(--transition);
       padding: 6px 2px;
     }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--text-primary); }
 
-    .nav-link:hover,
-    .nav-link:focus-visible {
-      color: var(--text-primary);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
 
     .btn {
       display: inline-flex;
@@ -309,7 +198,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: -0.01em;
-      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
       white-space: nowrap;
     }
 
@@ -318,38 +207,19 @@
       color: #FFFFFF;
       border: 1px solid rgba(59, 130, 246, 0.5);
     }
-
-    .btn-primary:hover {
-      background-color: var(--accent-blue-bright);
-      border-color: #60A5FA;
-    }
+    .btn-primary:hover { background-color: var(--accent-blue-bright); border-color: #60A5FA; }
 
     .btn-secondary {
       background-color: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
     }
+    .btn-secondary:hover { background-color: var(--bg-surface-hover); border-color: var(--border-accent); }
 
-    .btn-secondary:hover {
-      background-color: var(--bg-surface-hover);
-      border-color: var(--border-accent);
-    }
+    .btn-sm { min-height: 38px; padding: 8px 14px; font-size: 0.84rem; }
 
-    .btn-sm {
-      min-height: 38px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-    }
-
-    .header-cta {
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .header-cta {
-        display: inline-flex;
-      }
-    }
+    .header-cta { display: none; }
+    @media (min-width: 640px) { .header-cta { display: inline-flex; } }
 
     .mobile-menu-btn {
       display: inline-flex;
@@ -362,14 +232,8 @@
       background: var(--bg-elevated);
       color: var(--text-primary);
     }
+    @media (min-width: 880px) { .mobile-menu-btn { display: none; } }
 
-    @media (min-width: 880px) {
-      .mobile-menu-btn {
-        display: none;
-      }
-    }
-
-    /* Mobile Navigation Drawer */
     .mobile-nav {
       display: none;
       position: fixed;
@@ -382,18 +246,9 @@
       justify-content: space-between;
       overflow-y: auto;
     }
+    .mobile-nav.is-open { display: flex; }
 
-    .mobile-nav.is-open {
-      display: flex;
-    }
-
-    .mobile-nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .mobile-nav-link {
       display: flex;
       align-items: center;
@@ -405,30 +260,11 @@
       color: var(--text-primary);
       border-bottom: 1px solid var(--border-subtle);
     }
+    .mobile-nav-link:hover { background: var(--bg-surface); color: var(--accent-cyan); }
+    .mobile-nav-footer { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
 
-    .mobile-nav-link:hover {
-      background: var(--bg-surface);
-      color: var(--accent-cyan);
-    }
-
-    .mobile-nav-footer {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Section Foundations */
-    section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    @media (min-width: 900px) {
-      section {
-        padding: 96px 0;
-      }
-    }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border-subtle); }
+    @media (min-width: 900px) { section { padding: 96px 0; } }
 
     .eyebrow {
       display: inline-flex;
@@ -442,13 +278,7 @@
       color: var(--accent-cyan);
       margin-bottom: 14px;
     }
-
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--accent-cyan);
-    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-cyan); }
 
     h1, h2, h3, h4 {
       font-family: var(--font-display);
@@ -456,25 +286,11 @@
       letter-spacing: -0.025em;
       line-height: 1.16;
     }
+    h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; margin-bottom: 16px; }
 
-    h2 {
-      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
+    .section-header { max-width: 680px; margin-bottom: 48px; }
+    .section-lead { font-size: clamp(1rem, 1.4vw, 1.125rem); color: var(--text-secondary); line-height: 1.65; }
 
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 48px;
-    }
-
-    .section-lead {
-      font-size: clamp(1rem, 1.4vw, 1.125rem);
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* Hero Section */
     .hero {
       padding: 56px 0 72px;
       background-image:
@@ -482,45 +298,26 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
       background-size: 48px 48px;
     }
+    @media (min-width: 900px) { .hero { padding: 84px 0 96px; } }
 
-    @media (min-width: 900px) {
-      .hero {
-        padding: 84px 0 96px;
-      }
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    @media (min-width: 980px) {
-      .hero-grid {
-        grid-template-columns: 1.18fr 0.82fr;
-        gap: 56px;
-      }
-    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center; }
+    @media (min-width: 980px) { .hero-grid { grid-template-columns: 1.18fr 0.82fr; gap: 56px; } }
 
     .hero-tagline {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 6px 12px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       margin-bottom: 22px;
     }
-
-    .hero-tagline strong {
-      color: var(--accent-cyan);
-      font-weight: 500;
-    }
+    .hero-tagline strong { color: var(--accent-cyan); font-weight: 500; }
 
     .hero h1 {
       font-size: clamp(2.35rem, 5.2vw, 3.85rem);
@@ -538,12 +335,7 @@
       line-height: 1.65;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 40px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
 
     .hero-metrics {
       display: grid;
@@ -552,7 +344,6 @@
       padding-top: 28px;
       border-top: 1px solid var(--border-subtle);
     }
-
     .metric-item dt {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -561,15 +352,8 @@
       color: var(--text-muted);
       margin-bottom: 4px;
     }
+    .metric-item dd { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: var(--text-primary); }
 
-    .metric-item dd {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Hero Architectural Index Panel */
     .ecosystem-panel {
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
@@ -589,24 +373,10 @@
       color: var(--text-secondary);
     }
 
-    .panel-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--accent-cyan);
-    }
+    .panel-status { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-cyan); }
+    .status-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 
-    .status-pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--success);
-    }
-
-    .ecosystem-list {
-      list-style: none;
-    }
-
+    .ecosystem-list { list-style: none; }
     .ecosystem-row {
       display: flex;
       align-items: center;
@@ -616,37 +386,11 @@
       border-bottom: 1px solid var(--border-subtle);
       transition: background-color var(--transition);
     }
-
-    .ecosystem-row:last-child {
-      border-bottom: none;
-    }
-
-    .ecosystem-row:hover {
-      background: var(--bg-surface);
-    }
-
-    .eco-meta {
-      min-width: 0;
-    }
-
-    .eco-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .eco-sub {
-      font-size: 0.8125rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .ecosystem-row:last-child { border-bottom: none; }
+    .ecosystem-row:hover { background: var(--bg-surface); }
+    .eco-meta { min-width: 0; }
+    .eco-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+    .eco-sub { font-size: 0.8125rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .eco-route {
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -658,18 +402,8 @@
       flex-shrink: 0;
     }
 
-    /* Capabilities Section */
-    .capabilities-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 720px) {
-      .capabilities-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    .capabilities-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 720px) { .capabilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .capability-card {
       background: var(--bg-elevated);
@@ -682,19 +416,9 @@
       gap: 22px;
       transition: border-color var(--transition), background-color var(--transition);
     }
+    .capability-card:hover { border-color: var(--border-accent); background: var(--bg-surface); }
 
-    .capability-card:hover {
-      border-color: var(--border-accent);
-      background: var(--bg-surface);
-    }
-
-    .cap-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
+    .cap-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .cap-icon {
       width: 40px;
       height: 40px;
@@ -706,24 +430,9 @@
       align-items: center;
       justify-content: center;
     }
-
-    .cap-index {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .capability-card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .capability-card p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
-    }
+    .cap-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+    .capability-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+    .capability-card p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 18px; }
 
     .cap-list {
       list-style: none;
@@ -735,21 +444,8 @@
       font-size: 0.86rem;
       color: var(--text-secondary);
     }
-
-    .cap-list li {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .cap-list li::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 1px;
-      background: var(--accent-cyan);
-      flex-shrink: 0;
-    }
+    .cap-list li { display: flex; align-items: center; gap: 9px; }
+    .cap-list li::before { content: ""; width: 5px; height: 5px; border-radius: 1px; background: var(--accent-cyan); flex-shrink: 0; }
 
     .cap-action {
       align-self: flex-start;
@@ -761,19 +457,9 @@
       color: var(--accent-cyan);
       padding: 4px 0;
     }
+    .cap-action:hover { text-decoration: underline; }
 
-    .cap-action:hover {
-      text-decoration: underline;
-    }
-
-    /* Projects & Case Studies */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
     .filter-btn {
       min-height: 40px;
       padding: 8px 16px;
@@ -783,54 +469,26 @@
       color: var(--text-secondary);
       font-size: 0.86rem;
       font-weight: 500;
-      transition: all var(--transition);
     }
-
-    .filter-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
-
+    .filter-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
     .filter-btn[aria-pressed="true"] {
       background: var(--accent-blue-soft);
       border-color: var(--accent-blue-bright);
       color: var(--text-primary);
     }
 
-    .projects-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
+    .projects-stack { display: flex; flex-direction: column; gap: 28px; }
     .project-dossier {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: border-color var(--transition);
     }
+    .project-dossier[hidden] { display: none; }
 
-    .project-dossier:hover {
-      border-color: var(--border-strong);
-    }
+    .dossier-grid { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 920px) { .dossier-grid { grid-template-columns: 0.88fr 1.12fr; } }
 
-    .project-dossier[hidden] {
-      display: none;
-    }
-
-    .dossier-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    @media (min-width: 920px) {
-      .dossier-grid {
-        grid-template-columns: 0.88fr 1.12fr;
-      }
-    }
-
-    /* Architectural Interface Preview (Clearly Labeled Placeholder) */
     .dossier-preview {
       background: #080E1C;
       border-bottom: 1px solid var(--border-subtle);
@@ -840,13 +498,8 @@
       justify-content: space-between;
       gap: 16px;
     }
-
     @media (min-width: 920px) {
-      .dossier-preview {
-        border-bottom: none;
-        border-right: 1px solid var(--border-subtle);
-        padding: 26px;
-      }
+      .dossier-preview { border-bottom: none; border-right: 1px solid var(--border-subtle); padding: 26px; }
     }
 
     .preview-header {
@@ -858,7 +511,6 @@
       font-size: 0.7rem;
       color: var(--text-muted);
     }
-
     .preview-badge {
       padding: 3px 8px;
       border-radius: 4px;
@@ -876,7 +528,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .wf-top {
       display: flex;
       align-items: center;
@@ -887,17 +538,12 @@
       font-size: 0.72rem;
       color: var(--accent-cyan);
     }
-
-    .wf-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .wf-rows { display: flex; flex-direction: column; gap: 8px; }
     .wf-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 8px 10px;
       border-radius: 5px;
       background: var(--bg-surface);
@@ -905,7 +551,6 @@
       font-size: 0.78rem;
       color: var(--text-secondary);
     }
-
     .wf-pill {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -913,67 +558,19 @@
       border-radius: 4px;
       background: var(--accent-blue-soft);
       color: #93C5FD;
+      flex-shrink: 0;
     }
+    .preview-caption { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted); line-height: 1.45; }
 
-    .preview-caption {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
+    .dossier-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    @media (min-width: 920px) { .dossier-body { padding: 30px; } }
 
-    .dossier-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
+    .dossier-meta-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .category-tag { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+    .classification-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 2px 9px; border-radius: 999px; }
 
-    @media (min-width: 920px) {
-      .dossier-body {
-        padding: 30px;
-      }
-    }
-
-    .dossier-meta-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .category-tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--accent-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .classification-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .dossier-body h3 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .dossier-summary {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      margin-bottom: 18px;
-    }
+    .dossier-body h3 { font-size: 1.45rem; font-weight: 700; margin-bottom: 10px; }
+    .dossier-summary { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 18px; }
 
     .dossier-problem {
       background: var(--bg-surface);
@@ -984,371 +581,71 @@
       color: var(--text-secondary);
       margin-bottom: 18px;
     }
+    .dossier-problem strong { color: var(--text-primary); font-weight: 600; }
 
-    .dossier-problem strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
+    .feature-bullets { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 18px; }
+    @media (min-width: 600px) { .feature-bullets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .feature-bullets li { font-size: 0.86rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 8px; }
+    .feature-bullets li svg { width: 16px; height: 16px; color: var(--accent-cyan); flex-shrink: 0; margin-top: 3px; }
 
-    .feature-bullets {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .stack-list { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .stack-pill { font-family: var(--font-mono); font-size: 0.74rem; padding: 4px 10px; border-radius: 4px; background: var(--bg-base); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
 
-    @media (min-width: 600px) {
-      .feature-bullets {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    .dossier-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border-subtle); }
 
-    .feature-bullets li {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .process-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-    .feature-bullets li svg {
-      width: 16px;
-      height: 16px;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
+    .process-step { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 24px; }
+    .step-number { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; color: var(--accent-cyan); margin-bottom: 12px; display: block; }
+    .process-step h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 8px; }
+    .process-step p { font-size: 0.9rem; color: var(--text-secondary); }
 
-    .stack-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 22px;
-    }
+    .scope-note { margin-top: 28px; padding: 18px 20px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-size: 0.875rem; color: var(--text-secondary); }
+    .scope-note strong { color: var(--text-primary); }
 
-    .stack-pill {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+    @media (min-width: 900px) { .about-grid { grid-template-columns: 1.1fr 0.9fr; gap: 44px; } }
 
-    .dossier-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
-    }
+    .about-copy p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 18px; line-height: 1.7; }
+    .principles-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+    @media (min-width: 560px) { .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .principle-item { padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+    .principle-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+    .principle-item p { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0; }
 
-    /* Process Section */
-    .process-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+    .founder-card { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 28px; }
+    .founder-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); }
+    .founder-avatar { width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; color: var(--accent-cyan); flex-shrink: 0; }
+    .founder-role { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .founder-name { font-size: 1.2rem; font-weight: 700; }
+    .founder-bio { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.65; }
+    .founder-meta { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem; color: var(--text-secondary); background: var(--bg-surface); padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+    .founder-meta li { display: flex; justify-content: space-between; gap: 12px; }
+    .founder-meta span:first-child { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.76rem; }
 
-    @media (min-width: 640px) {
-      .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 0.85fr 1.15fr; gap: 48px; } }
 
-    @media (min-width: 1024px) {
-      .process-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
+    .direct-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 22px; margin-top: 24px; }
+    .direct-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .email-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .email-address { font-family: var(--font-mono); font-size: 0.92rem; word-break: break-all; }
 
-    .process-step {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 24px;
-    }
+    .contact-checklist { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); }
+    .contact-checklist li { display: flex; align-items: center; gap: 10px; }
+    .contact-checklist svg { width: 17px; height: 17px; color: var(--accent-cyan); flex-shrink: 0; }
 
-    .step-number {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--accent-cyan);
-      margin-bottom: 12px;
-      display: block;
-    }
+    .contact-form { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 640px) { .contact-form { padding: 32px; } }
 
-    .process-step h3 {
-      font-size: 1.125rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 600px) { .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .process-step p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .scope-note {
-      margin-top: 28px;
-      padding: 18px 20px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-    }
-
-    .scope-note strong {
-      color: var(--text-primary);
-    }
-
-    /* About & Founder Section */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    @media (min-width: 900px) {
-      .about-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 44px;
-      }
-    }
-
-    .about-copy p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 18px;
-      line-height: 1.7;
-    }
-
-    .principles-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    @media (min-width: 560px) {
-      .principles-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .principle-item {
-      padding: 16px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-    }
-
-    .principle-item h4 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--text-primary);
-    }
-
-    .principle-item p {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-bottom: 0;
-    }
-
-    /* Founder Card (Honest Placeholders) */
-    .founder-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-
-    .founder-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .founder-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-    }
-
-    .founder-role {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 4px;
-    }
-
-    .founder-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .founder-bio {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-      line-height: 1.65;
-    }
-
-    .founder-meta {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .founder-meta li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .founder-meta span:first-child {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-    }
-
-    /* Contact Section */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-
-    @media (min-width: 900px) {
-      .contact-grid {
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 48px;
-      }
-    }
-
-    .direct-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      margin-top: 24px;
-    }
-
-    .direct-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .email-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .email-address {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      word-break: break-all;
-    }
-
-    .contact-checklist {
-      list-style: none;
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-checklist li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .contact-checklist svg {
-      width: 17px;
-      height: 17px;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-    }
-
-    .contact-form {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .contact-form {
-        padding: 32px;
-      }
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 600px) {
-      .form-row-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field-group label {
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .field-group input,
-    .field-group select,
-    .field-group textarea {
+    .field-group { display: flex; flex-direction: column; gap: 7px; }
+    .field-group label { font-size: 0.86rem; font-weight: 500; }
+    .field-group input, .field-group select, .field-group textarea {
       width: 100%;
       background: var(--bg-base);
       border: 1px solid var(--border-strong);
@@ -1356,187 +653,1011 @@
       padding: 11px 14px;
       font-size: 0.94rem;
       color: var(--text-primary);
-      transition: border-color var(--transition);
     }
+    .field-group input:focus, .field-group select:focus, .field-group textarea:focus { outline: none; border-color: var(--accent-cyan); }
+    .field-group textarea { min-height: 132px; resize: vertical; }
 
-    .field-group input:focus,
-    .field-group select:focus,
-    .field-group textarea:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    .form-status { padding: 13px 15px; border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.5; display: none; }
+    .form-status.is-visible { display: block; }
+    .form-status.is-loading { background: var(--accent-blue-soft); border: 1px solid rgba(59, 130, 246, 0.35); color: #BFDBFE; }
+    .form-status.is-success { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #A7F3D0; }
+    .form-status.is-error { background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); color: #FECDD3; }
+    .form-status a { text-decoration: underline; font-weight: 600; }
+
+    .site-footer { padding: 56px 0 36px; background: #040811; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--border-subtle); }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; } }
+    .footer-tagline { margin-top: 14px; font-size: 0.9rem; color: var(--text-secondary); max-width: 36ch; }
+    .footer-heading { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: var(--text-muted); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(3, 7, 15, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog { width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 24px; }
+    @media (min-width: 640px) { .modal-dialog { padding: 32px; } }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 22px; }
+    .modal-close { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cs-section { margin-bottom: 20px; }
+    .cs-section h4 { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 6px; }
+    .cs-section p, .cs-section li { font-size: 0.93rem; color: var(--text-secondary); line-height: 1.65; }
+    .cs-section ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    .field-group textarea {
-      min-height: 132px;
-      resize: vertical;
-    }
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="ASVIRO Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#0F182D" stroke="#2563EB" stroke-width="1.5"/>
+          <path d="M18 7.5L27.5 27.5H23.2L21.1 22.8H14.9L12.8 27.5H8.5L18 7.5Z" fill="#F8FAFC"/>
+          <path d="M18 13.6L16.2 18.8H19.8L18 13.6Z" fill="#060B16"/>
+          <circle cx="27" cy="9" r="2.5" fill="#06B6D4"/>
+        </svg>
+        <span class="brand-text">
+          <span>ASVIRO</span>
+          <span class="brand-sub">Studio</span>
+        </span>
+      </a>
 
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
 
-    .form-status {
-      padding: 13px 15px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      display: none;
-    }
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Start a Project</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    .form-status.is-visible {
-      display: block;
-    }
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#projects" class="mobile-nav-link">Projects <span>05</span></a></li>
+      <li><a href="#services" class="mobile-nav-link">Services <span>04</span></a></li>
+      <li><a href="#process" class="mobile-nav-link">Development Process <span>06</span></a></li>
+      <li><a href="#about" class="mobile-nav-link">About &amp; Founder</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <a href="#contact" class="btn btn-primary">Start a Project</a>
+      <a href="mailto:asvirostudio@gmail.com" class="btn btn-secondary">asvirostudio@gmail.com</a>
+    </div>
+  </div>
 
-    .form-status.is-loading {
-      background: var(--accent-blue-soft);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #BFDBFE;
-    }
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tagline">
+            <span>ASVIRO STUDIO</span>
+            <span>/</span>
+            <strong>Ideas into Intelligent Experiences</strong>
+          </div>
+          <h1 id="hero-heading">Build Smarter. Create Better.</h1>
+          <p class="hero-description">
+            From intelligent educational platforms to custom web applications, we design and build practical digital solutions that solve real problems.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-secondary">Start a Project</a>
+          </div>
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Live Ecosystem</dt>
+              <dd>5 Deployed Apps</dd>
+            </div>
+            <div class="metric-item">
+              <dt>STEM Modules</dt>
+              <dd>95 Interactive Labs</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Engineering</dt>
+              <dd>Fast &amp; Accessible</dd>
+            </div>
+          </dl>
+        </div>
 
-    .form-status.is-success {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #A7F3D0;
-    }
+        <aside class="ecosystem-panel" aria-label="Live Product Ecosystem Directory">
+          <div class="panel-bar">
+            <span>PRODUCTION DEPLOYMENTS</span>
+            <span class="panel-status">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span>ALL ROUTES LIVE</span>
+            </span>
+          </div>
+          <ul class="ecosystem-list">
+            <li>
+              <a href="/cbt/" class="ecosystem-row">
+                <div class="eco-meta">
+                  <div class="eco-title">ASVIRO CBT Test Studio</div>
+                  <div class="eco-sub">Computer-based exam engine &amp; AI study coach</div>
+                </div>
+                <span class="eco-route">/cbt/</span>
+              </a>
+            </li>
+            <li>
+              <a href="/practical-lab/" class="ecosystem-row">
+                <div class="eco-meta">
+                  <div class="eco-title">ASVIRO Practical Lab</div>
+                  <div class="eco-sub">95 Physics, Chemistry, Biology &amp; Math labs</div>
+                </div>
+                <span class="eco-route">/practical-lab/</span>
+              </a>
+            </li>
+            <li>
+              <a href="/habit-tracker/" class="ecosystem-row">
+                <div class="eco-meta">
+                  <div class="eco-title">HabitTracker Pro</div>
+                  <div class="eco-sub">Daily priority execution &amp; streak reflection</div>
+                </div>
+                <span class="eco-route">/habit-tracker/</span>
+              </a>
+            </li>
+            <li>
+              <a href="/ekagrata/" class="ecosystem-row">
+                <div class="eco-meta">
+                  <div class="eco-title">Ekagrata Focus System</div>
+                  <div class="eco-sub">Distraction-free timer &amp; deep study blocks</div>
+                </div>
+                <span class="eco-route">/ekagrata/</span>
+              </a>
+            </li>
+            <li>
+              <a href="/winter-arc/" class="ecosystem-row">
+                <div class="eco-meta">
+                  <div class="eco-title">Winter Arc</div>
+                  <div class="eco-sub">Seasonal challenge quests &amp; milestone tracker</div>
+                </div>
+                <span class="eco-route">/winter-arc/</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
 
-    .form-status.is-error {
-      background: rgba(244, 63, 94, 0.12);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      color: #FECDD3;
-    }
+    <section id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Capabilities</div>
+          <h2 id="services-heading">Engineering Practical Software &amp; High-Clarity Web Experiences</h2>
+          <p class="section-lead">
+            Alongside our in-house digital products, ASVIRO Studio partners with educators, founders, and businesses to ship reliable software built for speed, usability, and real-world workflows.
+          </p>
+        </div>
 
-    .form-status a {
-      text-decoration: underline;
-      font-weight: 600;
-    }
+        <div class="capabilities-grid">
+          <article class="capability-card">
+            <div>
+              <div class="cap-top">
+                <div class="cap-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  </svg>
+                </div>
+                <span class="cap-index">01 / AI SYSTEMS</span>
+              </div>
+              <h3>AI Product Development</h3>
+              <p>Purpose-built AI integrations backed by strict server-side validation, rate limiting, and structured prompt pipelines—designed to assist users without exposing API keys.</p>
+              <ul class="cap-list">
+                <li>Domain-scoped AI study &amp; workflow assistants</li>
+                <li>Serverless API proxies with quota &amp; payload protection</li>
+                <li>Structured multi-turn context &amp; image analysis flows</li>
+              </ul>
+            </div>
+            <a href="#contact" class="cap-action" data-select-service="AI Product Development">Discuss AI Integration &rarr;</a>
+          </article>
 
-    /* Footer */
-    .site-footer {
-      padding: 56px 0 36px;
-      background: #040811;
-    }
+          <article class="capability-card">
+            <div>
+              <div class="cap-top">
+                <div class="cap-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </div>
+                <span class="cap-index">02 / EDTECH</span>
+              </div>
+              <h3>Educational Technology</h3>
+              <p>Interactive learning environments, computer-based examination engines, and browser-native science simulations engineered to run smoothly on student devices.</p>
+              <ul class="cap-list">
+                <li>Computer-based test (CBT) platforms &amp; instant scoring</li>
+                <li>Interactive canvas simulations for Physics, Chemistry &amp; Biology</li>
+                <li>Focused study timers and student accountability systems</li>
+              </ul>
+            </div>
+            <a href="#contact" class="cap-action" data-select-service="Educational Technology">Scope an EdTech Platform &rarr;</a>
+          </article>
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
+          <article class="capability-card">
+            <div>
+              <div class="cap-top">
+                <div class="cap-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M3 9h18M8 14h4M8 17h8"/>
+                  </svg>
+                </div>
+                <span class="cap-index">03 / WEB APPS</span>
+              </div>
+              <h3>Web Application Development</h3>
+              <p>Lightweight, responsive browser applications, trackers, and interactive utilities crafted with clean semantic architecture and offline-friendly persistence.</p>
+              <ul class="cap-list">
+                <li>Productivity, habit, and milestone tracking systems</li>
+                <li>Interactive frontend prototypes &amp; state-driven tools</li>
+                <li>Performance, accessibility, and security remediation</li>
+              </ul>
+            </div>
+            <a href="#contact" class="cap-action" data-select-service="Web Application Development">Plan a Web Application &rarr;</a>
+          </article>
 
-    @media (min-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1.4fr 1fr 1fr;
-        gap: 40px;
+          <article class="capability-card">
+            <div>
+              <div class="cap-top">
+                <div class="cap-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
+                  </svg>
+                </div>
+                <span class="cap-index">04 / COMMERCIAL WEB</span>
+              </div>
+              <h3>Business Website Development</h3>
+              <p>Clear, conversion-focused websites for coaching institutes, educators, startups, and local businesses—built with strong typography, technical SEO, and reliable contact backends.</p>
+              <ul class="cap-list">
+                <li>Institutional, coaching, and service company websites</li>
+                <li>Focused product &amp; program launch landing pages</li>
+                <li>Full-site UX, mobile responsiveness, and SEO upgrades</li>
+              </ul>
+            </div>
+            <a href="#contact" class="cap-action" data-select-service="Business Website Development">Build a Business Website &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Product Portfolio &amp; Case Studies</div>
+          <h2 id="projects-heading">Real Products Built &amp; Deployed in the ASVIRO Ecosystem</h2>
+          <p class="section-lead">
+            Every application below is an authentic in-house digital product live in this repository. Inspect the architectural case studies or launch any application directly in your browser.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Projects (5)</button>
+          <button type="button" class="filter-btn" data-filter="edtech" aria-pressed="false">Educational Technology (2)</button>
+          <button type="button" class="filter-btn" data-filter="productivity" aria-pressed="false">Productivity &amp; Focus (2)</button>
+          <button type="button" class="filter-btn" data-filter="behavioral" aria-pressed="false">Behavioral Systems (1)</button>
+        </div>
+
+        <div class="projects-stack" id="projects-list">
+          <article class="project-dossier" data-category="edtech">
+            <div class="dossier-grid">
+              <div class="dossier-preview">
+                <div class="preview-header">
+                  <span>SYSTEM 01 / /CBT/</span>
+                  <span class="preview-badge">Interface Architecture Preview</span>
+                </div>
+                <div class="wireframe-box" aria-hidden="true">
+                  <div class="wf-top"><span>ASVIRO CBT TEST STUDIO</span><span>EXAM ENGINE</span></div>
+                  <div class="wf-rows">
+                    <div class="wf-row"><span>Timed Mock Assessment Runner</span><span class="wf-pill">Question Palette</span></div>
+                    <div class="wf-row"><span>Custom Test &amp; Question Builder</span><span class="wf-pill">MCQ / Numeric</span></div>
+                    <div class="wf-row"><span>Automated Score &amp; Accuracy Breakdown</span><span class="wf-pill">Instant Result</span></div>
+                    <div class="wf-row"><span>Server-Protected AI Study Coach</span><span class="wf-pill">/api/ai-coach</span></div>
+                  </div>
+                </div>
+                <p class="preview-caption">Note: Schematic interface preview representing implemented modules. Launch live app to inspect actual UI.</p>
+              </div>
+
+              <div class="dossier-body">
+                <div>
+                  <div class="dossier-meta-top">
+                    <span class="category-tag">Educational Technology &amp; Assessment</span>
+                    <span class="classification-tag">In-House Product &bull; Live</span>
+                  </div>
+                  <h3>ASVIRO CBT Test Studio</h3>
+                  <p class="dossier-summary">A dedicated Computer-Based Test (CBT) and examination creation platform engineered for students, educators, and coaching institutes to build, take, and review timed competitive exams in the browser.</p>
+                  <div class="dossier-problem"><strong>Problem Addressed:</strong> Students preparing for computer-based entrance exams often lack realistic exam-hall navigation, timed section discipline, and immediate question-level feedback without heavy desktop software.</div>
+                  <ul class="feature-bullets">
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Timed exam interface with question status palette</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Custom test creation &amp; structured question sets</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Automated scoring &amp; post-test review</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>AI Coach endpoint for step-by-step concept help</span></li>
+                  </ul>
+                  <div class="stack-list">
+                    <span class="stack-pill">HTML5 / CSS3</span>
+                    <span class="stack-pill">Vanilla JavaScript</span>
+                    <span class="stack-pill">Vercel Serverless API</span>
+                    <span class="stack-pill">LocalStorage Persistence</span>
+                  </div>
+                </div>
+                <div class="dossier-actions">
+                  <a href="/cbt/" class="btn btn-primary btn-sm">Launch Live Demo &nearr;</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-case-study="cbt">Read Case Study</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-dossier" data-category="edtech">
+            <div class="dossier-grid">
+              <div class="dossier-preview">
+                <div class="preview-header">
+                  <span>SYSTEM 02 / /PRACTICAL-LAB/</span>
+                  <span class="preview-badge">Interface Architecture Preview</span>
+                </div>
+                <div class="wireframe-box" aria-hidden="true">
+                  <div class="wf-top"><span>ASVIRO PRACTICAL LAB</span><span>95 MODULES</span></div>
+                  <div class="wf-rows">
+                    <div class="wf-row"><span>Physics: Ohm&rsquo;s Law, Wheatstone, Biot-Savart</span><span class="wf-pill">27 Labs</span></div>
+                    <div class="wf-row"><span>Chemistry: Daniell Cell, Nernst, Kinetics</span><span class="wf-pill">28 Labs</span></div>
+                    <div class="wf-row"><span>Biology: Flower Dissection, HPG Axis, Genetics</span><span class="wf-pill">30 Labs</span></div>
+                    <div class="wf-row"><span>Mathematics: Derivatives, Riemann, Matrices</span><span class="wf-pill">10 Labs</span></div>
+                  </div>
+                </div>
+                <p class="preview-caption">Note: Schematic interface preview representing the 95 verified JavaScript experiment modules in /practical-lab/experiments/.</p>
+              </div>
+
+              <div class="dossier-body">
+                <div>
+                  <div class="dossier-meta-top">
+                    <span class="category-tag">Interactive STEM Simulation Platform</span>
+                    <span class="classification-tag">In-House Product &bull; Live</span>
+                  </div>
+                  <h3>ASVIRO Practical Lab</h3>
+                  <p class="dossier-summary">A modular virtual science and mathematics laboratory housing 95 interactive browser simulations across Senior Secondary Physics, Chemistry, Biology, and Calculus.</p>
+                  <div class="dossier-problem"><strong>Problem Addressed:</strong> Laboratory apparatus, circuit components, and biological dissections are difficult for students to visualize or practice repeatedly outside physical school labs.</div>
+                  <ul class="feature-bullets">
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>95 self-contained interactive JS experiment modules</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Real-time parameter sliders &amp; live graph plotting</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Covers Physics, Chemistry, Biology &amp; Mathematics</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Zero-install execution on mobile &amp; desktop browsers</span></li>
+                  </ul>
+                  <div class="stack-list">
+                    <span class="stack-pill">HTML5 Canvas / SVG</span>
+                    <span class="stack-pill">Modular ES6 JavaScript</span>
+                    <span class="stack-pill">95 Simulation Scripts</span>
+                    <span class="stack-pill">Responsive UI</span>
+                  </div>
+                </div>
+                <div class="dossier-actions">
+                  <a href="/practical-lab/" class="btn btn-primary btn-sm">Launch Virtual Lab &nearr;</a>
+                  <a href="/practical-lab/experiments/" class="btn btn-secondary btn-sm">Browse 95 Modules</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-case-study="practical-lab">Read Case Study</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-dossier" data-category="productivity">
+            <div class="dossier-grid">
+              <div class="dossier-preview">
+                <div class="preview-header">
+                  <span>SYSTEM 03 / /HABIT-TRACKER/</span>
+                  <span class="preview-badge">Interface Architecture Preview</span>
+                </div>
+                <div class="wireframe-box" aria-hidden="true">
+                  <div class="wf-top"><span>HABITTRACKER PRO</span><span>DAILY SYSTEM</span></div>
+                  <div class="wf-rows">
+                    <div class="wf-row"><span>Daily Priority &amp; Routine Checklist</span><span class="wf-pill">One-Tap Log</span></div>
+                    <div class="wf-row"><span>Consecutive Streak Counter</span><span class="wf-pill">Momentum</span></div>
+                    <div class="wf-row"><span>Completion History &amp; Reflection Notes</span><span class="wf-pill">Client Storage</span></div>
+                  </div>
+                </div>
+                <p class="preview-caption">Note: Schematic interface preview representing implemented habit tracking workflows. Launch live app to inspect actual UI.</p>
+              </div>
+
+              <div class="dossier-body">
+                <div>
+                  <div class="dossier-meta-top">
+                    <span class="category-tag">Personal Productivity &amp; Routine Tracking</span>
+                    <span class="classification-tag">In-House Product &bull; Live</span>
+                  </div>
+                  <h3>HabitTracker Pro</h3>
+                  <p class="dossier-summary">A focused personal operating system for defining daily priorities, maintaining habit streaks, and reviewing consistency over time without account friction or subscription lock-in.</p>
+                  <div class="dossier-problem"><strong>Problem Addressed:</strong> Complex productivity suites introduce setup overhead that discourages daily check-ins, causing users to abandon routine tracking within days.</div>
+                  <ul class="feature-bullets">
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Fast daily habit check-ins &amp; priority ordering</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Automated streak tracking &amp; visual consistency</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Structured daily progress reflection</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Instant local browser storage with zero latency</span></li>
+                  </ul>
+                  <div class="stack-list">
+                    <span class="stack-pill">Semantic HTML5</span>
+                    <span class="stack-pill">Modern CSS</span>
+                    <span class="stack-pill">Vanilla JavaScript</span>
+                    <span class="stack-pill">LocalStorage API</span>
+                  </div>
+                </div>
+                <div class="dossier-actions">
+                  <a href="/habit-tracker/" class="btn btn-primary btn-sm">Launch Live Demo &nearr;</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-case-study="habit-tracker">Read Case Study</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-dossier" data-category="productivity">
+            <div class="dossier-grid">
+              <div class="dossier-preview">
+                <div class="preview-header">
+                  <span>SYSTEM 04 / /EKAGRATA/</span>
+                  <span class="preview-badge">Interface Architecture Preview</span>
+                </div>
+                <div class="wireframe-box" aria-hidden="true">
+                  <div class="wf-top"><span>EKAGRATA FOCUS SYSTEM</span><span>DEEP WORK</span></div>
+                  <div class="wf-rows">
+                    <div class="wf-row"><span>Distraction-Free Session Timer</span><span class="wf-pill">Timed Blocks</span></div>
+                    <div class="wf-row"><span>Single-Task Session Intention Lock</span><span class="wf-pill">Focus Mode</span></div>
+                    <div class="wf-row"><span>Low-Glare Dark Study Interface</span><span class="wf-pill">Calm UI</span></div>
+                  </div>
+                </div>
+                <p class="preview-caption">Note: Schematic interface preview representing implemented focus workflows. Launch live app to inspect actual UI.</p>
+              </div>
+
+              <div class="dossier-body">
+                <div>
+                  <div class="dossier-meta-top">
+                    <span class="category-tag">Focus &amp; Deep Work Environment</span>
+                    <span class="classification-tag">In-House Product &bull; Live</span>
+                  </div>
+                  <h3>Ekagrata Focus System</h3>
+                  <p class="dossier-summary">Named after the Sanskrit principle of single-pointed concentration, Ekagrata provides a calm, distraction-free timer and intentional study block environment for students and builders.</p>
+                  <div class="dossier-problem"><strong>Problem Addressed:</strong> Cluttered timer apps filled with notifications, social feeds, and bright visual noise fracture attention during deep study or engineering sessions.</div>
+                  <ul class="feature-bullets">
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Precision countdown &amp; structured study intervals</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Intentional session goal definition</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Low-glare dark UI designed for long sessions</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Mobile &amp; desktop responsive controls</span></li>
+                  </ul>
+                  <div class="stack-list">
+                    <span class="stack-pill">HTML5</span>
+                    <span class="stack-pill">CSS Custom Properties</span>
+                    <span class="stack-pill">Vanilla JavaScript</span>
+                    <span class="stack-pill">Web Audio / Timer API</span>
+                  </div>
+                </div>
+                <div class="dossier-actions">
+                  <a href="/ekagrata/" class="btn btn-primary btn-sm">Launch Live Demo &nearr;</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-case-study="ekagrata">Read Case Study</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-dossier" data-category="behavioral">
+            <div class="dossier-grid">
+              <div class="dossier-preview">
+                <div class="preview-header">
+                  <span>SYSTEM 05 / /WINTER-ARC/</span>
+                  <span class="preview-badge">Interface Architecture Preview</span>
+                </div>
+                <div class="wireframe-box" aria-hidden="true">
+                  <div class="wf-top"><span>WINTER ARC</span><span>SEASONAL SPRINT</span></div>
+                  <div class="wf-rows">
+                    <div class="wf-row"><span>Daily Quests &amp; Discipline Checklist</span><span class="wf-pill">Daily Execution</span></div>
+                    <div class="wf-row"><span>Multi-Week Seasonal Milestones</span><span class="wf-pill">Checkpoints</span></div>
+                    <div class="wf-row"><span>Visual Arc Progression Tracker</span><span class="wf-pill">Progress View</span></div>
+                  </div>
+                </div>
+                <p class="preview-caption">Note: Schematic interface preview representing implemented seasonal challenge modules. Launch live app to inspect actual UI.</p>
+              </div>
+
+              <div class="dossier-body">
+                <div>
+                  <div class="dossier-meta-top">
+                    <span class="category-tag">Behavioral Challenge &amp; Milestone System</span>
+                    <span class="classification-tag">In-House Product &bull; Live</span>
+                  </div>
+                  <h3>Winter Arc</h3>
+                  <p class="dossier-summary">A structured seasonal accountability experience built around daily quests, milestone checkpoints, and visual progression across a dedicated multi-week self-improvement sprint.</p>
+                  <div class="dossier-problem"><strong>Problem Addressed:</strong> Open-ended long-term goals often stall without a bounded seasonal timeframe, concrete daily quests, and visible milestone feedback.</div>
+                  <ul class="feature-bullets">
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Structured daily quests &amp; habit rules</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Seasonal milestone tracking across the arc</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Visual completion feedback &amp; progress bars</span></li>
+                    <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Browser-persistent state with mobile-first layout</span></li>
+                  </ul>
+                  <div class="stack-list">
+                    <span class="stack-pill">HTML5</span>
+                    <span class="stack-pill">Responsive CSS</span>
+                    <span class="stack-pill">JavaScript State Engine</span>
+                    <span class="stack-pill">LocalStorage</span>
+                  </div>
+                </div>
+                <div class="dossier-actions">
+                  <a href="/winter-arc/" class="btn btn-primary btn-sm">Launch Live Demo &nearr;</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-case-study="winter-arc">Read Case Study</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Engineering Workflow</div>
+          <h2 id="process-heading">Six-Stage Delivery From Discovery to Production</h2>
+          <p class="section-lead">A structured, transparent software lifecycle designed so you always know what is being designed, built, tested, and deployed at every stage.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step"><span class="step-number">STAGE 01</span><h3>Discovery</h3><p>Review your goals, target audience, core workflows, reference links, and existing content to establish a realistic, high-impact scope.</p></div>
+          <div class="process-step"><span class="step-number">STAGE 02</span><h3>Planning</h3><p>Define page hierarchy, route architecture, data validation rules, API requirements, and clear deliverables before writing production code.</p></div>
+          <div class="process-step"><span class="step-number">STAGE 03</span><h3>Design</h3><p>Establish visual contrast, typography scales, accessible forms, and responsive mobile-first layouts tailored to your brand identity.</p></div>
+          <div class="process-step"><span class="step-number">STAGE 04</span><h3>Development</h3><p>Build clean, maintainable frontend interfaces and hardened serverless endpoints with environment-protected keys and zero unnecessary bloat.</p></div>
+          <div class="process-step"><span class="step-number">STAGE 05</span><h3>Testing</h3><p>Audit mobile and desktop viewports, keyboard navigation, form error handling, API rate limits, broken links, and SEO metadata.</p></div>
+          <div class="process-step"><span class="step-number">STAGE 06</span><h3>Deployment</h3><p>Configure GitHub and Vercel production pipelines, custom security headers, sitemaps, and complete source handover.</p></div>
+        </div>
+
+        <div class="scope-note">
+          <strong>Transparent Project Arrangements:</strong> Third-party domain registration, paid hosting tiers, external email/AI API subscriptions, and ongoing post-launch content maintenance are scoped transparently according to your project requirements.
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>About ASVIRO Studio</div>
+          <h2 id="about-heading">Useful Software Beats Decorative Noise</h2>
+          <p>ASVIRO Studio is an independent digital product and web engineering studio guided by a simple principle: <strong>Ideas into Intelligent Experiences</strong>.</p>
+          <p>Rather than shipping fragile templates or bloated interfaces, we focus on software that solves concrete problems—whether helping students practice computer-based exams, visualize 95 STEM laboratory experiments, maintain daily study focus, or represent a growing business online with clarity.</p>
+
+          <div class="principles-grid">
+            <div class="principle-item"><h4>Intentional Architecture</h4><p>Every route, component, and script exists to serve a verified user workflow.</p></div>
+            <div class="principle-item"><h4>Security &amp; Reliability</h4><p>Server-side input validation, rate limiting, and protected environment variables by default.</p></div>
+            <div class="principle-item"><h4>Mobile-First Precision</h4><p>Engineered to perform smoothly on Android devices, iPhones, tablets, and desktop monitors.</p></div>
+            <div class="principle-item"><h4>Honest Iteration</h4><p>Clear documentation, transparent deliverables, and continuous refinement based on real usage.</p></div>
+          </div>
+        </div>
+
+        <aside class="founder-card" id="founder" aria-labelledby="founder-heading">
+          <div class="founder-header">
+            <div class="founder-avatar" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="founder-role">Founder &amp; Lead Builder</div>
+              <h3 class="founder-name" id="founder-heading">[Founder Name]</h3>
+            </div>
+          </div>
+          <p class="founder-bio">[Founder Bio Placeholder — Leading product design, frontend engineering, and educational software architecture at ASVIRO Studio. Focused on building practical browser applications and clean websites for educators and businesses.]</p>
+          <ul class="founder-meta">
+            <li><span>FOCUS AREAS</span><span>EdTech, Web Apps &amp; UI Engineering</span></li>
+            <li><span>LOCATION</span><span>[City, Country Placeholder]</span></li>
+            <li><span>DIRECT CONTACT</span><span>asvirostudio@gmail.com</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Start a Project</div>
+          <h2 id="contact-heading">Tell Us What You Are Building</h2>
+          <p class="section-lead">Whether you need a custom business or coaching website, a focused landing page, an interactive web tool, or an audit of an existing site, share your goals below.</p>
+
+          <div class="direct-box">
+            <div class="direct-label">Direct Studio Email</div>
+            <div class="email-row">
+              <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">Copy Email</button>
+            </div>
+          </div>
+
+          <ul class="contact-checklist">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Direct delivery to ASVIRO Studio via validated backend API</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Clear scope, timeline, and architecture recommendation</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>No obligation—share an early idea or an existing URL</span></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="contact-name">Your Name *</label>
+              <input type="text" id="contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="e.g., Aarav Sharma">
+            </div>
+            <div class="field-group">
+              <label for="contact-email">Email Address *</label>
+              <input type="email" id="contact-email" name="email" required maxlength="160" autocomplete="email" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="contact-service">Project Type *</label>
+            <select id="contact-service" name="service" required>
+              <option value="Business Website Development">Business Website Development</option>
+              <option value="Educational Technology">Educational Technology Platform / Tool</option>
+              <option value="Web Application Development">Web Application Development</option>
+              <option value="AI Product Development">AI Product Development</option>
+              <option value="Website Audit & Redesign">Website Audit &amp; Redesign</option>
+              <option value="Product Feedback / Collaboration">Product Feedback / Collaboration</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="contact-message">Project Details &amp; Goals *</label>
+            <textarea id="contact-message" name="message" required minlength="15" maxlength="2500" placeholder="Describe what you want to build, your target users, any reference links, and your expected timeline..."></textarea>
+          </div>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="contact-website">Leave this field empty</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" id="contact-ts" name="_ts" value="">
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Project Enquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand" aria-label="ASVIRO Studio">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1" y="1" width="34" height="34" rx="8" fill="#0F182D" stroke="#2563EB" stroke-width="1.5"/>
+              <path d="M18 7.5L27.5 27.5H23.2L21.1 22.8H14.9L12.8 27.5H8.5L18 7.5Z" fill="#F8FAFC"/>
+              <path d="M18 13.6L16.2 18.8H19.8L18 13.6Z" fill="#060B16"/>
+              <circle cx="27" cy="9" r="2.5" fill="#06B6D4"/>
+            </svg>
+            <span class="brand-text">
+              <span>ASVIRO</span>
+              <span class="brand-sub">Studio</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Ideas into Intelligent Experiences. Independent software and digital product studio building educational platforms, productivity tools, and responsive websites.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Live Products</h3>
+          <ul class="footer-links">
+            <li><a href="/cbt/">ASVIRO CBT Test Studio</a></li>
+            <li><a href="/practical-lab/">ASVIRO Practical Lab</a></li>
+            <li><a href="/practical-lab/experiments/">STEM Experiments Directory (95)</a></li>
+            <li><a href="/habit-tracker/">HabitTracker Pro</a></li>
+            <li><a href="/ekagrata/">Ekagrata Focus System</a></li>
+            <li><a href="/winter-arc/">Winter Arc</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Studio</h3>
+          <ul class="footer-links">
+            <li><a href="#projects">Case Studies</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Development Process</a></li>
+            <li><a href="#about">About &amp; Founder</a></li>
+            <li><a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a></li>
+            <li><a href="https://github.com/jboss56545-png/asviro-studio" target="_blank" rel="noopener noreferrer">GitHub Repository &nearr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> ASVIRO Studio. All rights reserved.</span>
+        <span>Built with semantic HTML, CSS &amp; serverless architecture.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title" aria-hidden="true">
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <div class="category-tag" id="cs-modal-category">Category</div>
+          <h3 id="cs-modal-title">Project Case Study</h3>
+        </div>
+        <button type="button" class="modal-close" id="cs-modal-close" aria-label="Close case study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="cs-modal-body"></div>
+      <div class="dossier-actions" style="margin-top: 24px;">
+        <a href="#" id="cs-modal-live-link" class="btn btn-primary btn-sm">Launch Live Application &nearr;</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="cs-modal-done">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      var tsInput = document.getElementById('contact-ts');
+      if (tsInput) tsInput.value = String(Date.now());
+
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      function setMobileNav(open) {
+        if (!menuToggle || !mobileNav) return;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        mobileNav.classList.toggle('is-open', open);
+        mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.style.overflow = open ? 'hidden' : '';
       }
-    }
 
-    .footer-tagline {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      max-width: 36ch;
-    }
-
-    .footer-heading {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .footer-links a:hover {
-      color: var(--text-primary);
-    }
-
-    .footer-bottom {
-      padding-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* Case Study Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(3, 7, 15, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 760px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    @media (min-width: 640px) {
-      .modal-dialog {
-        padding: 32px;
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          setMobileNav(menuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setMobileNav(false); });
+        });
       }
-    }
 
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 22px;
-    }
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var projectCards = document.querySelectorAll('.project-dossier');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          projectCards.forEach(function (card) {
+            card.hidden = !(filter === 'all' || card.getAttribute('data-category') === filter);
+          });
+        });
+      });
 
-    .modal-close {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+      var serviceSelect = document.getElementById('contact-service');
+      document.querySelectorAll('[data-select-service]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var targetService = trigger.getAttribute('data-select-service');
+          if (serviceSelect && targetService) serviceSelect.value = targetService;
+        });
+      });
 
-    .modal-close:hover {
-      border-color: var(--border-accent);
-    }
+      var copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = 'asvirostudio@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 2200);
+            }).catch(function () { copyBtn.textContent = email; });
+          } else {
+            copyBtn.textContent = email;
+          }
+        });
+      }
 
-    .cs-section {
-      margin-bottom: 
+      var CASE_STUDIES = {
+        'cbt': {
+          title: 'ASVIRO CBT Test Studio',
+          category: 'Educational Technology & Computer-Based Assessment',
+          classification: 'In-House Digital Product — Live Web Application',
+          liveUrl: '/cbt/',
+          problem: 'Students preparing for modern competitive examinations need realistic computer-based test interfaces with countdown timers, question navigation palettes, and instant explanations—without paying for bloated desktop software.',
+          solution: 'ASVIRO Studio engineered a browser-native Computer-Based Test (CBT) environment at /cbt/ paired with a server-protected AI Study Coach endpoint (/api/ai-coach) that helps learners understand concepts and review test performance.',
+          features: [
+            'Realistic CBT exam runner with countdown timer and question status indicators',
+            'Custom test and question set creation directly in the browser',
+            'Automated score computation and post-exam answer review',
+            'Serverless AI Coach integration with payload validation and rate limiting'
+          ],
+          stack: 'HTML5, CSS3, Vanilla JavaScript, LocalStorage, Vercel Serverless Functions (/api/ai-coach)',
+          development: 'Deployed as a zero-framework client application on Vercel with a dedicated Node.js serverless function handling AI coaching requests securely via environment variables.'
+        },
+        'practical-lab': {
+          title: 'ASVIRO Practical Lab',
+          category: 'Interactive STEM Simulation Platform',
+          classification: 'In-House Digital Product — 95 Live Experiment Modules',
+          liveUrl: '/practical-lab/',
+          problem: 'Abstract Physics, Chemistry, Biology, and Calculus concepts are difficult to grasp from static textbook diagrams alone, and physical lab access is limited outside school hours.',
+          solution: 'Built a modular browser simulation engine backed by 95 standalone JavaScript experiment files in /practical-lab/experiments/, allowing learners to manipulate variables, run virtual circuits and chemical cells, and inspect biological structures interactively.',
+          features: [
+            '27 Physics simulations (Ohm’s Law, Wheatstone Bridge, Meter Bridge, Biot-Savart Law, Gauss’s Law, Capacitors)',
+            '28 Chemistry simulations (Daniell Cell, Nernst Equation, Electrolysis, Raoult’s Law, Arrhenius Kinetics)',
+            '30 Biology modules (Flower Dissection, Pollination, Gametogenesis, Menstrual Cycle, Embryology)',
+            '10 Mathematics visualizers (Derivatives, Riemann Sums, Inverse Trigonometry, Matrix Transformations)'
+          ],
+          stack: 'HTML5 Canvas, SVG, Modular ES6 JavaScript (95 experiment scripts), Responsive CSS',
+          development: 'Architected around decoupled per-experiment JS modules so individual STEM labs load rapidly and remain straightforward to maintain or expand.'
+        },
+        'habit-tracker': {
+          title: 'HabitTracker Pro',
+          category: 'Personal Productivity & Consistency System',
+          classification: 'In-House Digital Product — Live Web Application',
+          liveUrl: '/habit-tracker/',
+          problem: 'Heavy task managers create configuration fatigue and require mandatory cloud sign-ups before a user can log a single daily habit.',
+          solution: 'Designed an immediate, zero-friction daily habit and priority tracker at /habit-tracker/ that stores progress locally in the browser for instant load times and private reflection.',
+          features: [
+            'Daily priority and habit completion tracking',
+            'Consecutive streak calculation to reinforce daily consistency',
+            'Structured reflection prompts for reviewing daily execution',
+            'Instant client-side persistence via browser LocalStorage'
+          ],
+          stack: 'Semantic HTML5, CSS3, Vanilla JavaScript, LocalStorage API',
+          development: 'Engineered as a self-contained single-route web app optimized for daily mobile check-ins.'
+        },
+        'ekagrata': {
+          title: 'Ekagrata Focus System',
+          category: 'Deep Work & Study Environment',
+          classification: 'In-House Digital Product — Live Web Application',
+          liveUrl: '/ekagrata/',
+          problem: 'Standard web timers and productivity dashboards introduce visual clutter and distractions that interrupt deep study blocks.',
+          solution: 'Created Ekagrata at /ekagrata/—a calm, low-glare dark workspace centered on intentional study intervals and single-task focus.',
+          features: [
+            'Distraction-free countdown timer for structured study and work sessions',
+            'Session intention setting to keep attention anchored on one task',
+            'Low-glare dark interface calibrated for extended screen sessions',
+            'Responsive touch-friendly controls for phones, tablets, and laptops'
+          ],
+          stack: 'HTML5, CSS Custom Properties, Vanilla JavaScript',
+          development: 'Built with minimal DOM overhead and clean state transitions for reliable timing across devices.'
+        },
+        'winter-arc': {
+          title: 'Winter Arc',
+          category: 'Seasonal Challenge & Milestone System',
+          classification: 'In-House Digital Product — Live Web Application',
+          liveUrl: '/winter-arc/',
+          problem: 'Long-term self-improvement goals often lose momentum without a bounded seasonal sprint, concrete daily quests, and milestone visibility.',
+          solution: 'Developed Winter Arc at /winter-arc/ as a dedicated seasonal challenge tracker organizing daily quests, multi-week milestones, and visual progress indicators.',
+          features: [
+            'Daily quest execution checklist tailored to a focused seasonal sprint',
+            'Milestone checkpoints tracking multi-week consistency',
+            'Visual completion feedback & progress bars',
+            'Client-side persistence for instant resume on mobile and desktop'
+          ],
+          stack: 'HTML5, Responsive CSS3, Vanilla JavaScript, LocalStorage',
+          development: 'Designed as an interactive seasonal accountability system within the ASVIRO Studio product suite.'
+        }
+      };
+
+      var modal = document.getElementById('case-study-modal');
+      var modalTitle = document.getElementById('cs-modal-title');
+      var modalCat = document.getElementById('cs-modal-category');
+      var modalBody = document.getElementById('cs-modal-body');
+      var modalLive = document.getElementById('cs-modal-live-link');
+      var modalClose = document.getElementById('cs-modal-close');
+      var modalDone = document.getElementById('cs-modal-done');
+      var lastFocusedEl = null;
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function openCaseStudy(key) {
+        var data = CASE_STUDIES[key];
+        if (!data || !modal) return;
+        lastFocusedEl = document.activeElement;
+        modalTitle.textContent = data.title;
+        modalCat.textContent = data.category;
+        modalLive.setAttribute('href', data.liveUrl);
+
+        var featuresHtml = data.features.map(function (f) { return '<li>' + escapeHtml(f) + '</li>'; }).join('');
+        modalBody.innerHTML =
+          '<div class="cs-section"><h4>Classification</h4><p>' + escapeHtml(data.classification) + '</p></div>' +
+          '<div class="cs-section"><h4>Problem Addressed</h4><p>' + escapeHtml(data.problem) + '</p></div>' +
+          '<div class="cs-section"><h4>Engineered Solution</h4><p>' + escapeHtml(data.solution) + '</p></div>' +
+          '<div class="cs-section"><h4>Verified Implemented Features</h4><ul>' + featuresHtml + '</ul></div>' +
+          '<div class="cs-section"><h4>Technology Stack</h4><p>' + escapeHtml(data.stack) + '</p></div>' +
+          '<div class="cs-section"><h4>Visual Preview &amp; Development Notes</h4><p>' + escapeHtml(data.development) + ' Static PNG screenshots are not bundled in this repository; use the live demonstration link below to interact with the deployed application directly.</p></div>';
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeCaseStudy() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+      }
+
+      document.querySelectorAll('[data-case-study]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openCaseStudy(btn.getAttribute('data-case-study')); });
+      });
+      if (modalClose) modalClose.addEventListener('click', closeCaseStudy);
+      if (modalDone) modalDone.addEventListener('click', closeCaseStudy);
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeCaseStudy(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeCaseStudy(); setMobileNav(false); }
+      });
+
+      var contactForm = document.getElementById('contact-form');
+      var statusBox = document.getElementById('form-status');
+      var submitBtn = document.getElementById('contact-submit-btn');
+
+      function showStatus(type, htmlMessage) {
+        if (!statusBox) return;
+        statusBox.className = 'form-status is-visible is-' + type;
+        statusBox.innerHTML = htmlMessage;
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var nameVal = (document.getElementById('contact-name').value || '').trim();
+          var emailVal = (document.getElementById('contact-email').value || '').trim();
+          var serviceVal = (document.getElementById('contact-service').value || '').trim();
+          var messageVal = (document.getElementById('contact-message').value || '').trim();
+          var websiteVal = (document.getElementById('contact-website').value || '').trim();
+          var tsVal = (document.getElementById('contact-ts').value || '').trim();
+
+          if (nameVal.length < 2) { showStatus('error', 'Please enter your name (at least 2 characters).'); return; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { showStatus('error', 'Please enter a valid email address.'); return; }
+          if (messageVal.length < 15) { showStatus('error', 'Please provide a brief project description (at least 15 characters).'); return; }
+
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending Enquiry...'; }
+          showStatus('loading', 'Submitting your project enquiry to ASVIRO Studio...');
+
+          try {
+            var response = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ name: nameVal, email: emailVal, service: serviceVal, message: messageVal, website: websiteVal, _ts: tsVal })
+            });
+
+            var result = {};
+            try { result = await response.json(); } catch (_) { result = {}; }
+
+            if (!response.ok || !result.ok) {
+              var errMsg = result.error || 'Unable to send your enquiry right now.';
+              showStatus('error', escapeHtml(errMsg) + ' You can also email us directly at <a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a>.');
+            } else {
+              var refText = result.id ? ' (Reference: <strong>' + escapeHtml(result.id) + '</strong>)' : '';
+              showStatus('success', 'Thank you, ' + escapeHtml(nameVal) + '. Your project enquiry has been received' + refText + '. We will review your details and reply via email.');
+              contactForm.reset();
+              if (tsInput) tsInput.value = String(Date.now());
+            }
+          } catch (_) {
+            showStatus('error', 'Network error while connecting to the server. Please email us directly at <a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a>.');
+          } finally {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Project Enquiry'; }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
