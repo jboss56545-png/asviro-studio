@@ -18,7 +18,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ASVIRO Studio — Build Smarter. Create Better.">
-  <meta name="twitter:description" content="AI-powered educational platforms, interactive browser simulations, productivity apps, and custom web experiences.">
+  <meta name="twitter:description" content="Educational platforms, interactive browser simulations, productivity apps, and custom web experiences.">
   <meta name="twitter:image" content="https://asviro-studio.vercel.app/logo.png">
 
   <link rel="icon" type="image/png" href="/logo.png">
@@ -167,19 +167,19 @@
     [data-reveal] {
       opacity: 0;
       filter: blur(5px);
-      transform: translateY(24px) scale(0.985);
+      transform: translateY(22px) scale(0.985);
       transition:
-        opacity 760ms var(--ease-out-expo),
-        transform 760ms var(--ease-out-expo),
-        filter 760ms var(--ease-out-expo);
+        opacity 740ms var(--ease-out-expo),
+        transform 740ms var(--ease-out-expo),
+        filter 740ms var(--ease-out-expo);
     }
     [data-reveal].is-visible {
       opacity: 1;
       filter: blur(0);
       transform: translateY(0) scale(1);
     }
-    [data-delay="1"] { transition-delay: 100ms; }
-    [data-delay="2"] { transition-delay: 200ms; }
+    [data-delay="1"] { transition-delay: 90ms; }
+    [data-delay="2"] { transition-delay: 180ms; }
 
     /* Header */
     .site-header {
@@ -187,14 +187,14 @@
       top: 0;
       z-index: 120;
       height: var(--header-height);
-      background: rgba(7, 10, 18, 0.84);
+      background: rgba(7, 10, 18, 0.86);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
       transition: background-color 260ms ease, border-color 260ms ease;
     }
     .site-header.is-scrolled {
-      background: rgba(7, 10, 18, 0.96);
+      background: rgba(7, 10, 18, 0.97);
       border-bottom-color: var(--border-medium);
     }
 
@@ -217,13 +217,14 @@
       height: 40px;
       border-radius: 11px;
       overflow: hidden;
-      background: var(--bg-surface);
-      border: 1px solid rgba(129, 140, 248, 0.34);
+      background: linear-gradient(135deg, #1E1B4B, #0F172A);
+      border: 1px solid rgba(129, 140, 248, 0.36);
       box-shadow: 0 4px 18px -6px rgba(99, 102, 241, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      position: relative;
       transition: transform 340ms var(--ease-spring), border-color 240ms ease, box-shadow 240ms ease;
     }
     .brand:hover .brand-logo-wrap {
@@ -235,6 +236,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+    .brand-logo-fallback {
+      font-family: var(--font-brand);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #C7D2FE;
+      display: none;
     }
 
     .brand-text {
@@ -292,8 +300,8 @@
     }
     .nav-link.is-active {
       color: #FFFFFF;
-      background: rgba(99, 102, 241, 0.2);
-      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.32);
+      background: rgba(99, 102, 241, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.34);
     }
 
     .header-actions { display: flex; align-items: center; gap: 12px; }
@@ -377,6 +385,7 @@
       z-index: 115;
       background: rgba(7, 10, 18, 0.98);
       backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border-subtle);
       padding: 24px 20px 36px;
       flex-direction: column;
@@ -467,8 +476,8 @@
       border-color: var(--studio-soft);
     }
     .banner-close {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
@@ -522,8 +531,8 @@
         linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
       background-size: 56px 56px;
-      mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
     }
     @media (min-width: 900px) { .hero { padding: 72px 0 108px; } }
 
@@ -538,8 +547,8 @@
       align-items: flex-start;
       gap: 8px;
       padding: 12px 16px;
-      background: linear-gradient(135deg, rgba(22, 31, 51, 0.92) 0%, rgba(11, 15, 26, 0.96) 100%);
-      border: 1px solid rgba(129, 140, 248, 0.34);
+      background: linear-gradient(135deg, rgba(22, 31, 51, 0.94) 0%, rgba(11, 15, 26, 0.98) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.36);
       border-radius: 16px;
       box-shadow: 0 12px 32px -14px rgba(79, 70, 229, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       margin-bottom: 26px;
@@ -605,16 +614,16 @@
     .tagline-dynamic-text {
       display: inline-flex;
       align-items: center;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: #E2E8F0;
       letter-spacing: -0.01em;
-      min-height: 1.4em;
+      min-height: 1.45em;
     }
     .type-cursor {
       display: inline-block;
       width: 2px;
-      height: 1em;
+      height: 1.05em;
       background: var(--studio-soft);
       margin-left: 4px;
       border-radius: 2px;
@@ -699,7 +708,7 @@
     .hero-console {
       --console-accent: #3B82F6;
       --console-soft: rgba(59, 130, 246, 0.16);
-      background: linear-gradient(180deg, rgba(22, 31, 51, 0.86) 0%, rgba(11, 15, 26, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(22, 31, 51, 0.88) 0%, rgba(11, 15, 26, 0.97) 100%);
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-lg);
       box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.78);
@@ -712,7 +721,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 13px 18px;
-      background: rgba(7, 10, 18, 0.82);
+      background: rgba(7, 10, 18, 0.84);
       border-bottom: 1px solid var(--border-subtle);
     }
     .window-dots { display: flex; align-items: center; gap: 7px; }
@@ -752,7 +761,7 @@
 
     .console-stage {
       padding: 24px;
-      min-height: 234px;
+      min-height: 246px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -773,7 +782,7 @@
     .stage-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
     .stage-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
     .stage-visual-box {
-      background: rgba(7, 10, 18, 0.78);
+      background: rgba(7, 10, 18, 0.8);
       border: 1px solid var(--console-accent);
       border-radius: var(--radius-md);
       padding: 13px 14px;
@@ -986,7 +995,7 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 9px;
-      background: rgba(11, 15, 26, 0.9);
+      background: rgba(11, 15, 26, 0.92);
       border: 1px solid var(--p-border);
       box-shadow: 0 4px 16px -4px var(--p-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       font-family: var(--font-display);
@@ -1024,7 +1033,7 @@
     }
 
     .sim-screen {
-      background: rgba(11, 15, 26, 0.92);
+      background: rgba(11, 15, 26, 0.94);
       border: 1px solid var(--p-border);
       border-radius: var(--radius-md);
       padding: 16px;
@@ -1049,10 +1058,11 @@
     .cbt-question {
       font-size: 0.83rem;
       color: var(--text-primary);
-      background: rgba(7, 10, 18, 0.65);
+      background: rgba(7, 10, 18, 0.68);
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
+      line-height: 1.45;
     }
     .cbt-options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .cbt-opt {
@@ -1065,7 +1075,7 @@
       color: var(--text-secondary);
       text-align: left;
       cursor: pointer;
-      transition: all 260ms ease;
+      transition: all 240ms ease;
     }
     .cbt-opt:hover {
       border-color: var(--p-border);
@@ -1084,7 +1094,7 @@
       padding-top: 6px;
     }
     .pal-cell {
-      height: 22px;
+      height: 24px;
       border-radius: 5px;
       font-size: 0.7rem;
       font-weight: 600;
@@ -1094,10 +1104,12 @@
       background: var(--bg-surface);
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
-      transition: all 300ms ease;
+      cursor: pointer;
+      transition: all 240ms ease;
     }
+    .pal-cell:hover { border-color: var(--p-border); color: var(--text-primary); }
     .pal-cell.is-done { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #A7F3D0; }
-    .pal-cell.is-active { background: var(--p-soft); border-color: var(--p-accent); color: #FFFFFF; transform: scale(1.08); }
+    .pal-cell.is-active { background: var(--p-soft); border-color: var(--p-accent); color: #FFFFFF; transform: scale(1.06); }
 
     /* 2. Practical Lab Live Oscilloscope & Slider Animation */
     .lab-scope {
@@ -1110,26 +1122,16 @@
     }
     .lab-wave {
       stroke: var(--p-accent);
-      stroke-width: 2.3;
+      stroke-width: 2.4;
       fill: none;
-      stroke-dasharray: 420;
-      stroke-dashoffset: 0;
-      animation: waveFlow 4s linear infinite;
+      stroke-linecap: round;
     }
     .lab-wave-2 {
       stroke: var(--p-accent-light);
       stroke-width: 1.5;
       fill: none;
-      opacity: 0.55;
-      animation: waveFlowReverse 5.5s linear infinite;
-    }
-    @keyframes waveFlow {
-      from { transform: translateX(0); }
-      to { transform: translateX(-60px); }
-    }
-    @keyframes waveFlowReverse {
-      from { transform: translateX(-60px); }
-      to { transform: translateX(0); }
+      opacity: 0.5;
+      stroke-linecap: round;
     }
     .lab-controls {
       display: flex;
@@ -1162,7 +1164,7 @@
       color: var(--text-secondary);
       cursor: pointer;
       text-align: left;
-      transition: all 260ms ease;
+      transition: all 240ms ease;
     }
     .habit-item:hover { border-color: var(--p-border); }
     .habit-item.is-checked {
@@ -1170,15 +1172,16 @@
       color: var(--text-primary);
     }
     .habit-check {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       border-radius: 4px;
       border: 1.5px solid var(--border-medium);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.68rem;
-      transition: all 280ms var(--ease-spring);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      transition: all 240ms var(--ease-spring);
     }
     .habit-item.is-checked .habit-check {
       background: var(--p-accent);
@@ -1212,8 +1215,8 @@
     .mind-canvas {
       position: relative;
       background:
-        radial-gradient(circle at 50% 48%, rgba(139, 92, 246, 0.22) 0%, rgba(17, 22, 40, 0.94) 62%, rgba(8, 11, 20, 0.98) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.3);
+        radial-gradient(circle at 50% 48%, rgba(139, 92, 246, 0.24) 0%, rgba(17, 22, 40, 0.94) 62%, rgba(8, 11, 20, 0.98) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.32);
       border-radius: 10px;
       padding: 4px 6px;
       overflow: hidden;
@@ -1295,10 +1298,10 @@
       font-size: 0.72rem;
       font-weight: 600;
       white-space: nowrap;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.34);
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.38);
       cursor: pointer;
     }
     .ekagrata-mind-stage.is-paused .calm-wave-line,
@@ -1321,11 +1324,7 @@
       width: 72%;
       background: linear-gradient(90deg, var(--p-accent), var(--p-accent-light));
       border-radius: 999px;
-      animation: arcAdvance 5s ease-in-out infinite alternate;
-    }
-    @keyframes arcAdvance {
-      0% { width: 42%; }
-      100% { width: 86%; }
+      transition: width 420ms var(--ease-out-expo);
     }
     .arc-milestones {
       display: grid;
@@ -1586,7 +1585,8 @@
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="ASVIRO Studio Home">
         <span class="brand-logo-wrap">
-          <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40">
+          <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span class="brand-logo-fallback" aria-hidden="true">A</span>
         </span>
         <span class="brand-text">
           <span class="brand-name">ASVIRO</span>
@@ -1605,7 +1605,7 @@
       <div class="header-actions">
         <a href="#contact" class="btn btn-primary btn-sm header-cta">Start a Project</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
             <line x1="3" y1="18" x2="21" y2="18"/>
@@ -1766,7 +1766,7 @@
                 </div>
                 <div class="sim-screen">
                   <div class="sim-header">
-                    <span class="sim-title">Mock Exam &bull; Question 4</span>
+                    <span class="sim-title" id="sim-cbt-qtitle">Mock Exam &bull; Question 4</span>
                     <span class="sim-badge" id="sim-cbt-timer">02:44:18</span>
                   </div>
                   <div class="cbt-question" id="sim-cbt-q">
@@ -1779,39 +1779,17 @@
                     <button type="button" class="cbt-opt" data-opt="3">D. Core permeability</button>
                   </div>
                   <div class="cbt-palette" id="sim-cbt-palette">
-                    <span class="pal-cell is-done">1</span>
-                    <span class="pal-cell is-done">2</span>
-                    <span class="pal-cell is-done">3</span>
-                    <span class="pal-cell is-active">4</span>
-                    <span class="pal-cell">5</span>
-                    <span class="pal-cell">6</span>
-                    <span class="pal-cell">7</span>
-                    <span class="pal-cell">8</span>
+                    <button type="button" class="pal-cell is-done" data-qidx="0">1</button>
+                    <button type="button" class="pal-cell is-done" data-qidx="1">2</button>
+                    <button type="button" class="pal-cell is-done" data-qidx="2">3</button>
+                    <button type="button" class="pal-cell is-active" data-qidx="3">4</button>
+                    <button type="button" class="pal-cell" data-qidx="4">5</button>
+                    <button type="button" class="pal-cell" data-qidx="5">6</button>
+                    <button type="button" class="pal-cell" data-qidx="6">7</button>
+                    <button type="button" class="pal-cell" data-qidx="7">8</button>
                   </div>
                 </div>
-                <p class="stage-caption">Tap any MCQ option above to test the live exam selector and question palette.</p>
-              </div>
-                  <div class="cbt-question" id="sim-cbt-q">
-                    According to Faraday&rsquo;s law, induced EMF in a closed loop is proportional to:
-                  </div>
-                  <div class="cbt-options" id="sim-cbt-opts">
-                    <div class="cbt-opt">A. Magnetic flux</div>
-                    <div class="cbt-opt is-selected">B. Rate of flux change</div>
-                    <div class="cbt-opt">C. Loop resistance</div>
-                    <div class="cbt-opt">D. Core permeability</div>
-                  </div>
-                  <div class="cbt-palette" id="sim-cbt-palette">
-                    <span class="pal-cell is-done">1</span>
-                    <span class="pal-cell is-done">2</span>
-                    <span class="pal-cell is-done">3</span>
-                    <span class="pal-cell is-active">4</span>
-                    <span class="pal-cell">5</span>
-                    <span class="pal-cell">6</span>
-                    <span class="pal-cell">7</span>
-                    <span class="pal-cell">8</span>
-                  </div>
-                </div>
-                <p class="stage-caption">Interactive preview of the live exam timer, MCQ selector, and question palette.</p>
+                <p class="stage-caption">Tap any option (A–D) or question number (1–8) above to test the live exam runner.</p>
               </div>
 
               <div class="dossier-body">
@@ -1846,13 +1824,13 @@
                 <div class="sim-screen">
                   <div class="sim-header">
                     <span class="sim-title">Wave &amp; Circuit Simulator</span>
-                    <span class="sim-badge" id="sim-lab-readout">12.4V &bull; 50Hz</span>
+                    <span class="sim-badge" id="sim-lab-readout">12.0V &bull; 50Hz</span>
                   </div>
                   <div class="lab-scope">
                     <svg viewBox="0 0 360 88" width="100%" height="88" preserveAspectRatio="none" aria-hidden="true">
                       <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
-                      <path class="lab-wave-2" id="sim-lab-wave-2" d="M0 44 Q 15 12, 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44"/>
-                      <path class="lab-wave" id="sim-lab-wave-1" d="M0 44 Q 15 8, 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44"/>
+                      <path class="lab-wave-2" id="sim-lab-wave-2" d="M0 44 L360 44"/>
+                      <path class="lab-wave" id="sim-lab-wave-1" d="M0 44 L360 44"/>
                     </svg>
                   </div>
                   <div class="lab-controls">
@@ -1862,21 +1840,6 @@
                   </div>
                 </div>
                 <p class="stage-caption">Drag the voltage slider to adjust wave amplitude and live circuit readings.</p>
-              </div>
-                  <div class="lab-scope">
-                    <svg viewBox="0 0 360 88" width="100%" height="88" preserveAspectRatio="none">
-                      <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
-                      <path class="lab-wave-2" d="M0 44 Q 15 12, 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44"/>
-                      <path class="lab-wave" d="M0 44 Q 15 8, 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44"/>
-                    </svg>
-                  </div>
-                  <div class="lab-controls">
-                    <span>Adjust Variable</span>
-                    <div class="lab-slider-track"><div class="lab-slider-fill"></div></div>
-                    <span>Live Graph</span>
-                  </div>
-                </div>
-                <p class="stage-caption">Interactive waveform and slider preview representing 95 science &amp; math experiments.</p>
               </div>
 
               <div class="dossier-body">
@@ -1895,7 +1858,6 @@
                 </div>
                 <div class="dossier-actions">
                   <a href="/practical-lab/" class="btn btn-project btn-sm">Try It Yourself &nearr;</a>
-                  <a href="/practical-lab/experiments/" class="btn btn-secondary btn-sm">All 95 Labs</a>
                 </div>
               </div>
             </div>
@@ -1922,15 +1884,6 @@
                   <div class="heatmap-grid" id="sim-habit-heatmap" aria-hidden="true"></div>
                 </div>
                 <p class="stage-caption">Tap any habit above to check it off and watch the streak &amp; heatmap respond.</p>
-              </div>
-                  <div class="habit-rows" id="sim-habit-rows">
-                    <div class="habit-item is-checked"><span>1. Morning Deep Study Block</span><span class="habit-check">&#10003;</span></div>
-                    <div class="habit-item is-checked"><span>2. Solve 20 Practice Questions</span><span class="habit-check">&#10003;</span></div>
-                    <div class="habit-item"><span>3. Evening Progress Reflection</span><span class="habit-check"></span></div>
-                  </div>
-                  <div class="heatmap-grid" id="sim-habit-heatmap"></div>
-                </div>
-                <p class="stage-caption">Live preview of daily habit check-ins, streak counter, and consistency heatmap.</p>
               </div>
 
               <div class="dossier-body">
@@ -2005,21 +1958,17 @@
 
                         <!-- Realistic Anatomical Brain -->
                         <g class="brain-core">
-                          <!-- Subtle Brainstem -->
                           <path d="M 155 82 L 151 104 C 154 107, 161 107, 164 104 L 167 83"
                             fill="rgba(124, 58, 237, 0.24)" stroke="#A78BFA" stroke-width="1.4" stroke-linecap="round"/>
 
-                          <!-- Cerebellum (Striated Hindbrain) -->
                           <path d="M 118 73 C 115 84, 124 94, 140 94 C 153 94, 161 88, 160 79 C 148 80, 129 77, 118 73 Z"
                             fill="rgba(109, 40, 217, 0.34)" stroke="#C4B5FD" stroke-width="1.5" stroke-linejoin="round"/>
                           <path d="M 121 80 Q 139 83, 157 80 M 122 85 Q 139 88, 155 85 M 127 90 Q 139 92, 150 90"
                             fill="none" stroke="#DDD6FE" stroke-width="1.05" stroke-linecap="round" opacity="0.75"/>
 
-                          <!-- Main Cerebrum (Frontal, Parietal & Occipital Lobes) -->
                           <path d="M 226 56 C 228 37, 214 21, 191 17 C 169 13, 143 17, 127 28 C 113 38, 109 53, 114 66 C 118 75, 128 80, 142 79 C 164 78, 196 83, 214 75 C 223 71, 226 64, 226 56 Z"
                             fill="url(#brainCortexGrad)" stroke="#EDE9FE" stroke-width="1.8" stroke-linejoin="round"/>
 
-                          <!-- Cortical Folds (Gyri & Sulci) -->
                           <path d="M 171 17 C 168 29, 173 39, 167 50" fill="none" stroke="#DDD6FE" stroke-width="1.35" stroke-linecap="round" opacity="0.88"/>
                           <path d="M 186 21 C 184 31, 193 37, 205 35" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
                           <path d="M 197 30 C 205 36, 214 38, 222 44" fill="none" stroke="#DDD6FE" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
@@ -2030,13 +1979,11 @@
                           <path d="M 123 37 C 129 46, 123 56, 131 64" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.78"/>
                           <path d="M 117 54 C 124 60, 122 68, 131 73" fill="none" stroke="#DDD6FE" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
 
-                          <!-- Temporal Lobe (Layered Front-Lower Cortex) -->
                           <path d="M 142 66 C 144 55, 159 51, 178 53 C 196 55, 208 63, 205 73 C 202 82, 185 86, 165 84 C 149 82, 140 75, 142 66 Z"
                             fill="url(#temporalGrad)" stroke="#E9D5FF" stroke-width="1.55" stroke-linejoin="round"/>
                           <path d="M 150 68 C 165 65, 181 67, 197 70 M 155 76 C 169 74, 183 76, 194 78"
                             fill="none" stroke="#DDD6FE" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
 
-                          <!-- Soft Neural Activity Nodes -->
                           <circle class="synapse-node" cx="168" cy="36" r="1.8" fill="#FFFFFF"/>
                           <circle class="synapse-node n2" cx="195" cy="44" r="1.8" fill="#FFFFFF"/>
                           <circle class="synapse-node n3" cx="144" cy="48" r="1.8" fill="#FFFFFF"/>
@@ -2103,17 +2050,6 @@
                   <button type="button" class="habit-item is-checked" id="sim-arc-quest"><span>Daily Quest: Zero-Distraction Execution</span><span class="habit-check">&#10003;</span></button>
                 </div>
                 <p class="stage-caption">Tap the daily quest to toggle completion inside the 12-week sprint tracker.</p>
-              </div>
-                  <div class="arc-progress-bar"><div class="arc-progress-fill"></div></div>
-                  <div class="arc-milestones">
-                    <div class="arc-ms is-reached">Week 1 &#10003;</div>
-                    <div class="arc-ms is-reached">Week 4 &#10003;</div>
-                    <div class="arc-ms is-reached">Week 8 &#10003;</div>
-                    <div class="arc-ms">Week 12</div>
-                  </div>
-                  <div class="habit-item is-checked"><span>Daily Quest: Zero-Distraction Execution</span><span class="habit-check">&#10003;</span></div>
-                </div>
-                <p class="stage-caption">Live preview of multi-week sprint progress and daily accountability quests.</p>
               </div>
 
               <div class="dossier-body">
@@ -2374,7 +2310,8 @@
         <div>
           <a href="/" class="brand" aria-label="ASVIRO Studio">
             <span class="brand-logo-wrap">
-              <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40" loading="lazy">
+              <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+              <span class="brand-logo-fallback" aria-hidden="true">A</span>
             </span>
             <span class="brand-text">
               <span class="brand-name">ASVIRO</span>
@@ -2420,17 +2357,34 @@
     (function () {
       'use strict';
 
-      var yearEl = document.getElementById('footer-year');
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      var reducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+
+      var yearEl = byId('footer-year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      var tsInput = document.getElementById('contact-ts');
+      var tsInput = byId('contact-ts');
       if (tsInput) tsInput.value = String(Date.now());
 
       /* 1. Scroll Progress Bar & Header State */
-      var progressBar = document.getElementById('scroll-progress');
-      var siteHeader = document.getElementById('site-header');
+      var progressBar = byId('scroll-progress');
+      var siteHeader = byId('site-header');
       function onScroll() {
-        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
         var docHeight = document.documentElement.scrollHeight - window.innerHeight;
         if (progressBar && docHeight > 0) {
           progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
@@ -2442,9 +2396,9 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      /* 2. Smooth Scroll Reveal Choreography */
+      /* 2. Smooth Scroll Reveal Choreography with Failsafe */
       var revealTargets = document.querySelectorAll('[data-reveal]');
-      if ('IntersectionObserver' in window) {
+      if ('IntersectionObserver' in window && !reducedMotion) {
         var revealObserver = new IntersectionObserver(function (entries, obs) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -2452,24 +2406,61 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
         revealTargets.forEach(function (el) { revealObserver.observe(el); });
+
+        setTimeout(function () {
+          revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
+        }, 1200);
       } else {
         revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
       /* 3. Studio Banner Dismiss */
-      var studioBanner = document.getElementById('studio-banner');
-      var bannerCloseBtn = document.getElementById('banner-close-btn');
+      var studioBanner = byId('studio-banner');
+      var bannerCloseBtn = byId('banner-close-btn');
       if (studioBanner && bannerCloseBtn) {
         bannerCloseBtn.addEventListener('click', function () {
           studioBanner.classList.add('is-hidden');
         });
       }
 
-      /* 4. Pointer Spotlight & Subtle 3D Micro-Tilt on Cards */
-      var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+      /* 4. Mobile Navigation Drawer */
+      var menuToggle = byId('mobile-menu-toggle');
+      var menuIcon = byId('mobile-menu-icon');
+      var mobileNav = byId('mobile-nav');
+
+      function setMobileNav(open) {
+        if (!menuToggle || !mobileNav) return;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        mobileNav.classList.toggle('is-open', open);
+        mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+        document.body.style.overflow = open ? 'hidden' : '';
+
+        if (menuIcon) {
+          menuIcon.innerHTML = open
+            ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+            : '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+        }
+      }
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          setMobileNav(menuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setMobileNav(false); });
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { setMobileNav(false); }
+      });
+
+      /* 5. Pointer Spotlight & Subtle 3D Micro-Tilt on Cards */
+      var canHover = Boolean(window.matchMedia && window.matchMedia('(hover: hover)').matches);
       document.querySelectorAll('.spotlight-card').forEach(function (card) {
         card.addEventListener('pointermove', function (e) {
           var rect = card.getBoundingClientRect();
@@ -2491,15 +2482,14 @@
         });
       });
 
-      /* 5. Typewriter Animation inside Hero Curve Box */
-      var typedEl = document.getElementById('typed-tagline');
+      /* 6. Typewriter Animation inside Hero Curve Box */
+      var typedEl = byId('typed-tagline');
       var phrases = [
         'Ideas into Intelligent Experiences',
         'Interactive Educational Platforms',
         '95 Interactive STEM Simulations',
         'Custom Web & Product Design'
       ];
-      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (typedEl && !reducedMotion) {
         var pIdx = 0;
         var cIdx = phrases[0].length;
@@ -2531,7 +2521,7 @@
         setTimeout(tickTypewriter, 2200);
       }
 
-      /* 6. Smooth Stat Count-Up Animation */
+      /* 7. Smooth Stat Count-Up Animation */
       document.querySelectorAll('[data-count]').forEach(function (el) {
         var target = Number(el.getAttribute('data-count')) || 0;
         if (!target || reducedMotion) return;
@@ -2547,27 +2537,27 @@
         requestAnimationFrame(step);
       });
 
-      /* 7. Active Section Scroll-Spy on Desktop Nav */
+      /* 8. Active Section Scroll-Spy on Desktop Nav */
       var navLinks = document.querySelectorAll('.nav-desktop .nav-link');
       var trackedSections = ['projects', 'services', 'process', 'about', 'contact']
-        .map(function (id) { return document.getElementById(id); })
+        .map(function (id) { return byId(id); })
         .filter(Boolean);
 
       function updateActiveNav() {
-        var scrollPos = (window.scrollY || document.documentElement.scrollTop) + 160;
+        var scrollPos = (window.scrollY || document.documentElement.scrollTop || 0) + 160;
         var currentId = '';
         trackedSections.forEach(function (sec) {
           if (sec.offsetTop <= scrollPos) currentId = sec.id;
         });
         navLinks.forEach(function (link) {
           var href = link.getAttribute('href');
-          link.classList.toggle('is-active', currentId && href === '#' + currentId);
+          link.classList.toggle('is-active', Boolean(currentId && href === '#' + currentId));
         });
       }
       window.addEventListener('scroll', updateActiveNav, { passive: true });
       updateActiveNav();
 
-      /* 8. Interactive Hero Product Switcher */
+      /* 9. Interactive Hero Product Switcher (Tap + Swipe) */
       var CONSOLE_DATA = {
         cbt: {
           title: 'ASVIRO CBT Test Studio',
@@ -2591,7 +2581,7 @@
           route: '95 Virtual Labs',
           desc: 'Explore 95 interactive simulations in Physics, Chemistry, Biology, and Calculus—adjust variables and watch live graphs respond instantly.',
           visualLabel: 'Interactive STEM Sandbox',
-          visualMetric: '12.4V • 50Hz Live',
+          visualMetric: '12.0V • 50Hz Live',
           bars: [
             { text: 'Physics', lit: true },
             { text: 'Chem', lit: true },
@@ -2608,7 +2598,7 @@
           route: 'Productivity',
           desc: 'Track daily priorities, build consecutive streaks, and monitor your consistency heatmap with instant, private device storage.',
           visualLabel: 'Consistency & Streak Engine',
-          visualMetric: '15 Day Streak 🔥',
+          visualMetric: '15 Day Streak',
           bars: [
             { text: 'Mon ✓', lit: true },
             { text: 'Tue ✓', lit: true },
@@ -2656,42 +2646,197 @@
         }
       };
 
-      var heroConsole = document.getElementById('hero-console');
-      var consoleTabs = document.querySelectorAll('.console-tab');
-      var stageEl = document.getElementById('console-stage');
+      var heroConsole = byId('hero-console');
+      var consoleTabs = Array.prototype.slice.call(document.querySelectorAll('.console-tab'));
+      var stageEl = byId('console-stage');
+      var consoleKeys = ['cbt', 'lab', 'habit', 'ekagrata', 'winter'];
+      var currentConsoleIndex = 0;
+
+      function activateConsoleTab(key) {
+        var item = CONSOLE_DATA[key];
+        if (!item || !stageEl) return;
+        currentConsoleIndex = Math.max(0, consoleKeys.indexOf(key));
+
+        consoleTabs.forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-console-key') === key ? 'true' : 'false');
+        });
+        if (heroConsole) {
+          heroConsole.style.setProperty('--console-accent', item.accent);
+          heroConsole.style.setProperty('--console-soft', item.soft);
+        }
+
+        stageEl.style.opacity = '0.35';
+        setTimeout(function () {
+          var titleEl = byId('stage-title');
+          var routeEl = byId('stage-route');
+          var descEl = byId('stage-desc');
+          var vLabelEl = byId('stage-visual-label');
+          var vMetricEl = byId('stage-visual-metric');
+          var vBarsEl = byId('stage-visual-bars');
+          var linkEl = byId('stage-link');
+          var chipsEl = byId('stage-chips');
+
+          if (titleEl) titleEl.textContent = item.title;
+          if (routeEl) routeEl.textContent = item.route;
+          if (descEl) descEl.textContent = item.desc;
+          if (vLabelEl) vLabelEl.textContent = item.visualLabel;
+          if (vMetricEl) vMetricEl.textContent = item.visualMetric;
+          if (vBarsEl) {
+            vBarsEl.innerHTML = item.bars.map(function (b) {
+              return '<span class="stage-vbar ' + (b.lit ? 'is-lit' : '') + '">' + escapeHtml(b.text) + '</span>';
+            }).join('');
+          }
+          if (linkEl) linkEl.setAttribute('href', item.url);
+          if (chipsEl) {
+            chipsEl.innerHTML = item.chips.map(function (c) {
+              return '<span class="stage-chip">' + escapeHtml(c) + '</span>';
+            }).join('');
+          }
+          stageEl.style.opacity = '1';
+        }, 120);
+      }
+
       consoleTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          var key = tab.getAttribute('data-console-key');
-          var item = CONSOLE_DATA[key];
-          if (!item || !stageEl) return;
-
-          consoleTabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
-          if (heroConsole) {
-            heroConsole.style.setProperty('--console-accent', item.accent);
-            heroConsole.style.setProperty('--console-soft', item.soft);
-          }
-
-          stageEl.style.opacity = '0.35';
-          setTimeout(function () {
-            document.getElementById('stage-title').textContent = item.title;
-            document.getElementById('stage-route').textContent = item.route;
-            document.getElementById('stage-desc').textContent = item.desc;
-            document.getElementById('stage-visual-label').textContent = item.visualLabel;
-            document.getElementById('stage-visual-metric').textContent = item.visualMetric;
-            document.getElementById('stage-visual-bars').innerHTML = item.bars.map(function (b) {
-              return '<span class="stage-vbar ' + (b.lit ? 'is-lit' : '') + '">' + b.text + '</span>';
-            }).join('');
-            document.getElementById('stage-link').setAttribute('href', item.url);
-            document.getElementById('stage-chips').innerHTML = item.chips.map(function (c) {
-              return '<span class="stage-chip">' + c + '</span>';
-            }).join('');
-            stageEl.style.opacity = '1';
-          }, 120);
+          activateConsoleTab(tab.getAttribute('data-console-key'));
         });
       });
 
-      /* 9. Inside-the-Card Live Mini-Animations & Interactive Controls */
-      var heatmapEl = document.getElementById('sim-habit-heatmap');
+      if (stageEl) {
+        var touchStartX = 0;
+        stageEl.addEventListener('touchstart', function (e) {
+          if (e.changedTouches && e.changedTouches[0]) {
+            touchStartX = e.changedTouches[0].clientX;
+          }
+        }, { passive: true });
+        stageEl.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 48) {
+            var nextIdx = dx < 0
+              ? (currentConsoleIndex + 1) % consoleKeys.length
+              : (currentConsoleIndex - 1 + consoleKeys.length) % consoleKeys.length;
+            activateConsoleTab(consoleKeys[nextIdx]);
+          }
+        }, { passive: true });
+      }
+
+      /* 10. Category Filtering */
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var projectCards = document.querySelectorAll('.project-dossier');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+
+          projectCards.forEach(function (card) {
+            var matches = filter === 'all' || card.getAttribute('data-category') === filter;
+            if (!matches) {
+              card.classList.add('is-filtering-out');
+              setTimeout(function () { card.hidden = true; }, 220);
+            } else {
+              card.hidden = false;
+              requestAnimationFrame(function () {
+                card.classList.remove('is-filtering-out');
+              });
+            }
+          });
+        });
+      });
+
+      /* 11. Card 1: CBT Test Studio Interactive Mini-Exam */
+      var CBT_QUESTIONS = [
+        { q: 'SI unit of electric flux is:', opts: ['A. N·m²/C', 'B. V/m', 'C. C/m²', 'D. J/C'], ans: 0 },
+        { q: 'Which hybridization gives a tetrahedral geometry?', opts: ['A. sp', 'B. sp²', 'C. sp³', 'D. dsp²'], ans: 2 },
+        { q: 'Derivative of sin(2x) with respect to x is:', opts: ['A. cos(2x)', 'B. 2cos(2x)', 'C. -2cos(2x)', 'D. 2sin(x)'], ans: 1 },
+        { q: 'According to Faraday’s law, induced EMF in a closed loop is proportional to:', opts: ['A. Magnetic flux', 'B. Rate of flux change', 'C. Loop resistance', 'D. Core permeability'], ans: 1 },
+        { q: 'Powerhouse of the eukaryotic cell is:', opts: ['A. Ribosome', 'B. Golgi body', 'C. Mitochondria', 'D. Lysosome'], ans: 2 },
+        { q: 'Ohm’s law holds true when temperature remains:', opts: ['A. Constant', 'B. Increasing', 'C. Decreasing', 'D. Zero Kelvin'], ans: 0 },
+        { q: 'pH of a neutral aqueous solution at 25°C is:', opts: ['A. 0', 'B. 5', 'C. 7', 'D. 14'], ans: 2 },
+        { q: 'Value of lim (x → 0) [sin(x) / x] equals:', opts: ['A. 0', 'B. 1', 'C. ∞', 'D. -1'], ans: 1 }
+      ];
+
+      var cbtQTitle = byId('sim-cbt-qtitle');
+      var cbtQEl = byId('sim-cbt-q');
+      var cbtOpts = Array.prototype.slice.call(document.querySelectorAll('#sim-cbt-opts .cbt-opt'));
+      var palCells = Array.prototype.slice.call(document.querySelectorAll('#sim-cbt-palette .pal-cell'));
+      var currentCbtIdx = 3;
+      var cbtUserInteracted = false;
+
+      function loadCbtQuestion(qIndex) {
+        var item = CBT_QUESTIONS[qIndex];
+        if (!item) return;
+        currentCbtIdx = qIndex;
+        if (cbtQTitle) cbtQTitle.textContent = 'Mock Exam • Question ' + (qIndex + 1);
+        if (cbtQEl) cbtQEl.textContent = item.q;
+        cbtOpts.forEach(function (btn, idx) {
+          btn.textContent = item.opts[idx] || '';
+          btn.classList.toggle('is-selected', idx === item.ans);
+        });
+        palCells.forEach(function (cell, idx) {
+          cell.classList.toggle('is-active', idx === qIndex);
+        });
+      }
+
+      cbtOpts.forEach(function (optBtn) {
+        optBtn.addEventListener('click', function () {
+          cbtUserInteracted = true;
+          cbtOpts.forEach(function (b) { b.classList.remove('is-selected'); });
+          optBtn.classList.add('is-selected');
+          if (palCells[currentCbtIdx]) {
+            palCells[currentCbtIdx].classList.add('is-done');
+          }
+        });
+      });
+
+      palCells.forEach(function (cell) {
+        cell.addEventListener('click', function () {
+          cbtUserInteracted = true;
+          var idx = Number(cell.getAttribute('data-qidx')) || 0;
+          loadCbtQuestion(idx);
+        });
+      });
+
+      /* 12. Card 2: Practical Lab Live Sine Wave + Voltage Slider */
+      var labSlider = byId('sim-lab-slider');
+      var labReadout = byId('sim-lab-readout');
+      var labWave1 = byId('sim-lab-wave-1');
+      var labWave2 = byId('sim-lab-wave-2');
+      var labVoltage = 12;
+      var wavePhase = 0;
+
+      function buildWavePath(amplitude, frequency, phase) {
+        var points = [];
+        for (var x = 0; x <= 360; x += 6) {
+          var rad = (x / 360) * Math.PI * 2 * frequency + phase;
+          var y = 44 - Math.sin(rad) * amplitude;
+          points.push((x === 0 ? 'M' : 'L') + x + ' ' + y.toFixed(1));
+        }
+        return points.join(' ');
+      }
+
+      if (labSlider && labReadout) {
+        labSlider.addEventListener('input', function () {
+          labVoltage = Number(labSlider.value) || 12;
+          var hz = Math.round(30 + labVoltage * 1.7);
+          labReadout.textContent = labVoltage.toFixed(1) + 'V • ' + hz + 'Hz';
+        });
+      }
+
+      if (labWave1 && labWave2) {
+        function animateLabWave() {
+          var amp = 8 + (labVoltage / 24) * 26;
+          var freq = 3.2 + (labVoltage / 24) * 2.4;
+          labWave1.setAttribute('d', buildWavePath(amp, freq, wavePhase));
+          labWave2.setAttribute('d', buildWavePath(amp * 0.62, freq * 0.85, -wavePhase * 0.75));
+          wavePhase += reducedMotion ? 0 : (0.08 + (labVoltage / 24) * 0.06);
+          requestAnimationFrame(animateLabWave);
+        }
+        requestAnimationFrame(animateLabWave);
+      }
+
+      /* 13. Card 3: HabitTracker Heatmap & Interactive Checkboxes */
+      var heatmapEl = byId('sim-habit-heatmap');
       if (heatmapEl) {
         var levels = ['lvl-2', 'lvl-3', 'lvl-1', 'lvl-3', 'lvl-2', '', 'lvl-2', 'lvl-3', 'lvl-3', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-2', 'lvl-3'];
         heatmapEl.innerHTML = levels.map(function (lvl) {
@@ -2699,45 +2844,10 @@
         }).join('');
       }
 
-      /* Interactive CBT Option Selector */
-      var cbtOpts = document.querySelectorAll('#sim-cbt-opts .cbt-opt');
-      var palCells = document.querySelectorAll('#sim-cbt-palette .pal-cell');
-      var cbtUserInteracted = false;
-      cbtOpts.forEach(function (opt, idx) {
-        opt.addEventListener('click', function () {
-          cbtUserInteracted = true;
-          cbtOpts.forEach(function (o, i) { o.classList.toggle('is-selected', i === idx); });
-          if (palCells[3]) {
-            palCells[3].classList.remove('is-active');
-            palCells[3].classList.add('is-done');
-          }
-          if (palCells[4]) palCells[4].classList.add('is-active');
-        });
-      });
-
-      /* Interactive Practical Lab Voltage Slider */
-      var labSlider = document.getElementById('sim-lab-slider');
-      var labReadout = document.getElementById('sim-lab-readout');
-      var labWave1 = document.getElementById('sim-lab-wave-1');
-      if (labSlider && labReadout) {
-        labSlider.addEventListener('input', function () {
-          var v = Number(labSlider.value) || 12;
-          var hz = Math.round(30 + v * 1.7);
-          labReadout.textContent = v.toFixed(1) + 'V • ' + hz + 'Hz';
-          if (labWave1) {
-            var peak = Math.max(4, Math.round(44 - v * 1.55));
-            labWave1.setAttribute(
-              'd',
-              'M0 44 Q 15 ' + peak + ', 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44'
-            );
-          }
-        });
-      }
-
-      /* Interactive HabitTracker Checkboxes */
-      var habitItems = document.querySelectorAll('#sim-habit-rows .habit-item');
-      var streakEl = document.getElementById('sim-habit-streak');
+      var habitItems = Array.prototype.slice.call(document.querySelectorAll('#sim-habit-rows .habit-item'));
+      var streakEl = byId('sim-habit-streak');
       var habitUserInteracted = false;
+
       function syncHabitStreak() {
         var checkedCount = document.querySelectorAll('#sim-habit-rows .habit-item.is-checked').length;
         if (streakEl) streakEl.textContent = (13 + checkedCount) + ' Day Streak';
@@ -2745,6 +2855,7 @@
           heatmapEl.lastElementChild.className = 'hm-cell ' + (checkedCount === 3 ? 'lvl-3' : checkedCount === 2 ? 'lvl-2' : 'lvl-1');
         }
       }
+
       habitItems.forEach(function (item) {
         item.addEventListener('click', function () {
           habitUserInteracted = true;
@@ -2756,10 +2867,10 @@
         });
       });
 
-      /* Interactive Ekagrata Pause/Resume Focus */
+      /* 14. Card 4: Ekagrata Focus Pause/Resume */
       var ekaPaused = false;
-      var ekaStage = document.getElementById('sim-ekagrata-stage');
-      var ekaToggleBtn = document.getElementById('sim-ekagrata-toggle');
+      var ekaStage = byId('sim-ekagrata-stage');
+      var ekaToggleBtn = byId('sim-ekagrata-toggle');
       if (ekaToggleBtn && ekaStage) {
         ekaToggleBtn.addEventListener('click', function () {
           ekaPaused = !ekaPaused;
@@ -2768,10 +2879,10 @@
         });
       }
 
-      /* Interactive Winter Arc Daily Quest */
-      var arcQuest = document.getElementById('sim-arc-quest');
-      var arcPct = document.getElementById('sim-arc-pct');
-      var arcFill = document.getElementById('sim-arc-fill');
+      /* 15. Card 5: Winter Arc Daily Quest Toggle */
+      var arcQuest = byId('sim-arc-quest');
+      var arcPct = byId('sim-arc-pct');
+      var arcFill = byId('sim-arc-fill');
       if (arcQuest) {
         arcQuest.addEventListener('click', function () {
           var done = !arcQuest.classList.contains('is-checked');
@@ -2783,9 +2894,10 @@
         });
       }
 
+      /* 16. Background Live Timers for CBT, Ekagrata & HabitTracker */
       if (!reducedMotion) {
         var cbtSecs = 2 * 3600 + 44 * 60 + 18;
-        var cbtTimerEl = document.getElementById('sim-cbt-timer');
+        var cbtTimerEl = byId('sim-cbt-timer');
         var stepTick = 0;
 
         setInterval(function () {
@@ -2804,17 +2916,10 @@
               opt.classList.toggle('is-selected', idx === activeOpt);
             });
           }
-          if (!cbtUserInteracted && stepTick % 4 === 0 && palCells.length) {
-            var activeCell = (Math.floor(stepTick / 4) % 5) + 3;
-            palCells.forEach(function (cell, idx) {
-              cell.classList.toggle('is-active', idx === activeCell);
-              if (idx < activeCell) cell.classList.add('is-done');
-            });
-          }
         }, 1000);
 
         var ekaSecs = 24 * 60 + 59;
-        var ekaClockEl = document.getElementById('sim-ekagrata-clock');
+        var ekaClockEl = byId('sim-ekagrata-clock');
         setInterval(function () {
           if (ekaPaused) return;
           ekaSecs = ekaSecs > 1200 ? ekaSecs - 1 : 25 * 60;
@@ -2838,56 +2943,8 @@
         }, 3200);
       }
 
-      /* 10. Mobile Navigation */
-      var menuToggle = document.getElementById('mobile-menu-toggle');
-      var mobileNav = document.getElementById('mobile-nav');
-      function setMobileNav(open) {
-        if (!menuToggle || !mobileNav) return;
-        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        mobileNav.classList.toggle('is-open', open);
-        mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
-        document.body.style.overflow = open ? 'hidden' : '';
-      }
-
-      if (menuToggle && mobileNav) {
-        menuToggle.addEventListener('click', function () {
-          setMobileNav(menuToggle.getAttribute('aria-expanded') !== 'true');
-        });
-        mobileNav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () { setMobileNav(false); });
-        });
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { setMobileNav(false); }
-      });
-
-      /* 11. Fluid Category Filtering */
-      var filterBtns = document.querySelectorAll('.filter-btn');
-      var projectCards = document.querySelectorAll('.project-dossier');
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-
-          projectCards.forEach(function (card) {
-            var matches = filter === 'all' || card.getAttribute('data-category') === filter;
-            if (!matches) {
-              card.classList.add('is-filtering-out');
-              setTimeout(function () { card.hidden = true; }, 220);
-            } else {
-              card.hidden = false;
-              requestAnimationFrame(function () {
-                card.classList.remove('is-filtering-out');
-              });
-            }
-          });
-        });
-      });
-
-      /* 12. Capability Service Pre-Selection & Copy Email */
-      var serviceSelect = document.getElementById('contact-service');
+      /* 17. Capability Service Pre-Selection & Copy Email */
+      var serviceSelect = byId('contact-service');
       document.querySelectorAll('[data-select-service]').forEach(function (trigger) {
         trigger.addEventListener('click', function () {
           var targetService = trigger.getAttribute('data-select-service');
@@ -2895,7 +2952,7 @@
         });
       });
 
-      var copyBtn = document.getElementById('copy-email-btn');
+      var copyBtn = byId('copy-email-btn');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           var email = 'asvirostudio@gmail.com';
@@ -2905,7 +2962,7 @@
           tempInput.select();
           try {
             document.execCommand('copy');
-            copyBtn.textContent = 'Copied';
+            copyBtn.textContent = 'Copied ✓';
             setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 2200);
           } catch (_) {
             copyBtn.textContent = email;
@@ -2914,19 +2971,10 @@
         });
       }
 
-      /* 13. Validated Contact Form Submission (/api/contact) */
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      var contactForm = document.getElementById('contact-form');
-      var statusBox = document.getElementById('form-status');
-      var submitBtn = document.getElementById('contact-submit-btn');
+      /* 18. Validated Contact Form Submission (/api/contact) */
+      var contactForm = byId('contact-form');
+      var statusBox = byId('form-status');
+      var submitBtn = byId('contact-submit-btn');
 
       function showStatus(type, htmlMessage) {
         if (!statusBox) return;
@@ -2937,12 +2985,12 @@
       if (contactForm) {
         contactForm.addEventListener('submit', async function (e) {
           e.preventDefault();
-          var nameVal = (document.getElementById('contact-name').value || '').trim();
-          var emailVal = (document.getElementById('contact-email').value || '').trim();
-          var serviceVal = (document.getElementById('contact-service').value || '').trim();
-          var messageVal = (document.getElementById('contact-message').value || '').trim();
-          var websiteVal = (document.getElementById('contact-website').value || '').trim();
-          var tsVal = (document.getElementById('contact-ts').value || '').trim();
+          var nameVal = (byId('contact-name').value || '').trim();
+          var emailVal = (byId('contact-email').value || '').trim();
+          var serviceVal = (byId('contact-service').value || '').trim();
+          var messageVal = (byId('contact-message').value || '').trim();
+          var websiteVal = (byId('contact-website').value || '').trim();
+          var tsVal = (byId('contact-ts').value || '').trim();
 
           if (nameVal.length < 2) { showStatus('error', 'Please enter your name (at least 2 characters).'); return; }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { showStatus('error', 'Please enter a valid email address.'); return; }
