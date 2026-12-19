@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" width="180" height="44" fill="none" role="img" aria-label="ASVIRO Studio">
-  <rect x="2" y="4" width="36" height="36" rx="8" fill="#0F182D" stroke="#2563EB" stroke-width="1.5"/>
-  <path d="M20 10L29.5 30H25.2L23.1 25.3H16.9L14.8 30H10.5L20 10Z" fill="#F8FAFC"/>
-  <path d="M20 16.1L18.2 21.3H21.8L20 16.1Z" fill="#060B16"/>
-  <circle cx="29" cy="11.5" r="2.5" fill="#06B6D4"/>
-  <text x="48" y="25" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em">ASVIRO</text>
-  <text x="49" y="36" fill="#06B6D4" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500" letter-spacing="0.16em">STUDIO</text>
-</svg>
