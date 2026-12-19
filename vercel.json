@@ -1,0 +1,51 @@
+{
+"$schema": "https://openapi.vercel.sh/vercel.json",
+"cleanUrls": true,
+"trailingSlash": false,
+"functions": {
+"api/contact.js": {
+"maxDuration": 15
+},
+"cbt/ai-coach.js": {
+"maxDuration": 30
+}
+},
+"rewrites": [
+{
+"source": "/cbt/ai-coach",
+"destination": "/cbt/ai-coach.js"
+}
+],
+"headers": [
+{
+"source": "/(.)",
+"headers": [
+{
+"key": "X-Content-Type-Options",
+"value": "nosniff"
+},
+{
+"key": "X-Frame-Options",
+"value": "SAMEORIGIN"
+},
+{
+"key": "Referrer-Policy",
+"value": "strict-origin-when-cross-origin"
+},
+{
+"key": "Permissions-Policy",
+"value": "camera=(), microphone=(), geolocation=()"
+}
+]
+},
+{
+"source": "/practical-lab/experiments/(.\.js)",
+"headers": [
+{
+"key": "Cache-Control",
+"value": "public, max-age=86400, stale-while-revalidate=604800"
+}
+]
+}
+]
+}
