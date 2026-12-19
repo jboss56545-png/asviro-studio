@@ -772,6 +772,51 @@
     }
     .stage-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
     .stage-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
+    .stage-visual-box {
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid var(--console-accent);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .stage-visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .stage-visual-metric {
+      color: var(--console-accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .stage-visual-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .stage-vbar {
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .stage-vbar.is-lit {
+      background: var(--console-soft);
+      border-color: var(--console-accent);
+      color: #FFFFFF;
+    }
     .stage-chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .stage-chip {
       font-size: 0.76rem;
@@ -932,21 +977,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stage-app-label {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(11, 15, 26, 0.9);
+      border: 1px solid var(--p-border);
+      box-shadow: 0 4px 16px -4px var(--p-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .stage-app-bar {
+      width: 4px;
+      height: 15px;
+      border-radius: 4px;
+      background: var(--p-accent);
+      box-shadow: 0 0 10px var(--p-accent);
+      flex-shrink: 0;
     }
     .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--p-soft);
       border: 1px solid var(--p-border);
       color: var(--p-accent-light);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 600;
     }
     .live-pill i {
@@ -990,14 +1056,20 @@
     }
     .cbt-options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .cbt-opt {
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 7px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       font-size: 0.76rem;
       font-weight: 500;
       color: var(--text-secondary);
-      transition: all 320ms ease;
+      text-align: left;
+      cursor: pointer;
+      transition: all 260ms ease;
+    }
+    .cbt-opt:hover {
+      border-color: var(--p-border);
+      color: var(--text-primary);
     }
     .cbt-opt.is-selected {
       border-color: var(--p-accent);
@@ -1068,40 +1140,31 @@
       font-weight: 500;
       color: var(--text-secondary);
     }
-    .lab-slider-track {
+    .lab-range {
       flex: 1;
+      accent-color: #10B981;
       height: 6px;
-      background: var(--bg-surface);
-      border-radius: 999px;
-      position: relative;
-      overflow: hidden;
-    }
-    .lab-slider-fill {
-      height: 100%;
-      width: 65%;
-      background: linear-gradient(90deg, var(--p-accent), var(--p-accent-light));
-      border-radius: 999px;
-      animation: sliderSweep 4.5s ease-in-out infinite alternate;
-    }
-    @keyframes sliderSweep {
-      0% { width: 28%; }
-      100% { width: 88%; }
+      cursor: pointer;
     }
 
     /* 3. HabitTracker Live Streak & Heatmap Animation */
     .habit-rows { display: flex; flex-direction: column; gap: 7px; }
     .habit-item {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 6px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       font-size: 0.78rem;
       color: var(--text-secondary);
-      transition: all 320ms ease;
+      cursor: pointer;
+      text-align: left;
+      transition: all 260ms ease;
     }
+    .habit-item:hover { border-color: var(--p-border); }
     .habit-item.is-checked {
       border-color: var(--p-border);
       color: var(--text-primary);
@@ -1130,66 +1193,120 @@
       padding-top: 4px;
     }
     .hm-cell {
-      aspect-ratio: 1;
+      height: 13px;
       border-radius: 3px;
-      background: rgba(148, 163, 184, 0.12);
-      transition: background-color 400ms ease, transform 300ms ease;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background-color 260ms ease, transform 260ms ease;
     }
-    .hm-cell.lvl-1 { background: rgba(245, 158, 11, 0.32); }
-    .hm-cell.lvl-2 { background: rgba(245, 158, 11, 0.65); }
-    .hm-cell.lvl-3 { background: #FBBF24; transform: scale(1.06); }
+    .hm-cell.lvl-1 { background: rgba(245, 158, 11, 0.28); border-color: rgba(245, 158, 11, 0.35); }
+    .hm-cell.lvl-2 { background: rgba(245, 158, 11, 0.56); border-color: rgba(245, 158, 11, 0.65); }
+    .hm-cell.lvl-3 { background: #F59E0B; border-color: #FCD34D; box-shadow: 0 0 8px rgba(245, 158, 11, 0.42); }
 
-    /* 4. Ekagrata Live Focus Ring Animation */
-    .ekagrata-stage {
+    /* 4. Ekagrata Realistic Brain & Calm Waves Animation */
+    .ekagrata-mind-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mind-canvas {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(139, 92, 246, 0.22) 0%, rgba(17, 22, 40, 0.94) 62%, rgba(8, 11, 20, 0.98) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 10px;
+      padding: 4px 6px;
+      overflow: hidden;
+    }
+    .mind-aura {
+      transform-origin: 170px 58px;
+      animation: calmAuraBreath 5.2s ease-in-out infinite alternate;
+    }
+    @keyframes calmAuraBreath {
+      0% { opacity: 0.5; transform: scale(0.93); }
+      100% { opacity: 0.95; transform: scale(1.07); }
+    }
+    .brain-core {
+      animation: brainCalmGlow 4.6s ease-in-out infinite alternate;
+    }
+    @keyframes brainCalmGlow {
+      0% { filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.38)); }
+      100% { filter: drop-shadow(0 0 14px rgba(196, 181, 253, 0.78)); }
+    }
+    .calm-wave-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 26 14;
+      animation: calmWaveFlow 3.2s linear infinite;
+    }
+    .calm-wave-line.wave-2 {
+      stroke-dasharray: 32 16;
+      animation-duration: 4.1s;
+    }
+    .calm-wave-line.wave-3 {
+      stroke-dasharray: 22 14;
+      animation-duration: 4.9s;
+    }
+    @keyframes calmWaveFlow {
+      from { stroke-dashoffset: 80; }
+      to { stroke-dashoffset: 0; }
+    }
+    .mind-ring {
+      fill: none;
+      stroke: rgba(196, 181, 253, 0.35);
+      stroke-width: 1.1;
+      transform-origin: 170px 58px;
+      animation: brainWaveExpand 4.8s ease-out infinite;
+    }
+    .mind-ring.r2 { animation-delay: 2.4s; }
+    @keyframes brainWaveExpand {
+      0% { opacity: 0.65; transform: scale(0.76); }
+      100% { opacity: 0; transform: scale(1.38); }
+    }
+    .synapse-node {
+      animation: synapsePulse 3s ease-in-out infinite alternate;
+    }
+    .synapse-node.n2 { animation-delay: 1s; }
+    .synapse-node.n3 { animation-delay: 2s; }
+    @keyframes synapsePulse {
+      0% { opacity: 0.35; r: 1.4; }
+      100% { opacity: 1; r: 2.3; }
+    }
+    .ekagrata-footer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 6px 4px;
-    }
-    .focus-ring-wrap {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .focus-ring-svg { transform: rotate(-90deg); width: 96px; height: 96px; }
-    .focus-ring-bg { stroke: rgba(148, 163, 184, 0.15); stroke-width: 6; fill: none; }
-    .focus-ring-fg {
-      stroke: var(--p-accent);
-      stroke-width: 6;
-      stroke-linecap: round;
-      fill: none;
-      stroke-dasharray: 251;
-      stroke-dashoffset: 62;
-      animation: focusBreath 6s ease-in-out infinite alternate;
-    }
-    @keyframes focusBreath {
-      0% { stroke-dashoffset: 84; }
-      100% { stroke-dashoffset: 28; }
-    }
-    .focus-time {
-      position: absolute;
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
-    }
-    .ekagrata-meta { display: flex; flex-direction: column; gap: 7px; flex: 1; }
-    .ekagrata-task {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-primary);
+      gap: 8px;
       background: var(--bg-surface);
-      padding: 8px 10px;
+      padding: 8px 11px;
       border-radius: 7px;
       border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
     }
-    .ekagrata-note { font-size: 0.75rem; color: var(--p-accent-light); font-weight: 500; }
+    .ekagrata-task-text {
+      color: var(--text-primary);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ekagrata-calm-tag {
+      color: var(--p-accent-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.34);
+      cursor: pointer;
+    }
+    .ekagrata-mind-stage.is-paused .calm-wave-line,
+    .ekagrata-mind-stage.is-paused .mind-aura,
+    .ekagrata-mind-stage.is-paused .mind-ring,
+    .ekagrata-mind-stage.is-paused .synapse-node {
+      animation-play-state: paused;
+    }
 
     /* 5. Winter Arc Seasonal Sprint Animation */
     .arc-progress-bar {
@@ -1595,6 +1712,18 @@
               </div>
               <p class="stage-desc" id="stage-desc">Practice timed computer-based exams, build custom question sets, and get step-by-step explanations from the built-in AI Study Coach.</p>
             </div>
+            <div class="stage-visual-box" id="stage-visual-box">
+              <div class="stage-visual-top">
+                <span id="stage-visual-label">Live Exam Hall Simulation</span>
+                <span class="stage-visual-metric" id="stage-visual-metric">Timer Active &bull; 90 Qs</span>
+              </div>
+              <div class="stage-visual-bars" id="stage-visual-bars">
+                <span class="stage-vbar is-lit">Q1 &#10003;</span>
+                <span class="stage-vbar is-lit">Q2 &#10003;</span>
+                <span class="stage-vbar is-lit">Q3 Active</span>
+                <span class="stage-vbar">AI Help</span>
+              </div>
+            </div>
             <div class="stage-chips" id="stage-chips">
               <span class="stage-chip">Timed Exam Hall UI</span>
               <span class="stage-chip">Custom Test Builder</span>
@@ -1632,14 +1761,36 @@
             <div class="dossier-grid">
               <div class="live-stage-wrap">
                 <div class="stage-chrome">
-                  <span>Inside CBT Test Studio</span>
-                  <span class="live-pill"><i></i> Live Preview</span>
+                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>CBT Test Studio</span>
+                  <span class="live-pill"><i></i> Live Exam UI</span>
                 </div>
-                <div class="sim-screen" aria-hidden="true">
+                <div class="sim-screen">
                   <div class="sim-header">
-                    <span class="sim-title">Mock Exam &bull; Question 14</span>
+                    <span class="sim-title">Mock Exam &bull; Question 4</span>
                     <span class="sim-badge" id="sim-cbt-timer">02:44:18</span>
                   </div>
+                  <div class="cbt-question" id="sim-cbt-q">
+                    According to Faraday&rsquo;s law, induced EMF in a closed loop is proportional to:
+                  </div>
+                  <div class="cbt-options" id="sim-cbt-opts">
+                    <button type="button" class="cbt-opt" data-opt="0">A. Magnetic flux</button>
+                    <button type="button" class="cbt-opt is-selected" data-opt="1">B. Rate of flux change</button>
+                    <button type="button" class="cbt-opt" data-opt="2">C. Loop resistance</button>
+                    <button type="button" class="cbt-opt" data-opt="3">D. Core permeability</button>
+                  </div>
+                  <div class="cbt-palette" id="sim-cbt-palette">
+                    <span class="pal-cell is-done">1</span>
+                    <span class="pal-cell is-done">2</span>
+                    <span class="pal-cell is-done">3</span>
+                    <span class="pal-cell is-active">4</span>
+                    <span class="pal-cell">5</span>
+                    <span class="pal-cell">6</span>
+                    <span class="pal-cell">7</span>
+                    <span class="pal-cell">8</span>
+                  </div>
+                </div>
+                <p class="stage-caption">Tap any MCQ option above to test the live exam selector and question palette.</p>
+              </div>
                   <div class="cbt-question" id="sim-cbt-q">
                     According to Faraday&rsquo;s law, induced EMF in a closed loop is proportional to:
                   </div>
@@ -1689,14 +1840,29 @@
             <div class="dossier-grid">
               <div class="live-stage-wrap">
                 <div class="stage-chrome">
-                  <span>Inside Practical Lab</span>
-                  <span class="live-pill"><i></i> 95 Interactive Labs</span>
+                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>Practical Lab</span>
+                  <span class="live-pill"><i></i> 95 STEM Labs</span>
                 </div>
-                <div class="sim-screen" aria-hidden="true">
+                <div class="sim-screen">
                   <div class="sim-header">
                     <span class="sim-title">Wave &amp; Circuit Simulator</span>
                     <span class="sim-badge" id="sim-lab-readout">12.4V &bull; 50Hz</span>
                   </div>
+                  <div class="lab-scope">
+                    <svg viewBox="0 0 360 88" width="100%" height="88" preserveAspectRatio="none" aria-hidden="true">
+                      <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
+                      <path class="lab-wave-2" id="sim-lab-wave-2" d="M0 44 Q 15 12, 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44"/>
+                      <path class="lab-wave" id="sim-lab-wave-1" d="M0 44 Q 15 8, 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44"/>
+                    </svg>
+                  </div>
+                  <div class="lab-controls">
+                    <label for="sim-lab-slider">Voltage</label>
+                    <input type="range" id="sim-lab-slider" class="lab-range" min="4" max="24" value="12" aria-label="Adjust simulated voltage">
+                    <span>Live Graph</span>
+                  </div>
+                </div>
+                <p class="stage-caption">Drag the voltage slider to adjust wave amplitude and live circuit readings.</p>
+              </div>
                   <div class="lab-scope">
                     <svg viewBox="0 0 360 88" width="100%" height="88" preserveAspectRatio="none">
                       <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
@@ -1740,14 +1906,23 @@
             <div class="dossier-grid">
               <div class="live-stage-wrap">
                 <div class="stage-chrome">
-                  <span>Inside HabitTracker Pro</span>
+                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>HabitTracker Pro</span>
                   <span class="live-pill"><i></i> Streak Tracker</span>
                 </div>
-                <div class="sim-screen" aria-hidden="true">
+                <div class="sim-screen">
                   <div class="sim-header">
                     <span class="sim-title">Today&rsquo;s Priorities</span>
                     <span class="sim-badge" id="sim-habit-streak">15 Day Streak</span>
                   </div>
+                  <div class="habit-rows" id="sim-habit-rows">
+                    <button type="button" class="habit-item is-checked"><span>1. Morning Deep Study Block</span><span class="habit-check">&#10003;</span></button>
+                    <button type="button" class="habit-item is-checked"><span>2. Solve 20 Practice Questions</span><span class="habit-check">&#10003;</span></button>
+                    <button type="button" class="habit-item"><span>3. Evening Progress Reflection</span><span class="habit-check"></span></button>
+                  </div>
+                  <div class="heatmap-grid" id="sim-habit-heatmap" aria-hidden="true"></div>
+                </div>
+                <p class="stage-caption">Tap any habit above to check it off and watch the streak &amp; heatmap respond.</p>
+              </div>
                   <div class="habit-rows" id="sim-habit-rows">
                     <div class="habit-item is-checked"><span>1. Morning Deep Study Block</span><span class="habit-check">&#10003;</span></div>
                     <div class="habit-item is-checked"><span>2. Solve 20 Practice Questions</span><span class="habit-check">&#10003;</span></div>
@@ -1784,29 +1959,104 @@
             <div class="dossier-grid">
               <div class="live-stage-wrap">
                 <div class="stage-chrome">
-                  <span>Inside Ekagrata</span>
-                  <span class="live-pill"><i></i> Deep Focus Timer</span>
+                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>Ekagrata Focus</span>
+                  <span class="live-pill"><i></i> Calm Mind Mode</span>
                 </div>
-                <div class="sim-screen" aria-hidden="true">
+                <div class="sim-screen">
                   <div class="sim-header">
-                    <span class="sim-title">Single-Task Focus Mode</span>
-                    <span class="sim-badge">In Session</span>
+                    <span class="sim-title">Deep Alpha Focus</span>
+                    <span class="sim-badge" id="sim-ekagrata-clock">24:59</span>
                   </div>
-                  <div class="ekagrata-stage">
-                    <div class="focus-ring-wrap">
-                      <svg class="focus-ring-svg" viewBox="0 0 96 96">
-                        <circle class="focus-ring-bg" cx="48" cy="48" r="40"/>
-                        <circle class="focus-ring-fg" cx="48" cy="48" r="40"/>
+                  <div class="ekagrata-mind-stage" id="sim-ekagrata-stage">
+                    <div class="mind-canvas">
+                      <svg viewBox="0 0 340 120" width="100%" height="118" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="ekaWaveFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+                            <stop offset="24%" stop-color="#A78BFA" stop-opacity="0.72"/>
+                            <stop offset="50%" stop-color="#F5F3FF" stop-opacity="1"/>
+                            <stop offset="76%" stop-color="#A78BFA" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                          </linearGradient>
+                          <radialGradient id="ekaCoreGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.46"/>
+                            <stop offset="65%" stop-color="#7C3AED" stop-opacity="0.14"/>
+                            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                          </radialGradient>
+                          <linearGradient id="brainCortexGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                            <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.34"/>
+                            <stop offset="52%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.35"/>
+                          </linearGradient>
+                          <linearGradient id="temporalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#5B21B6" stop-opacity="0.38"/>
+                          </linearGradient>
+                        </defs>
+
+                        <!-- Ambient Calm Aura & Expanding Alpha Rings -->
+                        <circle class="mind-aura" cx="170" cy="58" r="54" fill="url(#ekaCoreGlow)"/>
+                        <circle class="mind-ring" cx="170" cy="58" r="46"/>
+                        <circle class="mind-ring r2" cx="170" cy="58" r="46"/>
+
+                        <!-- Background Calm Wave Passing Into Brain -->
+                        <path class="calm-wave-line wave-3" stroke="url(#ekaWaveFade)" stroke-width="1.4"
+                          d="M 6 42 Q 25 31, 44 42 T 82 42 T 120 42 T 158 42 T 196 42 T 234 42 T 272 42 T 310 42 T 334 42"/>
+
+                        <!-- Realistic Anatomical Brain -->
+                        <g class="brain-core">
+                          <!-- Subtle Brainstem -->
+                          <path d="M 155 82 L 151 104 C 154 107, 161 107, 164 104 L 167 83"
+                            fill="rgba(124, 58, 237, 0.24)" stroke="#A78BFA" stroke-width="1.4" stroke-linecap="round"/>
+
+                          <!-- Cerebellum (Striated Hindbrain) -->
+                          <path d="M 118 73 C 115 84, 124 94, 140 94 C 153 94, 161 88, 160 79 C 148 80, 129 77, 118 73 Z"
+                            fill="rgba(109, 40, 217, 0.34)" stroke="#C4B5FD" stroke-width="1.5" stroke-linejoin="round"/>
+                          <path d="M 121 80 Q 139 83, 157 80 M 122 85 Q 139 88, 155 85 M 127 90 Q 139 92, 150 90"
+                            fill="none" stroke="#DDD6FE" stroke-width="1.05" stroke-linecap="round" opacity="0.75"/>
+
+                          <!-- Main Cerebrum (Frontal, Parietal & Occipital Lobes) -->
+                          <path d="M 226 56 C 228 37, 214 21, 191 17 C 169 13, 143 17, 127 28 C 113 38, 109 53, 114 66 C 118 75, 128 80, 142 79 C 164 78, 196 83, 214 75 C 223 71, 226 64, 226 56 Z"
+                            fill="url(#brainCortexGrad)" stroke="#EDE9FE" stroke-width="1.8" stroke-linejoin="round"/>
+
+                          <!-- Cortical Folds (Gyri & Sulci) -->
+                          <path d="M 171 17 C 168 29, 173 39, 167 50" fill="none" stroke="#DDD6FE" stroke-width="1.35" stroke-linecap="round" opacity="0.88"/>
+                          <path d="M 186 21 C 184 31, 193 37, 205 35" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
+                          <path d="M 197 30 C 205 36, 214 38, 222 44" fill="none" stroke="#DDD6FE" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
+                          <path d="M 181 41 C 193 44, 206 46, 220 52" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
+                          <path d="M 177 50 C 189 51, 202 54, 215 61" fill="none" stroke="#DDD6FE" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+                          <path d="M 154 19 C 152 31, 159 39, 153 49" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
+                          <path d="M 138 25 C 141 36, 134 45, 141 55" fill="none" stroke="#DDD6FE" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
+                          <path d="M 123 37 C 129 46, 123 56, 131 64" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.78"/>
+                          <path d="M 117 54 C 124 60, 122 68, 131 73" fill="none" stroke="#DDD6FE" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+
+                          <!-- Temporal Lobe (Layered Front-Lower Cortex) -->
+                          <path d="M 142 66 C 144 55, 159 51, 178 53 C 196 55, 208 63, 205 73 C 202 82, 185 86, 165 84 C 149 82, 140 75, 142 66 Z"
+                            fill="url(#temporalGrad)" stroke="#E9D5FF" stroke-width="1.55" stroke-linejoin="round"/>
+                          <path d="M 150 68 C 165 65, 181 67, 197 70 M 155 76 C 169 74, 183 76, 194 78"
+                            fill="none" stroke="#DDD6FE" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
+
+                          <!-- Soft Neural Activity Nodes -->
+                          <circle class="synapse-node" cx="168" cy="36" r="1.8" fill="#FFFFFF"/>
+                          <circle class="synapse-node n2" cx="195" cy="44" r="1.8" fill="#FFFFFF"/>
+                          <circle class="synapse-node n3" cx="144" cy="48" r="1.8" fill="#FFFFFF"/>
+                          <circle class="synapse-node n2" cx="176" cy="67" r="1.8" fill="#FFFFFF"/>
+                        </g>
+
+                        <!-- Foreground Calm Alpha Waves Passing Through Brain -->
+                        <path class="calm-wave-line" stroke="url(#ekaWaveFade)" stroke-width="1.9"
+                          d="M 6 56 Q 25 43, 44 56 T 82 56 T 120 56 T 158 56 T 196 56 T 234 56 T 272 56 T 310 56 T 334 56"/>
+                        <path class="calm-wave-line wave-2" stroke="url(#ekaWaveFade)" stroke-width="2.1"
+                          d="M 6 68 Q 25 81, 44 68 T 82 68 T 120 68 T 158 68 T 196 68 T 234 68 T 272 68 T 310 68 T 334 68"/>
                       </svg>
-                      <span class="focus-time" id="sim-ekagrata-clock">24:59</span>
                     </div>
-                    <div class="ekagrata-meta">
-                      <div class="ekagrata-task">Goal: Electromagnetism Revision</div>
-                      <span class="ekagrata-note">&bull; Calm, distraction-free study screen</span>
+                    <div class="ekagrata-footer-row">
+                      <span class="ekagrata-task-text">Goal: Electromagnetism Revision</span>
+                      <button type="button" class="ekagrata-calm-tag" id="sim-ekagrata-toggle">Pause Focus</button>
                     </div>
                   </div>
                 </div>
-                <p class="stage-caption">Live preview of the focus ring countdown and single-goal lock inside Ekagrata.</p>
+                <p class="stage-caption">Calm alpha waves flowing through the brain inside Ekagrata&rsquo;s focus mode.</p>
               </div>
 
               <div class="dossier-body">
@@ -1835,14 +2085,25 @@
             <div class="dossier-grid">
               <div class="live-stage-wrap">
                 <div class="stage-chrome">
-                  <span>Inside Winter Arc</span>
-                  <span class="live-pill"><i></i> Sprint Progress</span>
+                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>Winter Arc</span>
+                  <span class="live-pill"><i></i> Sprint Tracker</span>
                 </div>
-                <div class="sim-screen" aria-hidden="true">
+                <div class="sim-screen">
                   <div class="sim-header">
-                    <span class="sim-title">Seasonal Sprint Milestones</span>
-                    <span class="sim-badge">72% Complete</span>
+                    <span class="sim-title">90-Day Discipline Sprint</span>
+                    <span class="sim-badge" id="sim-arc-pct">Day 65 &bull; 72%</span>
                   </div>
+                  <div class="arc-progress-bar"><div class="arc-progress-fill" id="sim-arc-fill"></div></div>
+                  <div class="arc-milestones">
+                    <div class="arc-ms is-reached">Week 1 &#10003;</div>
+                    <div class="arc-ms is-reached">Week 4 &#10003;</div>
+                    <div class="arc-ms is-reached">Week 8 &#10003;</div>
+                    <div class="arc-ms">Week 12</div>
+                  </div>
+                  <button type="button" class="habit-item is-checked" id="sim-arc-quest"><span>Daily Quest: Zero-Distraction Execution</span><span class="habit-check">&#10003;</span></button>
+                </div>
+                <p class="stage-caption">Tap the daily quest to toggle completion inside the 12-week sprint tracker.</p>
+              </div>
                   <div class="arc-progress-bar"><div class="arc-progress-fill"></div></div>
                   <div class="arc-milestones">
                     <div class="arc-ms is-reached">Week 1 &#10003;</div>
@@ -2312,6 +2573,14 @@
           title: 'ASVIRO CBT Test Studio',
           route: 'EdTech',
           desc: 'Practice timed computer-based exams, build custom question sets, and get step-by-step explanations from the built-in AI Study Coach.',
+          visualLabel: 'Live Exam Hall Simulation',
+          visualMetric: 'Timer Active • 90 Qs',
+          bars: [
+            { text: 'Q1 ✓', lit: true },
+            { text: 'Q2 ✓', lit: true },
+            { text: 'Q3 Active', lit: true },
+            { text: 'AI Help', lit: false }
+          ],
           chips: ['Timed Exam Hall UI', 'Custom Test Builder', 'AI Study Coach'],
           url: '/cbt/',
           accent: '#3B82F6',
@@ -2321,6 +2590,14 @@
           title: 'ASVIRO Practical Lab',
           route: '95 Virtual Labs',
           desc: 'Explore 95 interactive simulations in Physics, Chemistry, Biology, and Calculus—adjust variables and watch live graphs respond instantly.',
+          visualLabel: 'Interactive STEM Sandbox',
+          visualMetric: '12.4V • 50Hz Live',
+          bars: [
+            { text: 'Physics', lit: true },
+            { text: 'Chem', lit: true },
+            { text: 'Biology', lit: true },
+            { text: 'Math', lit: true }
+          ],
           chips: ['Physics & Chemistry', 'Biology & Calculus', 'Real-Time Controls'],
           url: '/practical-lab/',
           accent: '#10B981',
@@ -2330,6 +2607,14 @@
           title: 'HabitTracker Pro',
           route: 'Productivity',
           desc: 'Track daily priorities, build consecutive streaks, and monitor your consistency heatmap with instant, private device storage.',
+          visualLabel: 'Consistency & Streak Engine',
+          visualMetric: '15 Day Streak 🔥',
+          bars: [
+            { text: 'Mon ✓', lit: true },
+            { text: 'Tue ✓', lit: true },
+            { text: 'Wed ✓', lit: true },
+            { text: 'Today', lit: false }
+          ],
           chips: ['Daily Check-Ins', 'Streak Counter', 'Instant Save'],
           url: '/habit-tracker/',
           accent: '#F59E0B',
@@ -2339,6 +2624,14 @@
           title: 'Ekagrata Focus System',
           route: 'Deep Focus',
           desc: 'Lock in a single study goal and work through distraction-free countdown sessions inside a calm, low-glare dark workspace.',
+          visualLabel: 'Alpha Wave Calm Focus',
+          visualMetric: '25:00 Deep Session',
+          bars: [
+            { text: '1 Goal', lit: true },
+            { text: 'Calm UI', lit: true },
+            { text: 'Alpha Flow', lit: true },
+            { text: 'Zero Noise', lit: false }
+          ],
           chips: ['Precision Timer', 'Single-Goal Lock', 'Calm Dark Interface'],
           url: '/ekagrata/',
           accent: '#8B5CF6',
@@ -2348,6 +2641,14 @@
           title: 'Winter Arc',
           route: 'Behavioral System',
           desc: 'Turn seasonal self-improvement goals into structured daily quests, weekly milestones, and clear visual progress.',
+          visualLabel: '90-Day Transformation Arc',
+          visualMetric: 'Day 65 / 90 • 72%',
+          bars: [
+            { text: 'W1 ✓', lit: true },
+            { text: 'W4 ✓', lit: true },
+            { text: 'W8 ✓', lit: true },
+            { text: 'W12', lit: false }
+          ],
           chips: ['Daily Quests', 'Weekly Milestones', 'Visual Progress'],
           url: '/winter-arc/',
           accent: '#F43F5E',
@@ -2375,6 +2676,11 @@
             document.getElementById('stage-title').textContent = item.title;
             document.getElementById('stage-route').textContent = item.route;
             document.getElementById('stage-desc').textContent = item.desc;
+            document.getElementById('stage-visual-label').textContent = item.visualLabel;
+            document.getElementById('stage-visual-metric').textContent = item.visualMetric;
+            document.getElementById('stage-visual-bars').innerHTML = item.bars.map(function (b) {
+              return '<span class="stage-vbar ' + (b.lit ? 'is-lit' : '') + '">' + b.text + '</span>';
+            }).join('');
             document.getElementById('stage-link').setAttribute('href', item.url);
             document.getElementById('stage-chips').innerHTML = item.chips.map(function (c) {
               return '<span class="stage-chip">' + c + '</span>';
@@ -2384,7 +2690,7 @@
         });
       });
 
-      /* 9. Inside-the-Card Live Mini-Animations */
+      /* 9. Inside-the-Card Live Mini-Animations & Interactive Controls */
       var heatmapEl = document.getElementById('sim-habit-heatmap');
       if (heatmapEl) {
         var levels = ['lvl-2', 'lvl-3', 'lvl-1', 'lvl-3', 'lvl-2', '', 'lvl-2', 'lvl-3', 'lvl-3', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-2', 'lvl-3'];
@@ -2393,11 +2699,93 @@
         }).join('');
       }
 
+      /* Interactive CBT Option Selector */
+      var cbtOpts = document.querySelectorAll('#sim-cbt-opts .cbt-opt');
+      var palCells = document.querySelectorAll('#sim-cbt-palette .pal-cell');
+      var cbtUserInteracted = false;
+      cbtOpts.forEach(function (opt, idx) {
+        opt.addEventListener('click', function () {
+          cbtUserInteracted = true;
+          cbtOpts.forEach(function (o, i) { o.classList.toggle('is-selected', i === idx); });
+          if (palCells[3]) {
+            palCells[3].classList.remove('is-active');
+            palCells[3].classList.add('is-done');
+          }
+          if (palCells[4]) palCells[4].classList.add('is-active');
+        });
+      });
+
+      /* Interactive Practical Lab Voltage Slider */
+      var labSlider = document.getElementById('sim-lab-slider');
+      var labReadout = document.getElementById('sim-lab-readout');
+      var labWave1 = document.getElementById('sim-lab-wave-1');
+      if (labSlider && labReadout) {
+        labSlider.addEventListener('input', function () {
+          var v = Number(labSlider.value) || 12;
+          var hz = Math.round(30 + v * 1.7);
+          labReadout.textContent = v.toFixed(1) + 'V • ' + hz + 'Hz';
+          if (labWave1) {
+            var peak = Math.max(4, Math.round(44 - v * 1.55));
+            labWave1.setAttribute(
+              'd',
+              'M0 44 Q 15 ' + peak + ', 30 44 T 60 44 T 90 44 T 120 44 T 150 44 T 180 44 T 210 44 T 240 44 T 270 44 T 300 44 T 330 44 T 360 44 T 390 44 T 420 44'
+            );
+          }
+        });
+      }
+
+      /* Interactive HabitTracker Checkboxes */
+      var habitItems = document.querySelectorAll('#sim-habit-rows .habit-item');
+      var streakEl = document.getElementById('sim-habit-streak');
+      var habitUserInteracted = false;
+      function syncHabitStreak() {
+        var checkedCount = document.querySelectorAll('#sim-habit-rows .habit-item.is-checked').length;
+        if (streakEl) streakEl.textContent = (13 + checkedCount) + ' Day Streak';
+        if (heatmapEl && heatmapEl.lastElementChild) {
+          heatmapEl.lastElementChild.className = 'hm-cell ' + (checkedCount === 3 ? 'lvl-3' : checkedCount === 2 ? 'lvl-2' : 'lvl-1');
+        }
+      }
+      habitItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          habitUserInteracted = true;
+          var nowChecked = !item.classList.contains('is-checked');
+          item.classList.toggle('is-checked', nowChecked);
+          var chk = item.querySelector('.habit-check');
+          if (chk) chk.innerHTML = nowChecked ? '&#10003;' : '';
+          syncHabitStreak();
+        });
+      });
+
+      /* Interactive Ekagrata Pause/Resume Focus */
+      var ekaPaused = false;
+      var ekaStage = document.getElementById('sim-ekagrata-stage');
+      var ekaToggleBtn = document.getElementById('sim-ekagrata-toggle');
+      if (ekaToggleBtn && ekaStage) {
+        ekaToggleBtn.addEventListener('click', function () {
+          ekaPaused = !ekaPaused;
+          ekaStage.classList.toggle('is-paused', ekaPaused);
+          ekaToggleBtn.textContent = ekaPaused ? 'Resume Focus' : 'Pause Focus';
+        });
+      }
+
+      /* Interactive Winter Arc Daily Quest */
+      var arcQuest = document.getElementById('sim-arc-quest');
+      var arcPct = document.getElementById('sim-arc-pct');
+      var arcFill = document.getElementById('sim-arc-fill');
+      if (arcQuest) {
+        arcQuest.addEventListener('click', function () {
+          var done = !arcQuest.classList.contains('is-checked');
+          arcQuest.classList.toggle('is-checked', done);
+          var chk = arcQuest.querySelector('.habit-check');
+          if (chk) chk.innerHTML = done ? '&#10003;' : '';
+          if (arcPct) arcPct.textContent = done ? 'Day 65 • 72%' : 'Day 64 • 71%';
+          if (arcFill) arcFill.style.width = done ? '72%' : '71%';
+        });
+      }
+
       if (!reducedMotion) {
         var cbtSecs = 2 * 3600 + 44 * 60 + 18;
         var cbtTimerEl = document.getElementById('sim-cbt-timer');
-        var cbtOpts = document.querySelectorAll('#sim-cbt-opts .cbt-opt');
-        var palCells = document.querySelectorAll('#sim-cbt-palette .pal-cell');
         var stepTick = 0;
 
         setInterval(function () {
@@ -2410,13 +2798,13 @@
           }
 
           stepTick++;
-          if (stepTick % 3 === 0 && cbtOpts.length) {
+          if (!cbtUserInteracted && stepTick % 3 === 0 && cbtOpts.length) {
             var activeOpt = Math.floor(stepTick / 3) % cbtOpts.length;
             cbtOpts.forEach(function (opt, idx) {
               opt.classList.toggle('is-selected', idx === activeOpt);
             });
           }
-          if (stepTick % 4 === 0 && palCells.length) {
+          if (!cbtUserInteracted && stepTick % 4 === 0 && palCells.length) {
             var activeCell = (Math.floor(stepTick / 4) % 5) + 3;
             palCells.forEach(function (cell, idx) {
               cell.classList.toggle('is-active', idx === activeCell);
@@ -2428,6 +2816,7 @@
         var ekaSecs = 24 * 60 + 59;
         var ekaClockEl = document.getElementById('sim-ekagrata-clock');
         setInterval(function () {
+          if (ekaPaused) return;
           ekaSecs = ekaSecs > 1200 ? ekaSecs - 1 : 25 * 60;
           if (ekaClockEl) {
             var em = String(Math.floor(ekaSecs / 60)).padStart(2, '0');
@@ -2436,19 +2825,16 @@
           }
         }, 1000);
 
-        var habitItems = document.querySelectorAll('#sim-habit-rows .habit-item');
-        var streakEl = document.getElementById('sim-habit-streak');
         var habitToggle = false;
         setInterval(function () {
+          if (habitUserInteracted) return;
           habitToggle = !habitToggle;
           if (habitItems[2]) {
             habitItems[2].classList.toggle('is-checked', habitToggle);
             var chk = habitItems[2].querySelector('.habit-check');
             if (chk) chk.innerHTML = habitToggle ? '&#10003;' : '';
           }
-          if (streakEl) {
-            streakEl.textContent = habitToggle ? '16 Day Streak' : '15 Day Streak';
-          }
+          syncHabitStreak();
         }, 3200);
       }
 
