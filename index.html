@@ -6,18 +6,18 @@
   <title>ASVIRO Studio — Ideas into Intelligent Experiences | Digital Product Studio</title>
   <meta name="description" content="ASVIRO Studio designs and builds intelligent educational platforms, computer-based testing systems, interactive STEM simulations, productivity tools, and custom business websites.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#070A12">
+  <meta name="theme-color" content="#06080F">
   <link rel="canonical" href="https://asviro-studio.vercel.app/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASVIRO Studio">
-  <meta property="og:title" content="ASVIRO Studio — Build Smarter. Create Better.">
-  <meta property="og:description" content="From intelligent educational platforms to custom web applications, we design and build practical digital solutions that solve real problems.">
+  <meta property="og:title" content="ASVIRO Studio — Ideas into Intelligent Experiences.">
+  <meta property="og:description" content="We design and build digital products that turn ambitious ideas into useful experiences.">
   <meta property="og:url" content="https://asviro-studio.vercel.app/">
   <meta property="og:image" content="https://asviro-studio.vercel.app/logo.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ASVIRO Studio — Build Smarter. Create Better.">
+  <meta name="twitter:title" content="ASVIRO Studio — Ideas into Intelligent Experiences.">
   <meta name="twitter:description" content="Educational platforms, interactive browser simulations, productivity apps, and custom web experiences.">
   <meta name="twitter:image" content="https://asviro-studio.vercel.app/logo.png">
 
@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/home.css">
 
@@ -57,36 +57,39 @@
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="studio-cursor" id="studio-cursor" aria-hidden="true">
+    <span class="cursor-dot" id="cursor-dot"></span>
+    <span class="cursor-ring" id="cursor-ring"></span>
+  </div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="ASVIRO Studio Home">
         <span class="brand-logo-wrap">
-          <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="36" height="36" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
           <span class="brand-logo-fallback" aria-hidden="true">A</span>
         </span>
         <span class="brand-text">
           <span class="brand-name">ASVIRO</span>
-          <span class="brand-sub">Studio</span>
+          <span class="brand-sub">STUDIO</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="#projects" class="nav-link">Apps</a>
+        <a href="#projects" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">Studio</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#process" class="nav-link">Process</a>
-        <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#contact" class="btn btn-primary header-cta">Start a Project</a>
+        <a href="#contact" class="btn btn-primary header-cta is-magnetic" data-cursor="action">Start a Project</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
-          <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
+          <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
           </svg>
         </button>
       </div>
@@ -95,11 +98,11 @@
 
   <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <ul class="mobile-nav-list">
-      <li><a href="#projects" class="mobile-nav-link">Live Apps <span>5</span></a></li>
-      <li><a href="#services" class="mobile-nav-link">Services <span>4</span></a></li>
-      <li><a href="#process" class="mobile-nav-link">Process <span>6</span></a></li>
-      <li><a href="#about" class="mobile-nav-link">About</a></li>
-      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      <li><a href="#projects" class="mobile-nav-link"><span>01</span>Selected Work</a></li>
+      <li><a href="#about" class="mobile-nav-link"><span>02</span>Studio Identity</a></li>
+      <li><a href="#services" class="mobile-nav-link"><span>03</span>Services</a></li>
+      <li><a href="#process" class="mobile-nav-link"><span>04</span>Process</a></li>
+      <li><a href="#contact" class="mobile-nav-link"><span>05</span>Contact</a></li>
     </ul>
     <div class="mobile-nav-footer">
       <a href="#contact" class="btn btn-primary">Start a Project</a>
@@ -107,82 +110,112 @@
     </div>
   </div>
 
+  <!-- Desktop Animated Section Indicator -->
+  <nav class="section-rail" id="section-rail" aria-label="Section progress">
+    <a href="#hero" class="rail-item is-active" data-section="hero" aria-label="Hero section"><span>01</span></a>
+    <a href="#projects" class="rail-item" data-section="projects" aria-label="Projects section"><span>02</span></a>
+    <a href="#about" class="rail-item" data-section="about" aria-label="Studio identity section"><span>03</span></a>
+    <a href="#services" class="rail-item" data-section="services" aria-label="Services section"><span>04</span></a>
+    <a href="#process" class="rail-item" data-section="process" aria-label="Process section"><span>05</span></a>
+    <a href="#contact" class="rail-item" data-section="contact" aria-label="Contact section"><span>06</span></a>
+  </nav>
+
   <main id="main-content">
-    <!-- Slide 0: Hero with Three.js 5-Node Backdrop -->
+    <!-- SECTION 01 — CINEMATIC HERO EXPERIENCE -->
     <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-arch-grid" aria-hidden="true"></div>
       <div class="hero-3d-backdrop" id="hero-3d-backdrop" aria-hidden="true">
         <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
-        <div class="hero-3d-fallback" id="hero-3d-fallback"></div>
+        <div class="hero-3d-fallback" id="hero-3d-fallback">
+          <svg class="hero-fallback-geo" viewBox="0 0 500 500" fill="none">
+            <circle cx="250" cy="250" r="190" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1"/>
+            <circle cx="250" cy="250" r="134" stroke="#8B5CF6" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8"/>
+            <polygon points="250,74 402,162 402,338 250,426 98,338 98,162" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.2"/>
+            <polygon points="250,126 358,188 358,312 250,374 142,312 142,188" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1"/>
+            <line x1="250" y1="74" x2="250" y2="426" stroke="#38BDF8" stroke-opacity="0.12"/>
+            <line x1="98" y1="162" x2="402" y2="338" stroke="#38BDF8" stroke-opacity="0.12"/>
+            <line x1="402" y1="162" x2="98" y2="338" stroke="#38BDF8" stroke-opacity="0.12"/>
+          </svg>
+        </div>
       </div>
 
       <div class="container hero-inner">
-        <h1 id="hero-heading" class="hero-entrance">
-          Browser Apps Built<br>
-          <span class="text-accent">To Use Today.</span>
-        </h1>
-        <p class="hero-lead hero-entrance">
-          Independent studio building EdTech, STEM simulations, and focus software.
-        </p>
-        <div class="hero-actions hero-entrance">
-          <a href="#projects" class="btn btn-primary">Explore 5 Live Apps &darr;</a>
-          <a href="#contact" class="btn btn-secondary">Start a Project</a>
+        <div class="hero-meta hero-entrance">
+          <span class="meta-index">01 // CREATIVE TECHNOLOGY STUDIO</span>
+          <span aria-hidden="true">5 LIVE PRODUCTS &bull; WEBGL &bull; EDTECH</span>
         </div>
-        <ul class="hero-pills hero-entrance" aria-label="Studio facts">
-          <li class="chip chip-active">5 Live Apps</li>
-          <li class="chip">95 STEM Labs</li>
-          <li class="chip">Zero Sign-Up</li>
-        </ul>
+
+        <div class="hero-wordmark" aria-hidden="true">
+          <span class="wordmark-char">A</span><span class="wordmark-char">S</span><span class="wordmark-char">V</span><span class="wordmark-char">I</span><span class="wordmark-char">R</span><span class="wordmark-char">O</span>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <h1 id="hero-heading" class="hero-headline hero-entrance">
+              <span class="line-mask"><span class="line-inner">Ideas into Intelligent</span></span>
+              <span class="line-mask"><span class="line-inner text-cyan">Experiences.</span></span>
+            </h1>
+            <p class="hero-lead hero-entrance">
+              We design and build digital products that turn ambitious ideas into useful experiences.
+            </p>
+          </div>
+
+          <div class="hero-actions hero-entrance">
+            <a href="#projects" class="btn btn-primary is-magnetic" data-cursor="action">Explore Our Work &darr;</a>
+            <a href="#contact" class="btn btn-secondary is-magnetic" data-cursor="action">Start a Project</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Slide Deck: 5 Products with Inline 16:10 Isometric SVG Scenes -->
+    <!-- SECTION 02 — STAGGERED EDITORIAL PROJECT SHOWCASE -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 id="projects-heading">Five Live Apps</h2>
-          <p class="section-lead">Scroll on desktop or swipe on mobile — open any app directly.</p>
+        <div class="section-head-editorial">
+          <span class="section-kicker">02 // SELECTED PRODUCTS</span>
+          <h2 id="projects-heading" class="reveal-title">Five Live Systems.</h2>
         </div>
 
-        <div class="projects-deck" id="projects-list" role="region" aria-label="Five live ASVIRO apps">
-          <!-- 1. CBT Test Studio -->
-          <article class="card project-slide" data-product-key="cbt" data-accent="blue" style="--stack-i: 0;">
-            <div class="slide-visual iso-stage">
+        <div class="projects-editorial" id="projects-list" role="region" aria-label="Five live ASVIRO products">
+          <!-- 01. ASVIRO CBT -->
+          <article class="project-showcase layout-left" data-product-key="cbt" data-accent="blue">
+            <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="cbt-svg-title cbt-svg-desc">
-                  <title id="cbt-svg-title">ASVIRO CBT Test Studio isometric illustration</title>
-                  <desc id="cbt-svg-desc">Isometric 3D exam screen with a circular countdown timer ring and answer bubbles filling sequentially.</desc>
+                  <title id="cbt-svg-title">ASVIRO CBT isometric architectural illustration</title>
+                  <desc id="cbt-svg-desc">Isometric exam terminal with countdown timer ring and answer bubbles filling sequentially.</desc>
                   <defs>
                     <linearGradient id="cbt-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#0B1328"/>
-                      <stop offset="100%" stop-color="#070A12"/>
+                      <stop offset="100%" stop-color="#06080F"/>
                     </linearGradient>
-                    <radialGradient id="cbt-glow-grad" cx="52%" cy="46%" r="54%">
+                    <radialGradient id="cbt-glow-grad" cx="54%" cy="46%" r="54%">
                       <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
-                      <stop offset="60%" stop-color="#1D4ED8" stop-opacity="0.1"/>
-                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                      <stop offset="62%" stop-color="#1D4ED8" stop-opacity="0.08"/>
+                      <stop offset="100%" stop-color="#06080F" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="cbt-plat-top" x1="120" y1="220" x2="520" y2="330" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1B2A4A"/>
-                      <stop offset="100%" stop-color="#0E172C"/>
-                    </linearGradient>
-                    <linearGradient id="cbt-plat-left" x1="100" y1="268" x2="320" y2="375" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#101B34"/>
-                      <stop offset="100%" stop-color="#080E1C"/>
-                    </linearGradient>
-                    <linearGradient id="cbt-plat-right" x1="320" y1="375" x2="540" y2="268" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#152342"/>
+                      <stop offset="0%" stop-color="#182747"/>
                       <stop offset="100%" stop-color="#0C1426"/>
                     </linearGradient>
+                    <linearGradient id="cbt-plat-left" x1="100" y1="268" x2="320" y2="375" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0E1830"/>
+                      <stop offset="100%" stop-color="#070C18"/>
+                    </linearGradient>
+                    <linearGradient id="cbt-plat-right" x1="320" y1="375" x2="540" y2="268" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#13203D"/>
+                      <stop offset="100%" stop-color="#0A1122"/>
+                    </linearGradient>
                     <linearGradient id="cbt-screen-face" x1="160" y1="90" x2="430" y2="280" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1E2F54"/>
-                      <stop offset="100%" stop-color="#0D162B"/>
+                      <stop offset="0%" stop-color="#1B2B4E"/>
+                      <stop offset="100%" stop-color="#0B1325"/>
                     </linearGradient>
                     <linearGradient id="cbt-accent-grad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#93C5FD"/>
-                      <stop offset="100%" stop-color="#3B82F6"/>
+                      <stop offset="0%" stop-color="#38BDF8"/>
+                      <stop offset="100%" stop-color="#2563EB"/>
                     </linearGradient>
                     <radialGradient id="cbt-floor-shadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#02040A" stop-opacity="0.72"/>
+                      <stop offset="0%" stop-color="#02040A" stop-opacity="0.78"/>
                       <stop offset="100%" stop-color="#02040A" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
@@ -190,177 +223,162 @@
                   <rect width="640" height="400" fill="url(#cbt-bg-grad)"/>
                   <rect width="640" height="400" fill="url(#cbt-glow-grad)"/>
 
-                  <!-- Depth 1: Isometric Grid & Base Platform -->
                   <g class="iso-layer" data-depth="1">
-                    <g stroke="#3B82F6" stroke-opacity="0.1" stroke-width="1">
+                    <g stroke="#38BDF8" stroke-opacity="0.09" stroke-width="1">
                       <path d="M80 280 L320 160 L560 280 L320 400 Z"/>
                       <path d="M160 240 L400 360 M240 200 L480 320 M400 200 L160 320 M480 240 L240 360"/>
                     </g>
                     <ellipse cx="320" cy="336" rx="190" ry="44" fill="url(#cbt-floor-shadow)"/>
-                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#cbt-plat-top)" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#cbt-plat-top)" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1"/>
                     <polygon points="112,278 320,382 320,398 112,294" fill="url(#cbt-plat-left)"/>
                     <polygon points="528,278 320,382 320,398 528,294" fill="url(#cbt-plat-right)"/>
                   </g>
 
-                  <!-- Depth 2: Isometric Exam Screen & Sequential Answer Bubbles -->
                   <g class="iso-layer" data-depth="2">
-                    <polygon points="170,256 392,334 456,292 234,214" fill="#03060E" opacity="0.52"/>
-                    <!-- Monitor 3D Slab -->
-                    <polygon points="164,132 420,66 432,74 176,140" fill="#273D6B"/>
-                    <polygon points="164,132 176,140 176,276 164,268" fill="#0C1529"/>
-                    <polygon points="176,140 432,74 432,210 176,276" fill="url(#cbt-screen-face)" stroke="#60A5FA" stroke-opacity="0.5" stroke-width="1.5"/>
+                    <polygon points="170,256 392,334 456,292 234,214" fill="#03050C" opacity="0.56"/>
+                    <polygon points="164,132 420,66 432,74 176,140" fill="#233763"/>
+                    <polygon points="164,132 176,140 176,276 164,268" fill="#0B1326"/>
+                    <polygon points="176,140 432,74 432,210 176,276" fill="url(#cbt-screen-face)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.3"/>
 
-                    <!-- Screen Header & Question Lines (Draw-In) -->
-                    <path class="iso-draw" style="--dash: 210;" d="M196 154 L394 103" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
-                    <path class="iso-draw" style="--dash: 165;" d="M196 172 L348 133" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                    <path class="iso-draw" style="--dash: 210;" d="M196 154 L394 103" stroke="#7DD3FC" stroke-width="3.5" stroke-linecap="round"/>
+                    <path class="iso-draw" style="--dash: 165;" d="M196 172 L348 133" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
 
-                    <!-- 4 Isometric Answer Rows + Sequential Filling Bubbles -->
-                    <g stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.2">
-                      <polygon points="196,192 296,166 296,190 196,216" fill="#0E1A33"/>
-                      <polygon points="310,162 410,136 410,160 310,186" fill="#0E1A33"/>
-                      <polygon points="196,226 296,200 296,224 196,250" fill="#0E1A33"/>
-                      <polygon points="310,196 410,170 410,194 310,220" fill="#0E1A33"/>
+                    <g stroke="#3B82F6" stroke-opacity="0.34" stroke-width="1.1">
+                      <polygon points="196,192 296,166 296,190 196,216" fill="#0B162C"/>
+                      <polygon points="310,162 410,136 410,160 310,186" fill="#0B162C"/>
+                      <polygon points="196,226 296,200 296,224 196,250" fill="#0B162C"/>
+                      <polygon points="310,196 410,170 410,194 310,220" fill="#0B162C"/>
                     </g>
 
-                    <!-- Bubble Rings -->
-                    <circle cx="212" cy="200" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
-                    <circle cx="326" cy="170" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
-                    <circle cx="212" cy="234" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
-                    <circle cx="326" cy="204" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
+                    <circle cx="212" cy="200" r="6.5" stroke="#38BDF8" stroke-width="1.4" fill="#080F1F"/>
+                    <circle cx="326" cy="170" r="6.5" stroke="#38BDF8" stroke-width="1.4" fill="#080F1F"/>
+                    <circle cx="212" cy="234" r="6.5" stroke="#38BDF8" stroke-width="1.4" fill="#080F1F"/>
+                    <circle cx="326" cy="204" r="6.5" stroke="#38BDF8" stroke-width="1.4" fill="#080F1F"/>
 
-                    <!-- Animated Answer Bubble Fills -->
                     <circle class="cbt-bubble cbt-b1" cx="212" cy="200" r="4.5" fill="url(#cbt-accent-grad)"/>
                     <circle class="cbt-bubble cbt-b2" cx="326" cy="170" r="4.5" fill="url(#cbt-accent-grad)"/>
                     <circle class="cbt-bubble cbt-b3" cx="212" cy="234" r="4.5" fill="url(#cbt-accent-grad)"/>
                     <circle class="cbt-bubble cbt-b4" cx="326" cy="204" r="4.5" fill="url(#cbt-accent-grad)"/>
 
-                    <!-- Option Text Bars -->
-                    <path d="M228 196 L282 182 M342 166 L396 152 M228 230 L282 216 M342 200 L396 186" stroke="#94A3B8" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M228 196 L282 182 M342 166 L396 152 M228 230 L282 216 M342 200 L396 186" stroke="#94A3B8" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/>
 
-                    <!-- Question Palette Tile Block on Left Floor -->
-                    <polygon points="154,282 230,244 274,266 198,304" fill="#162442" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
-                    <polygon points="178,280 194,272 206,278 190,286" fill="#3B82F6"/>
-                    <polygon points="200,269 216,261 228,267 212,275" fill="#60A5FA"/>
+                    <polygon points="154,282 230,244 274,266 198,304" fill="#13213D" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+                    <polygon points="178,280 194,272 206,278 190,286" fill="#2563EB"/>
+                    <polygon points="200,269 216,261 228,267 212,275" fill="#38BDF8"/>
                     <polygon points="222,258 238,250 250,256 234,264" fill="#1E3A8A"/>
                   </g>
 
-                  <!-- Depth 3: Floating Timer Ring Card -->
                   <g class="iso-layer" data-depth="3">
                     <g class="iso-float-slow">
-                      <polygon points="418,162 522,134 522,238 418,266" fill="#111C36" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.4"/>
-                      <polygon points="410,156 418,162 418,266 410,260" fill="#0A1224"/>
-                      <circle cx="470" cy="200" r="34" stroke="#1E3A8A" stroke-width="6"/>
-                      <circle class="cbt-timer-arc iso-draw" style="--dash: 214;" cx="470" cy="200" r="34" stroke="url(#cbt-accent-grad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 470 200)"/>
-                      <circle cx="470" cy="200" r="14" fill="#3B82F6" fill-opacity="0.22"/>
-                      <path d="M470 192 V200 L477 205" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <polygon points="418,162 522,134 522,238 418,266" fill="#0E1830" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="1.2"/>
+                      <polygon points="410,156 418,162 418,266 410,260" fill="#080F20"/>
+                      <circle cx="470" cy="200" r="34" stroke="#1E3A8A" stroke-width="5.5"/>
+                      <circle class="cbt-timer-arc iso-draw" style="--dash: 214;" cx="470" cy="200" r="34" stroke="url(#cbt-accent-grad)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 470 200)"/>
+                      <circle cx="470" cy="200" r="13" fill="#38BDF8" fill-opacity="0.18"/>
+                      <path d="M470 192 V200 L477 205" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
                   </g>
                 </svg>
               </div>
             </div>
-            <div class="slide-info">
-              <span class="slide-num">01 / 05</span>
-              <h3>ASVIRO CBT Test Studio</h3>
-              <p>Timed mock exams, custom question papers, and AI Study Coach.</p>
-              <a href="/cbt/" class="btn btn-slide">Open CBT Studio &nearr;</a>
+
+            <div class="project-meta">
+              <span class="project-index" aria-hidden="true">01</span>
+              <span class="project-tag">ASSESSMENT PLATFORM</span>
+              <h3 class="project-title">ASVIRO CBT</h3>
+              <p class="project-desc">Timed mock examinations, custom test papers, and AI Study Coach.</p>
+              <a href="/cbt/" class="project-link is-magnetic" data-cursor="action">
+                <span>Launch Project</span>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
             </div>
           </article>
 
-          <!-- 2. Practical Lab -->
-          <article class="card project-slide" data-product-key="lab" data-accent="emerald" style="--stack-i: 1;">
-            <div class="slide-visual iso-stage">
+          <!-- 02. ASVIRO Practical Lab -->
+          <article class="project-showcase layout-right" data-product-key="lab" data-accent="cyan">
+            <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="lab-svg-title lab-svg-desc">
-                  <title id="lab-svg-title">ASVIRO Practical Lab isometric illustration</title>
-                  <desc id="lab-svg-desc">Isometric STEM workbench featuring a bubbling flask, a glowing circuit board with moving current, and a rotating DNA double helix.</desc>
+                  <title id="lab-svg-title">ASVIRO Practical Lab isometric architectural illustration</title>
+                  <desc id="lab-svg-desc">Isometric STEM bench featuring a bubbling conical flask, animated circuit current, and rotating DNA helix.</desc>
                   <defs>
                     <linearGradient id="lab-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#071B18"/>
-                      <stop offset="100%" stop-color="#070A12"/>
+                      <stop offset="0%" stop-color="#071822"/>
+                      <stop offset="100%" stop-color="#06080F"/>
                     </linearGradient>
                     <radialGradient id="lab-glow-grad" cx="50%" cy="48%" r="54%">
-                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
-                      <stop offset="60%" stop-color="#047857" stop-opacity="0.1"/>
-                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.3"/>
+                      <stop offset="62%" stop-color="#0284C7" stop-opacity="0.08"/>
+                      <stop offset="100%" stop-color="#06080F" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="lab-plat-top" x1="112" y1="220" x2="528" y2="340" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#14332C"/>
-                      <stop offset="100%" stop-color="#0B1C1A"/>
+                      <stop offset="0%" stop-color="#112C3A"/>
+                      <stop offset="100%" stop-color="#0A1721"/>
                     </linearGradient>
                     <linearGradient id="lab-plat-left" x1="112" y1="278" x2="320" y2="398" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#0D221E"/>
-                      <stop offset="100%" stop-color="#071210"/>
+                      <stop offset="0%" stop-color="#0B1D27"/>
+                      <stop offset="100%" stop-color="#060F15"/>
                     </linearGradient>
                     <linearGradient id="lab-plat-right" x1="320" y1="398" x2="528" y2="278" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#122B26"/>
-                      <stop offset="100%" stop-color="#091715"/>
+                      <stop offset="0%" stop-color="#0F2532"/>
+                      <stop offset="100%" stop-color="#08131B"/>
                     </linearGradient>
                     <linearGradient id="lab-liquid-grad" x1="280" y1="195" x2="360" y2="290" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#6EE7B7"/>
-                      <stop offset="55%" stop-color="#10B981"/>
-                      <stop offset="100%" stop-color="#047857"/>
+                      <stop offset="0%" stop-color="#67E8F9"/>
+                      <stop offset="55%" stop-color="#06B6D4"/>
+                      <stop offset="100%" stop-color="#0369A1"/>
                     </linearGradient>
                     <linearGradient id="lab-glass-grad" x1="270" y1="115" x2="370" y2="285" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.28"/>
-                      <stop offset="100%" stop-color="#10B981" stop-opacity="0.06"/>
+                      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.26"/>
+                      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.06"/>
                     </linearGradient>
                     <linearGradient id="lab-dna-grad" x1="450" y1="90" x2="520" y2="250" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#A7F3D0"/>
-                      <stop offset="100%" stop-color="#10B981"/>
+                      <stop offset="0%" stop-color="#A5F3FC"/>
+                      <stop offset="100%" stop-color="#22D3EE"/>
                     </linearGradient>
                     <radialGradient id="lab-floor-shadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#020605" stop-opacity="0.72"/>
-                      <stop offset="100%" stop-color="#020605" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#020508" stop-opacity="0.78"/>
+                      <stop offset="100%" stop-color="#020508" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
 
                   <rect width="640" height="400" fill="url(#lab-bg-grad)"/>
                   <rect width="640" height="400" fill="url(#lab-glow-grad)"/>
 
-                  <!-- Depth 1: Isometric Lab Bench -->
                   <g class="iso-layer" data-depth="1">
                     <ellipse cx="320" cy="340" rx="196" ry="44" fill="url(#lab-floor-shadow)"/>
-                    <polygon points="320,174 532,278 320,382 108,278" fill="url(#lab-plat-top)" stroke="#34D399" stroke-opacity="0.3" stroke-width="1.2"/>
+                    <polygon points="320,174 532,278 320,382 108,278" fill="url(#lab-plat-top)" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1"/>
                     <polygon points="108,278 320,382 320,398 108,294" fill="url(#lab-plat-left)"/>
                     <polygon points="532,278 320,382 320,398 532,294" fill="url(#lab-plat-right)"/>
                   </g>
 
-                  <!-- Depth 2: Circuit with Moving Current + Bubbling Flask -->
                   <g class="iso-layer" data-depth="2">
-                    <!-- Isometric Circuit Board Traces -->
-                    <polygon points="134,274 232,226 300,260 202,308" fill="#0B1F1B" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2"/>
-                    <path class="iso-draw" style="--dash: 180;" d="M160 274 L196 256 L220 268 L266 245" stroke="#065F46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path class="lab-current" d="M160 274 L196 256 L220 268 L266 245" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 42"/>
-                    <path class="iso-draw" style="--dash: 160;" d="M188 290 L226 271 L248 282 L278 267" stroke="#065F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path class="lab-current lab-current-2" d="M188 290 L226 271 L248 282 L278 267" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 38"/>
-                    <circle cx="160" cy="274" r="4.5" fill="#6EE7B7"/>
-                    <circle cx="266" cy="245" r="4.5" fill="#34D399"/>
-                    <circle cx="188" cy="290" r="4" fill="#34D399"/>
-                    <circle cx="278" cy="267" r="4" fill="#6EE7B7"/>
+                    <polygon points="134,274 232,226 300,260 202,308" fill="#091923" stroke="#22D3EE" stroke-opacity="0.42" stroke-width="1.1"/>
+                    <path class="iso-draw" style="--dash: 180;" d="M160 274 L196 256 L220 268 L266 245" stroke="#164E63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lab-current" d="M160 274 L196 256 L220 268 L266 245" stroke="#67E8F9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 42"/>
+                    <path class="iso-draw" style="--dash: 160;" d="M188 290 L226 271 L248 282 L278 267" stroke="#164E63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lab-current lab-current-2" d="M188 290 L226 271 L248 282 L278 267" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 38"/>
+                    <circle cx="160" cy="274" r="4.5" fill="#67E8F9"/>
+                    <circle cx="266" cy="245" r="4.5" fill="#22D3EE"/>
+                    <circle cx="188" cy="290" r="4" fill="#22D3EE"/>
+                    <circle cx="278" cy="267" r="4" fill="#67E8F9"/>
 
-                    <!-- Conical Flask Shadow -->
-                    <ellipse cx="322" cy="278" rx="52" ry="20" fill="#030A08" opacity="0.58"/>
-                    <!-- Conical Flask Body -->
-                    <path d="M304 128 H340 V168 L374 260 C378 272 366 286 322 286 C278 286 266 272 270 260 L304 168 Z" fill="url(#lab-glass-grad)" stroke="#A7F3D0" stroke-opacity="0.65" stroke-width="1.6"/>
-                    <!-- Liquid Fill -->
+                    <ellipse cx="322" cy="278" rx="52" ry="20" fill="#03080D" opacity="0.58"/>
+                    <path d="M304 128 H340 V168 L374 260 C378 272 366 286 322 286 C278 286 266 272 270 260 L304 168 Z" fill="url(#lab-glass-grad)" stroke="#A5F3FC" stroke-opacity="0.6" stroke-width="1.5"/>
                     <path d="M286 220 L271 260 C268 270 280 284 322 284 C364 284 376 270 373 260 L358 220 Z" fill="url(#lab-liquid-grad)" fill-opacity="0.86"/>
-                    <ellipse cx="322" cy="220" rx="36" ry="11" fill="#A7F3D0" fill-opacity="0.65"/>
-                    <ellipse cx="322" cy="128" rx="18" ry="6" fill="#0D221E" stroke="#A7F3D0" stroke-opacity="0.7" stroke-width="1.5"/>
-                    <!-- Rising Flask Bubbles -->
-                    <circle class="lab-bubble lab-bub-1" cx="308" cy="246" r="5" fill="#ECFDF5"/>
-                    <circle class="lab-bubble lab-bub-2" cx="332" cy="252" r="6" fill="#A7F3D0"/>
-                    <circle class="lab-bubble lab-bub-3" cx="320" cy="236" r="4" fill="#ECFDF5"/>
-                    <circle class="lab-bubble lab-bub-4" cx="316" cy="194" r="3.5" fill="#6EE7B7"/>
-                    <!-- Glass Specular Highlight -->
-                    <path d="M309 144 V170 L284 246" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="322" cy="220" rx="36" ry="11" fill="#A5F3FC" fill-opacity="0.65"/>
+                    <ellipse cx="322" cy="128" rx="18" ry="6" fill="#0B1D27" stroke="#A5F3FC" stroke-opacity="0.7" stroke-width="1.4"/>
+                    <circle class="lab-bubble lab-bub-1" cx="308" cy="246" r="5" fill="#ECFEFF"/>
+                    <circle class="lab-bubble lab-bub-2" cx="332" cy="252" r="6" fill="#A5F3FC"/>
+                    <circle class="lab-bubble lab-bub-3" cx="320" cy="236" r="4" fill="#ECFEFF"/>
+                    <circle class="lab-bubble lab-bub-4" cx="316" cy="194" r="3.5" fill="#67E8F9"/>
+                    <path d="M309 144 V170 L284 246" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2.8" stroke-linecap="round"/>
                   </g>
 
-                  <!-- Depth 3: Rotating DNA Double Helix -->
                   <g class="iso-layer" data-depth="3">
-                    <ellipse cx="468" cy="264" rx="44" ry="18" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2"/>
+                    <ellipse cx="468" cy="264" rx="44" ry="18" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.1"/>
                     <g class="lab-dna-spin" style="transform-origin: 468px 170px;">
-                      <!-- Base-Pair Rungs -->
-                      <g stroke="#A7F3D0" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round">
+                      <g stroke="#A5F3FC" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round">
                         <line x1="446" y1="104" x2="490" y2="104"/>
                         <line x1="454" y1="126" x2="482" y2="126"/>
                         <line x1="444" y1="150" x2="492" y2="150"/>
@@ -368,173 +386,175 @@
                         <line x1="446" y1="198" x2="490" y2="198"/>
                         <line x1="454" y1="220" x2="482" y2="220"/>
                       </g>
-                      <!-- Helix Strands -->
-                      <path class="iso-draw" style="--dash: 210;" d="M446 92 C494 118, 442 146, 490 172 C442 198, 494 222, 448 242" stroke="url(#lab-dna-grad)" stroke-width="4" stroke-linecap="round"/>
-                      <path class="iso-draw" style="--dash: 210;" d="M490 92 C442 118, 494 146, 446 172 C494 198, 442 222, 488 242" stroke="#34D399" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
-                      <circle cx="446" cy="104" r="4" fill="#ECFDF5"/>
-                      <circle cx="490" cy="150" r="4" fill="#6EE7B7"/>
-                      <circle cx="446" cy="198" r="4" fill="#ECFDF5"/>
+                      <path class="iso-draw" style="--dash: 210;" d="M446 92 C494 118, 442 146, 490 172 C442 198, 494 222, 448 242" stroke="url(#lab-dna-grad)" stroke-width="3.8" stroke-linecap="round"/>
+                      <path class="iso-draw" style="--dash: 210;" d="M490 92 C442 118, 494 146, 446 172 C494 198, 442 222, 488 242" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="3.8" stroke-linecap="round"/>
+                      <circle cx="446" cy="104" r="3.8" fill="#ECFEFF"/>
+                      <circle cx="490" cy="150" r="3.8" fill="#67E8F9"/>
+                      <circle cx="446" cy="198" r="3.8" fill="#ECFEFF"/>
                     </g>
                   </g>
                 </svg>
               </div>
             </div>
-            <div class="slide-info">
-              <span class="slide-num">02 / 05</span>
-              <h3>ASVIRO Practical Lab</h3>
-              <p>95 interactive Physics, Chemistry, Biology, and Calculus simulations.</p>
-              <a href="/practical-lab/" class="btn btn-slide">Open Practical Lab &nearr;</a>
+
+            <div class="project-meta">
+              <span class="project-index" aria-hidden="true">02</span>
+              <span class="project-tag">95 STEM SIMULATIONS</span>
+              <h3 class="project-title">ASVIRO Practical Lab</h3>
+              <p class="project-desc">Interactive Physics, Chemistry, Biology, and Calculus experiments in the browser.</p>
+              <a href="/practical-lab/" class="project-link is-magnetic" data-cursor="action">
+                <span>Launch Project</span>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
             </div>
           </article>
 
-          <!-- 3. HabitTracker Pro -->
-          <article class="card project-slide" data-product-key="habit" data-accent="amber" style="--stack-i: 2;">
-            <div class="slide-visual iso-stage">
+          <!-- 03. ASVIRO HabitTracker -->
+          <article class="project-showcase layout-left" data-product-key="habit" data-accent="indigo">
+            <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="habit-svg-title habit-svg-desc">
-                  <title id="habit-svg-title">HabitTracker Pro isometric illustration</title>
-                  <desc id="habit-svg-desc">Isometric checklist blocks ticking sequentially beside a growing amber streak flame.</desc>
+                  <title id="habit-svg-title">ASVIRO HabitTracker isometric architectural illustration</title>
+                  <desc id="habit-svg-desc">Isometric stacked checklist blocks ticking sequentially beside a rising electric-blue and cyan streak flame.</desc>
                   <defs>
                     <linearGradient id="habit-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1E150A"/>
-                      <stop offset="100%" stop-color="#070A12"/>
+                      <stop offset="0%" stop-color="#0E1128"/>
+                      <stop offset="100%" stop-color="#06080F"/>
                     </linearGradient>
                     <radialGradient id="habit-glow-grad" cx="56%" cy="46%" r="54%">
-                      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
-                      <stop offset="60%" stop-color="#B45309" stop-opacity="0.1"/>
-                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.34"/>
+                      <stop offset="62%" stop-color="#3730A3" stop-opacity="0.1"/>
+                      <stop offset="100%" stop-color="#06080F" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="habit-plat-top" x1="112" y1="210" x2="528" y2="350" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#2B2114"/>
-                      <stop offset="100%" stop-color="#14110D"/>
+                      <stop offset="0%" stop-color="#1A2042"/>
+                      <stop offset="100%" stop-color="#0C1022"/>
                     </linearGradient>
                     <linearGradient id="habit-plat-left" x1="112" y1="278" x2="320" y2="398" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1C150C"/>
-                      <stop offset="100%" stop-color="#0C0906"/>
+                      <stop offset="0%" stop-color="#11152E"/>
+                      <stop offset="100%" stop-color="#070916"/>
                     </linearGradient>
                     <linearGradient id="habit-plat-right" x1="320" y1="398" x2="528" y2="278" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#241B10"/>
-                      <stop offset="100%" stop-color="#100C08"/>
+                      <stop offset="0%" stop-color="#161B3A"/>
+                      <stop offset="100%" stop-color="#0A0D1E"/>
                     </linearGradient>
                     <linearGradient id="habit-block-top" x1="150" y1="120" x2="360" y2="220" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#332818"/>
-                      <stop offset="100%" stop-color="#1B160F"/>
+                      <stop offset="0%" stop-color="#212854"/>
+                      <stop offset="100%" stop-color="#111631"/>
                     </linearGradient>
                     <linearGradient id="habit-flame-outer" x1="468" y1="104" x2="468" y2="262" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FEF08A"/>
-                      <stop offset="45%" stop-color="#F59E0B"/>
-                      <stop offset="100%" stop-color="#EA580C"/>
+                      <stop offset="0%" stop-color="#67E8F9"/>
+                      <stop offset="48%" stop-color="#3B82F6"/>
+                      <stop offset="100%" stop-color="#4F46E5"/>
                     </linearGradient>
                     <linearGradient id="habit-flame-inner" x1="468" y1="158" x2="468" y2="254" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FFFBEB"/>
-                      <stop offset="100%" stop-color="#FBBF24"/>
+                      <stop offset="0%" stop-color="#F8FAFC"/>
+                      <stop offset="100%" stop-color="#38BDF8"/>
                     </linearGradient>
                     <radialGradient id="habit-floor-shadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#050301" stop-opacity="0.72"/>
-                      <stop offset="100%" stop-color="#050301" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#02030A" stop-opacity="0.78"/>
+                      <stop offset="100%" stop-color="#02030A" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
 
                   <rect width="640" height="400" fill="url(#habit-bg-grad)"/>
                   <rect width="640" height="400" fill="url(#habit-glow-grad)"/>
 
-                  <!-- Depth 1: Isometric Base Platform & Heatmap Tiles -->
                   <g class="iso-layer" data-depth="1">
                     <ellipse cx="320" cy="340" rx="196" ry="44" fill="url(#habit-floor-shadow)"/>
-                    <polygon points="320,174 532,278 320,382 108,278" fill="url(#habit-plat-top)" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <polygon points="320,174 532,278 320,382 108,278" fill="url(#habit-plat-top)" stroke="#818CF8" stroke-opacity="0.28" stroke-width="1"/>
                     <polygon points="108,278 320,382 320,398 108,294" fill="url(#habit-plat-left)"/>
                     <polygon points="532,278 320,382 320,398 532,294" fill="url(#habit-plat-right)"/>
-                    <!-- Consistency Heatmap Mini-Tiles -->
-                    <polygon points="274,322 294,312 314,322 294,332" fill="#F59E0B" fill-opacity="0.35"/>
-                    <polygon points="302,336 322,326 342,336 322,346" fill="#F59E0B" fill-opacity="0.65"/>
-                    <polygon points="330,322 350,312 370,322 350,332" fill="#FBBF24" fill-opacity="0.9"/>
-                    <polygon points="358,308 378,298 398,308 378,318" fill="#F59E0B" fill-opacity="0.5"/>
+                    <polygon points="274,322 294,312 314,322 294,332" fill="#3B82F6" fill-opacity="0.35"/>
+                    <polygon points="302,336 322,326 342,336 322,346" fill="#38BDF8" fill-opacity="0.65"/>
+                    <polygon points="330,322 350,312 370,322 350,332" fill="#67E8F9" fill-opacity="0.9"/>
+                    <polygon points="358,308 378,298 398,308 378,318" fill="#6366F1" fill-opacity="0.5"/>
                   </g>
 
-                  <!-- Depth 2: Three Stacked Isometric Checklist Blocks -->
                   <g class="iso-layer" data-depth="2">
-                    <!-- Block 3 (Bottom) -->
                     <g>
-                      <polygon points="154,238 308,162 362,188 208,264" fill="url(#habit-block-top)" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1.2"/>
-                      <polygon points="154,238 208,264 208,282 154,256" fill="#17120B"/>
-                      <polygon points="362,188 208,264 208,282 362,206" fill="#21190F"/>
-                      <polygon points="184,238 206,227 224,236 202,247" fill="#0F0C08" stroke="#FBBF24" stroke-opacity="0.5"/>
-                      <path class="habit-tick habit-t3" d="M196 238 L203 243 L216 231" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M234 222 L322 178" stroke="#94A3B8" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="154,238 308,162 362,188 208,264" fill="url(#habit-block-top)" stroke="#6366F1" stroke-opacity="0.4" stroke-width="1.1"/>
+                      <polygon points="154,238 208,264 208,282 154,256" fill="#0E1226"/>
+                      <polygon points="362,188 208,264 208,282 362,206" fill="#151B38"/>
+                      <polygon points="184,238 206,227 224,236 202,247" fill="#090C1A" stroke="#38BDF8" stroke-opacity="0.5"/>
+                      <path class="habit-tick habit-t3" d="M196 238 L203 243 L216 231" stroke="#67E8F9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M234 222 L322 178" stroke="#94A3B8" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Block 2 (Middle) -->
                     <g>
-                      <polygon points="154,186 308,110 362,136 208,212" fill="url(#habit-block-top)" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1.2"/>
-                      <polygon points="154,186 208,212 208,230 154,204" fill="#17120B"/>
-                      <polygon points="362,136 208,212 208,230 362,154" fill="#241B10"/>
-                      <polygon points="184,186 206,175 224,184 202,195" fill="#0F0C08" stroke="#FBBF24" stroke-opacity="0.6"/>
-                      <path class="habit-tick habit-t2" d="M196 186 L203 191 L216 179" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M234 170 L328 124" stroke="#CBD5E1" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="154,186 308,110 362,136 208,212" fill="url(#habit-block-top)" stroke="#6366F1" stroke-opacity="0.5" stroke-width="1.1"/>
+                      <polygon points="154,186 208,212 208,230 154,204" fill="#0E1226"/>
+                      <polygon points="362,136 208,212 208,230 362,154" fill="#171E3E"/>
+                      <polygon points="184,186 206,175 224,184 202,195" fill="#090C1A" stroke="#38BDF8" stroke-opacity="0.6"/>
+                      <path class="habit-tick habit-t2" d="M196 186 L203 191 L216 179" stroke="#67E8F9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M234 170 L328 124" stroke="#CBD5E1" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Block 1 (Top) -->
                     <g>
-                      <polygon points="154,134 308,58 362,84 208,160" fill="url(#habit-block-top)" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="1.4"/>
-                      <polygon points="154,134 208,160 208,178 154,152" fill="#1A140C"/>
-                      <polygon points="362,84 208,160 208,178 362,102" fill="#291F12"/>
-                      <polygon points="184,134 206,123 224,132 202,143" fill="#F59E0B" fill-opacity="0.22" stroke="#FDE68A" stroke-opacity="0.8"/>
-                      <path class="habit-tick habit-t1" d="M196 134 L203 139 L216 127" stroke="#FFFBEB" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path class="iso-draw" style="--dash: 110;" d="M234 118 L330 70" stroke="#F8FAFC" stroke-opacity="0.85" stroke-width="3.2" stroke-linecap="round"/>
+                      <polygon points="154,134 308,58 362,84 208,160" fill="url(#habit-block-top)" stroke="#38BDF8" stroke-opacity="0.62" stroke-width="1.3"/>
+                      <polygon points="154,134 208,160 208,178 154,152" fill="#10152D"/>
+                      <polygon points="362,84 208,160 208,178 362,102" fill="#1A2247"/>
+                      <polygon points="184,134 206,123 224,132 202,143" fill="#3B82F6" fill-opacity="0.22" stroke="#67E8F9" stroke-opacity="0.8"/>
+                      <path class="habit-tick habit-t1" d="M196 134 L203 139 L216 127" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path class="iso-draw" style="--dash: 110;" d="M234 118 L330 70" stroke="#F8FAFC" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round"/>
                     </g>
                   </g>
 
-                  <!-- Depth 3: Growing Streak Flame -->
                   <g class="iso-layer" data-depth="3">
-                    <ellipse cx="464" cy="264" rx="52" ry="22" fill="#F59E0B" fill-opacity="0.18" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="1.2"/>
-                    <ellipse cx="464" cy="264" rx="32" ry="13" fill="#F59E0B" fill-opacity="0.28"/>
+                    <ellipse cx="464" cy="264" rx="52" ry="22" fill="#3B82F6" fill-opacity="0.18" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.1"/>
+                    <ellipse cx="464" cy="264" rx="32" ry="13" fill="#22D3EE" fill-opacity="0.22"/>
                     <g class="habit-flame" style="transform-origin: 464px 262px;">
                       <path d="M464 106 C496 144, 514 178, 504 218 C498 242, 482 260, 464 260 C442 260, 424 240, 422 214 C420 184, 438 164, 444 148 C448 162, 456 164, 460 152 C464 138, 458 122, 464 106 Z" fill="url(#habit-flame-outer)"/>
                       <path d="M464 160 C482 184, 490 206, 484 228 C480 244, 472 254, 464 254 C452 254, 442 242, 442 226 C442 206, 456 184, 464 160 Z" fill="url(#habit-flame-inner)"/>
                     </g>
-                    <circle class="habit-spark habit-sp-1" cx="442" cy="140" r="3" fill="#FDE68A"/>
-                    <circle class="habit-spark habit-sp-2" cx="490" cy="154" r="2.5" fill="#FBBF24"/>
-                    <circle class="habit-spark habit-sp-3" cx="468" cy="100" r="3" fill="#FFFBEB"/>
+                    <circle class="habit-spark habit-sp-1" cx="442" cy="140" r="2.8" fill="#67E8F9"/>
+                    <circle class="habit-spark habit-sp-2" cx="490" cy="154" r="2.4" fill="#38BDF8"/>
+                    <circle class="habit-spark habit-sp-3" cx="468" cy="100" r="2.8" fill="#F8FAFC"/>
                   </g>
                 </svg>
               </div>
             </div>
-            <div class="slide-info">
-              <span class="slide-num">03 / 05</span>
-              <h3>HabitTracker Pro</h3>
-              <p>Zero-login daily check-ins, streaks, and consistency heatmap.</p>
-              <a href="/habit-tracker/" class="btn btn-slide">Open HabitTracker &nearr;</a>
+
+            <div class="project-meta">
+              <span class="project-index" aria-hidden="true">03</span>
+              <span class="project-tag">LOCAL-FIRST HABIT SYSTEM</span>
+              <h3 class="project-title">ASVIRO HabitTracker</h3>
+              <p class="project-desc">Zero-login daily check-ins, streak momentum, and consistency heatmaps.</p>
+              <a href="/habit-tracker/" class="project-link is-magnetic" data-cursor="action">
+                <span>Launch Project</span>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
             </div>
           </article>
 
-          <!-- 4. Ekagrata Focus -->
-          <article class="card project-slide" data-product-key="ekagrata" data-accent="violet" style="--stack-i: 3;">
-            <div class="slide-visual iso-stage">
+          <!-- 04. ASVIRO Ekagrata -->
+          <article class="project-showcase layout-right" data-product-key="ekagrata" data-accent="violet">
+            <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="ekagrata-svg-title ekagrata-svg-desc">
-                  <title id="ekagrata-svg-title">Ekagrata Focus isometric illustration</title>
+                  <title id="ekagrata-svg-title">ASVIRO Ekagrata isometric architectural illustration</title>
                   <desc id="ekagrata-svg-desc">Isometric violet sanctuary featuring a breathing focus orb, circular countdown timer ring, and ambient sound waves.</desc>
                   <defs>
                     <linearGradient id="ekagrata-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#140E29"/>
-                      <stop offset="100%" stop-color="#070A12"/>
+                      <stop offset="0%" stop-color="#130D26"/>
+                      <stop offset="100%" stop-color="#06080F"/>
                     </linearGradient>
                     <radialGradient id="ekagrata-glow-grad" cx="50%" cy="46%" r="54%">
-                      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"/>
-                      <stop offset="58%" stop-color="#5B21B6" stop-opacity="0.12"/>
-                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.36"/>
+                      <stop offset="60%" stop-color="#5B21B6" stop-opacity="0.1"/>
+                      <stop offset="100%" stop-color="#06080F" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="ekagrata-plat-top" x1="120" y1="210" x2="520" y2="350" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#221842"/>
-                      <stop offset="100%" stop-color="#100C22"/>
+                      <stop offset="0%" stop-color="#20163E"/>
+                      <stop offset="100%" stop-color="#0F0B20"/>
                     </linearGradient>
                     <linearGradient id="ekagrata-plat-left" x1="112" y1="278" x2="320" y2="398" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#16102C"/>
-                      <stop offset="100%" stop-color="#090714"/>
+                      <stop offset="0%" stop-color="#140E29"/>
+                      <stop offset="100%" stop-color="#080612"/>
                     </linearGradient>
                     <linearGradient id="ekagrata-plat-right" x1="320" y1="398" x2="528" y2="278" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1C1438"/>
-                      <stop offset="100%" stop-color="#0D0A1B"/>
+                      <stop offset="0%" stop-color="#1A1234"/>
+                      <stop offset="100%" stop-color="#0C0919"/>
                     </linearGradient>
                     <radialGradient id="ekagrata-orb-grad" cx="38%" cy="34%" r="64%">
                       <stop offset="0%" stop-color="#F5F3FF"/>
@@ -547,7 +567,7 @@
                       <stop offset="100%" stop-color="#8B5CF6"/>
                     </linearGradient>
                     <radialGradient id="ekagrata-floor-shadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#030208" stop-opacity="0.72"/>
+                      <stop offset="0%" stop-color="#030208" stop-opacity="0.78"/>
                       <stop offset="100%" stop-color="#030208" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
@@ -555,109 +575,107 @@
                   <rect width="640" height="400" fill="url(#ekagrata-bg-grad)"/>
                   <rect width="640" height="400" fill="url(#ekagrata-glow-grad)"/>
 
-                  <!-- Depth 1: Isometric Focus Plinth -->
                   <g class="iso-layer" data-depth="1">
                     <ellipse cx="320" cy="340" rx="196" ry="44" fill="url(#ekagrata-floor-shadow)"/>
-                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#ekagrata-plat-top)" stroke="#A78BFA" stroke-opacity="0.32" stroke-width="1.2"/>
+                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#ekagrata-plat-top)" stroke="#A78BFA" stroke-opacity="0.3" stroke-width="1"/>
                     <polygon points="112,278 320,382 320,398 112,294" fill="url(#ekagrata-plat-left)"/>
                     <polygon points="528,278 320,382 320,398 528,294" fill="url(#ekagrata-plat-right)"/>
                   </g>
 
-                  <!-- Depth 2: Circular Isometric Timer & Ambient Sound Waves -->
                   <g class="iso-layer" data-depth="2">
-                    <!-- Concentric Floor Rings -->
-                    <ellipse cx="320" cy="276" rx="126" ry="60" stroke="#8B5CF6" stroke-opacity="0.24" stroke-width="2"/>
-                    <ellipse cx="320" cy="276" rx="92" ry="44" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="1.8" stroke-dasharray="8 8"/>
-                    <ellipse class="ekagrata-timer-arc iso-draw" style="--dash: 520;" cx="320" cy="276" rx="110" ry="52" stroke="url(#ekagrata-ring-grad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="520"/>
+                    <ellipse cx="320" cy="276" rx="126" ry="60" stroke="#8B5CF6" stroke-opacity="0.24" stroke-width="1.8"/>
+                    <ellipse cx="320" cy="276" rx="92" ry="44" stroke="#A78BFA" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="8 8"/>
+                    <ellipse class="ekagrata-timer-arc iso-draw" style="--dash: 520;" cx="320" cy="276" rx="110" ry="52" stroke="url(#ekagrata-ring-grad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="520"/>
 
-                    <!-- Left Ambient Sound Waves -->
                     <g fill="#A78BFA">
-                      <rect class="ek-wave ek-w1" x="128" y="168" width="8" height="44" rx="4"/>
-                      <rect class="ek-wave ek-w2" x="146" y="152" width="8" height="76" rx="4"/>
-                      <rect class="ek-wave ek-w3" x="164" y="162" width="8" height="56" rx="4"/>
-                      <rect class="ek-wave ek-w4" x="182" y="174" width="8" height="32" rx="4"/>
+                      <rect class="ek-wave ek-w1" x="128" y="168" width="7" height="44" rx="2"/>
+                      <rect class="ek-wave ek-w2" x="146" y="152" width="7" height="76" rx="2"/>
+                      <rect class="ek-wave ek-w3" x="164" y="162" width="7" height="56" rx="2"/>
+                      <rect class="ek-wave ek-w4" x="182" y="174" width="7" height="32" rx="2"/>
                     </g>
 
-                    <!-- Right Ambient Sound Waves -->
                     <g fill="#A78BFA">
-                      <rect class="ek-wave ek-w4" x="450" y="174" width="8" height="32" rx="4"/>
-                      <rect class="ek-wave ek-w3" x="468" y="162" width="8" height="56" rx="4"/>
-                      <rect class="ek-wave ek-w2" x="486" y="152" width="8" height="76" rx="4"/>
-                      <rect class="ek-wave ek-w1" x="504" y="168" width="8" height="44" rx="4"/>
+                      <rect class="ek-wave ek-w4" x="450" y="174" width="7" height="32" rx="2"/>
+                      <rect class="ek-wave ek-w3" x="468" y="162" width="7" height="56" rx="2"/>
+                      <rect class="ek-wave ek-w2" x="486" y="152" width="7" height="76" rx="2"/>
+                      <rect class="ek-wave ek-w1" x="504" y="168" width="7" height="44" rx="2"/>
                     </g>
                   </g>
 
-                  <!-- Depth 3: Breathing Focus Orb -->
                   <g class="iso-layer" data-depth="3">
                     <ellipse cx="320" cy="276" rx="42" ry="18" fill="#060312" opacity="0.55"/>
                     <g class="ekagrata-orb-wrap" style="transform-origin: 320px 186px;">
                       <circle class="ekagrata-halo" cx="320" cy="186" r="78" fill="#8B5CF6" fill-opacity="0.16"/>
-                      <circle cx="320" cy="186" r="64" stroke="#DDD6FE" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="10 10"/>
-                      <circle cx="320" cy="186" r="50" fill="url(#ekagrata-orb-grad)" stroke="#DDD6FE" stroke-opacity="0.65" stroke-width="1.5"/>
+                      <circle cx="320" cy="186" r="64" stroke="#DDD6FE" stroke-opacity="0.34" stroke-width="1.3" stroke-dasharray="10 10"/>
+                      <circle cx="320" cy="186" r="50" fill="url(#ekagrata-orb-grad)" stroke="#DDD6FE" stroke-opacity="0.65" stroke-width="1.4"/>
                       <ellipse cx="304" cy="168" rx="14" ry="9" fill="#FFFFFF" fill-opacity="0.4" transform="rotate(-24 304 168)"/>
                     </g>
-                    <!-- Floating Focus Sparks -->
-                    <circle class="iso-float-slow" cx="246" cy="134" r="3.5" fill="#DDD6FE"/>
-                    <circle class="iso-float-slow" cx="394" cy="144" r="3" fill="#A78BFA"/>
+                    <circle class="iso-float-slow" cx="246" cy="134" r="3" fill="#DDD6FE"/>
+                    <circle class="iso-float-slow" cx="394" cy="144" r="2.8" fill="#A78BFA"/>
                   </g>
                 </svg>
               </div>
             </div>
-            <div class="slide-info">
-              <span class="slide-num">04 / 05</span>
-              <h3>Ekagrata Focus</h3>
-              <p>Distraction-free study timer locked to one clear goal.</p>
-              <a href="/ekagrata/" class="btn btn-slide">Open Ekagrata &nearr;</a>
+
+            <div class="project-meta">
+              <span class="project-index" aria-hidden="true">04</span>
+              <span class="project-tag">DEEP FOCUS ENGINE</span>
+              <h3 class="project-title">ASVIRO Ekagrata</h3>
+              <p class="project-desc">Distraction-free study sessions locked to one clear objective.</p>
+              <a href="/ekagrata/" class="project-link is-magnetic" data-cursor="action">
+                <span>Launch Project</span>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
             </div>
           </article>
 
-          <!-- 5. Winter Arc -->
-          <article class="card project-slide" data-product-key="winter" data-accent="rose" style="--stack-i: 4;">
-            <div class="slide-visual iso-stage">
+          <!-- 05. ASVIRO Winter Arc -->
+          <article class="project-showcase layout-left" data-product-key="winter" data-accent="ice">
+            <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="winter-svg-title winter-svg-desc">
-                  <title id="winter-svg-title">Winter Arc isometric illustration</title>
-                  <desc id="winter-svg-desc">Isometric snowy mountain under falling snow with a glowing rose path lighting up toward the summit.</desc>
+                  <title id="winter-svg-title">ASVIRO Winter Arc isometric architectural illustration</title>
+                  <desc id="winter-svg-desc">Isometric snowy mountain peak under falling snow with a glowing icy-cyan trail lighting up to the summit.</desc>
                   <defs>
                     <linearGradient id="winter-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1D0D18"/>
-                      <stop offset="100%" stop-color="#070A12"/>
+                      <stop offset="0%" stop-color="#0B1626"/>
+                      <stop offset="100%" stop-color="#06080F"/>
                     </linearGradient>
                     <radialGradient id="winter-glow-grad" cx="50%" cy="38%" r="55%">
-                      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.32"/>
-                      <stop offset="60%" stop-color="#9F1239" stop-opacity="0.1"/>
-                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+                      <stop offset="60%" stop-color="#1E3A8A" stop-opacity="0.1"/>
+                      <stop offset="100%" stop-color="#06080F" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="winter-plat-top" x1="112" y1="220" x2="528" y2="350" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#1E293B"/>
-                      <stop offset="100%" stop-color="#0F172A"/>
+                      <stop offset="0%" stop-color="#1A2940"/>
+                      <stop offset="100%" stop-color="#0C1524"/>
                     </linearGradient>
                     <linearGradient id="winter-plat-left" x1="112" y1="278" x2="320" y2="398" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#111827"/>
-                      <stop offset="100%" stop-color="#070A12"/>
+                      <stop offset="0%" stop-color="#0E1726"/>
+                      <stop offset="100%" stop-color="#060A12"/>
                     </linearGradient>
                     <linearGradient id="winter-plat-right" x1="320" y1="398" x2="528" y2="278" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#182235"/>
-                      <stop offset="100%" stop-color="#0B111E"/>
+                      <stop offset="0%" stop-color="#142034"/>
+                      <stop offset="100%" stop-color="#090F1B"/>
                     </linearGradient>
                     <linearGradient id="winter-mtn-lit" x1="220" y1="90" x2="340" y2="310" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#475569"/>
                       <stop offset="100%" stop-color="#1E293B"/>
                     </linearGradient>
                     <linearGradient id="winter-mtn-dark" x1="320" y1="90" x2="470" y2="310" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#273449"/>
+                      <stop offset="0%" stop-color="#25344A"/>
                       <stop offset="100%" stop-color="#0F172A"/>
                     </linearGradient>
                     <linearGradient id="winter-snow-grad" x1="280" y1="78" x2="370" y2="175" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#F8FAFC"/>
-                      <stop offset="100%" stop-color="#CBD5E1"/>
+                      <stop offset="100%" stop-color="#BAE6FD"/>
                     </linearGradient>
                     <linearGradient id="winter-path-grad" x1="220" y1="310" x2="330" y2="95" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#F43F5E"/>
-                      <stop offset="100%" stop-color="#FECDD3"/>
+                      <stop offset="0%" stop-color="#3B82F6"/>
+                      <stop offset="100%" stop-color="#67E8F9"/>
                     </linearGradient>
                     <radialGradient id="winter-floor-shadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#020308" stop-opacity="0.72"/>
+                      <stop offset="0%" stop-color="#020308" stop-opacity="0.78"/>
                       <stop offset="100%" stop-color="#020308" stop-opacity="0"/>
                     </radialGradient>
                   </defs>
@@ -665,135 +683,155 @@
                   <rect width="640" height="400" fill="url(#winter-bg-grad)"/>
                   <rect width="640" height="400" fill="url(#winter-glow-grad)"/>
 
-                  <!-- Depth 1: Isometric Snowy Terrain Tile -->
                   <g class="iso-layer" data-depth="1">
                     <ellipse cx="320" cy="340" rx="196" ry="44" fill="url(#winter-floor-shadow)"/>
-                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#winter-plat-top)" stroke="#FB7185" stroke-opacity="0.3" stroke-width="1.2"/>
+                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#winter-plat-top)" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1"/>
                     <polygon points="112,278 320,382 320,398 112,294" fill="url(#winter-plat-left)"/>
                     <polygon points="528,278 320,382 320,398 528,294" fill="url(#winter-plat-right)"/>
                   </g>
 
-                  <!-- Depth 2: Isometric Snowy Mountain & Lighting Summit Path -->
                   <g class="iso-layer" data-depth="2">
-                    <!-- Secondary Back Ridge -->
                     <polygon points="222,158 148,272 240,298" fill="#1E293B"/>
                     <polygon points="222,158 240,298 294,264" fill="#0F172A"/>
-                    <polygon points="222,158 198,196 226,188 242,202" fill="#E2E8F0" fill-opacity="0.9"/>
+                    <polygon points="222,158 198,196 226,188 242,202" fill="#E0F2FE" fill-opacity="0.9"/>
 
-                    <!-- Main Isometric Peak -->
                     <polygon points="326,86 196,294 326,348" fill="url(#winter-mtn-lit)"/>
                     <polygon points="326,86 326,348 468,278" fill="url(#winter-mtn-dark)"/>
-                    <!-- Crisp Snow Cap -->
                     <polygon points="326,86 282,156 308,148 326,166 352,146 376,160" fill="url(#winter-snow-grad)"/>
-                    <polygon points="326,86 326,166 352,146 376,160" fill="#CBD5E1" fill-opacity="0.6"/>
+                    <polygon points="326,86 326,166 352,146 376,160" fill="#93C5FD" fill-opacity="0.45"/>
 
-                    <!-- Winding Trail to the Summit -->
-                    <path d="M236 304 L306 276 L266 238 L348 206 L296 168 L326 112" stroke="#334155" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path class="winter-path-lit iso-draw" style="--dash: 330;" d="M236 304 L306 276 L266 238 L348 206 L296 168 L326 112" stroke="url(#winter-path-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="330"/>
+                    <path d="M236 304 L306 276 L266 238 L348 206 L296 168 L326 112" stroke="#334155" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="winter-path-lit iso-draw" style="--dash: 330;" d="M236 304 L306 276 L266 238 L348 206 L296 168 L326 112" stroke="url(#winter-path-grad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="330"/>
 
-                    <!-- Milestone Beacons + Summit Flag -->
-                    <circle cx="236" cy="304" r="4.5" fill="#F43F5E"/>
-                    <circle cx="266" cy="238" r="4.5" fill="#FB7185"/>
-                    <circle cx="348" cy="206" r="4.5" fill="#FDA4AF"/>
-                    <path d="M326 86 V56 L352 66 L326 76" fill="#F43F5E" stroke="#FECDD3" stroke-width="1.8" stroke-linejoin="round"/>
-                    <circle class="winter-summit-pulse" cx="326" cy="86" r="10" fill="#F43F5E" fill-opacity="0.4"/>
+                    <circle cx="236" cy="304" r="4.2" fill="#3B82F6"/>
+                    <circle cx="266" cy="238" r="4.2" fill="#38BDF8"/>
+                    <circle cx="348" cy="206" r="4.2" fill="#67E8F9"/>
+                    <path d="M326 86 V56 L352 66 L326 76" fill="#22D3EE" stroke="#E0F2FE" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle class="winter-summit-pulse" cx="326" cy="86" r="10" fill="#38BDF8" fill-opacity="0.42"/>
                   </g>
 
-                  <!-- Depth 3: Falling Snow Particles -->
                   <g class="iso-layer" data-depth="3" fill="#F8FAFC">
-                    <circle class="winter-snow ws-1" cx="170" cy="60" r="3"/>
-                    <circle class="winter-snow ws-2" cx="240" cy="40" r="2.5"/>
-                    <circle class="winter-snow ws-3" cx="310" cy="52" r="3.2"/>
-                    <circle class="winter-snow ws-4" cx="390" cy="36" r="2.6"/>
-                    <circle class="winter-snow ws-5" cx="468" cy="58" r="3"/>
-                    <circle class="winter-snow ws-6" cx="204" cy="110" r="2.2"/>
-                    <circle class="winter-snow ws-7" cx="428" cy="104" r="2.8"/>
-                    <circle class="winter-snow ws-8" cx="508" cy="90" r="2.4"/>
+                    <circle class="winter-snow ws-1" cx="170" cy="60" r="2.8"/>
+                    <circle class="winter-snow ws-2" cx="240" cy="40" r="2.2"/>
+                    <circle class="winter-snow ws-3" cx="310" cy="52" r="3"/>
+                    <circle class="winter-snow ws-4" cx="390" cy="36" r="2.4"/>
+                    <circle class="winter-snow ws-5" cx="468" cy="58" r="2.8"/>
+                    <circle class="winter-snow ws-6" cx="204" cy="110" r="2"/>
+                    <circle class="winter-snow ws-7" cx="428" cy="104" r="2.5"/>
+                    <circle class="winter-snow ws-8" cx="508" cy="90" r="2.2"/>
                   </g>
                 </svg>
               </div>
             </div>
-            <div class="slide-info">
-              <span class="slide-num">05 / 05</span>
-              <h3>Winter Arc</h3>
-              <p>Seasonal self-improvement sprints with daily quests and milestones.</p>
-              <a href="/winter-arc/" class="btn btn-slide">Open Winter Arc &nearr;</a>
+
+            <div class="project-meta">
+              <span class="project-index" aria-hidden="true">05</span>
+              <span class="project-tag">SEASONAL SPRINT PROTOCOL</span>
+              <h3 class="project-title">ASVIRO Winter Arc</h3>
+              <p class="project-desc">Structured multi-week transformation sprints with daily quests and milestones.</p>
+              <a href="/winter-arc/" class="project-link is-magnetic" data-cursor="action">
+                <span>Launch Project</span>
+                <span class="link-arrow" aria-hidden="true">&nearr;</span>
+              </a>
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Mobile Swipe Dots -->
-        <div class="deck-dots" id="projects-dots" role="tablist" aria-label="Choose app slide">
-          <button type="button" class="deck-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: CBT Test Studio" data-slide-index="0"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 2: Practical Lab" data-slide-index="1"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 3: HabitTracker Pro" data-slide-index="2"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 4: Ekagrata Focus" data-slide-index="3"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 5: Winter Arc" data-slide-index="4"></button>
+    <!-- SECTION 04 — STUDIO IDENTITY (ASYMMETRIC EDITORIAL + ANIMATED GEOMETRY) -->
+    <section id="about" class="studio-identity" aria-labelledby="about-heading">
+      <div class="container identity-grid">
+        <div class="identity-copy">
+          <span class="section-kicker">03 // STUDIO IDENTITY</span>
+          <h2 id="about-heading" class="identity-headline reveal-title">
+            We build<br>
+            <span class="text-cyan">beyond</span><br>
+            ordinary.
+          </h2>
+          <p class="identity-lead">
+            Independent engineering craft — purposeful interfaces, zero bloat, built to perform on real screens.
+          </p>
+        </div>
+
+        <div class="identity-visual" id="identity-visual" aria-hidden="true">
+          <svg class="identity-geo" viewBox="0 0 420 420" fill="none">
+            <defs>
+              <linearGradient id="studio-geo-stroke" x1="40" y1="40" x2="380" y2="380" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="50%" stop-color="#3B82F6"/>
+                <stop offset="100%" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+            <g class="geo-ring-outer" style="transform-origin: 210px 210px;">
+              <circle cx="210" cy="210" r="176" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1"/>
+              <circle cx="210" cy="210" r="154" stroke="url(#studio-geo-stroke)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="14 10"/>
+              <rect x="92" y="92" width="236" height="236" stroke="#3B82F6" stroke-opacity="0.28" stroke-width="1" transform="rotate(45 210 210)"/>
+            </g>
+            <g class="geo-ring-inner" style="transform-origin: 210px 210px;">
+              <polygon points="210,82 321,146 321,274 210,338 99,274 99,146" stroke="url(#studio-geo-stroke)" stroke-width="1.5"/>
+              <polygon points="210,126 283,168 283,252 210,294 137,252 137,168" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1"/>
+              <circle cx="210" cy="210" r="26" fill="#3B82F6" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.4"/>
+              <circle cx="210" cy="210" r="6" fill="#67E8F9"/>
+            </g>
+            <line x1="20" y1="210" x2="400" y2="210" stroke="#94A3B8" stroke-opacity="0.14"/>
+            <line x1="210" y1="20" x2="210" y2="400" stroke="#94A3B8" stroke-opacity="0.14"/>
+          </svg>
         </div>
       </div>
     </section>
 
-    <!-- Services: Compact Visual Cards -->
+    <!-- SECTION 05 — UNCONVENTIONAL EDITORIAL SERVICES -->
     <section id="services" aria-labelledby="services-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 id="services-heading">What We Build</h2>
-          <p class="section-lead">Fast, reliable software for educators, founders, and businesses.</p>
+        <div class="section-head-editorial">
+          <span class="section-kicker">04 // CAPABILITIES</span>
+          <h2 id="services-heading" class="reveal-title">What We Craft.</h2>
         </div>
 
-        <div class="compact-grid services-grid">
-          <a href="#contact" class="card visual-tile" data-select-service="AI Product Development">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-              </svg>
-            </span>
-            <h3>AI Systems</h3>
-            <p>Scoped AI assistants with safe validation.</p>
-          </a>
-
-          <a href="#contact" class="card visual-tile" data-select-service="Educational Technology">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-              </svg>
-            </span>
-            <h3>EdTech</h3>
-            <p>Exam engines and interactive science labs.</p>
-          </a>
-
-          <a href="#contact" class="card visual-tile" data-select-service="Web Application Development">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M3 9h18M8 14h4M8 17h8"/>
-              </svg>
-            </span>
-            <h3>Web Apps</h3>
-            <p>Lightweight browser tools and trackers.</p>
-          </a>
-
-          <a href="#contact" class="card visual-tile" data-select-service="Business Website Development">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
-              </svg>
-            </span>
-            <h3>Business Sites</h3>
-            <p>Clear, fast sites for institutes and startups.</p>
-          </a>
-        </div>
+        <ul class="services-editorial">
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Web Development" data-cursor="action">
+              <span class="service-num">01</span>
+              <span class="service-name">Web Development</span>
+              <span class="service-scope">High-speed architecture &amp; production sites</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Digital Product Design" data-cursor="action">
+              <span class="service-num">02</span>
+              <span class="service-name">Digital Product Design</span>
+              <span class="service-scope">Design systems, clarity &amp; user flows</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Interactive Experiences" data-cursor="action">
+              <span class="service-num">03</span>
+              <span class="service-name">Interactive Experiences</span>
+              <span class="service-scope">Motion, WebGL, STEM labs &amp; creative code</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="AI-Powered Applications" data-cursor="action">
+              <span class="service-num">04</span>
+              <span class="service-name">AI-Powered Applications</span>
+              <span class="service-scope">Scoped AI tutors, tools &amp; safe workflows</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Process: 6 Compact Visual Stages + GSAP Progress Line -->
-    <section id="process" aria-labelledby="process-heading">
+    <!-- COMPACT ARCHITECTURAL PROCESS STRIP (Preserves #process & ScrollTrigger Line) -->
+    <section id="process" class="process-band" aria-labelledby="process-heading">
       <div class="container">
-        <div class="section-header">
-          <h2 id="process-heading">Six-Stage Process</h2>
-          <p class="section-lead">From first scope to live launch — clear at every step.</p>
+        <div class="section-head-editorial">
+          <span class="section-kicker">05 // EXECUTION</span>
+          <h2 id="process-heading" class="reveal-title">Six-Stage Sequence.</h2>
         </div>
 
         <div class="process-wrap" id="process-timeline">
@@ -801,132 +839,33 @@
             <div class="process-rail-fill" id="process-progress-fill"></div>
           </div>
 
-          <ol class="process-cards">
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-                  </svg>
-                </span>
-                <span class="step-num">01</span>
-              </div>
-              <h3>Discovery</h3>
-              <p>Define goals and scope.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-                  </svg>
-                </span>
-                <span class="step-num">02</span>
-              </div>
-              <h3>Planning</h3>
-              <p>Map flows and structure.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                  </svg>
-                </span>
-                <span class="step-num">03</span>
-              </div>
-              <h3>Design</h3>
-              <p>Craft mobile-first UI.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                  </svg>
-                </span>
-                <span class="step-num">04</span>
-              </div>
-              <h3>Development</h3>
-              <p>Ship clean, fast code.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                  </svg>
-                </span>
-                <span class="step-num">05</span>
-              </div>
-              <h3>Testing</h3>
-              <p>Verify speed and access.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
-                </span>
-                <span class="step-num">06</span>
-              </div>
-              <h3>Deployment</h3>
-              <p>Launch securely on Vercel.</p>
-            </li>
+          <ol class="process-strip">
+            <li class="process-step"><span>01</span><h3>Discovery</h3></li>
+            <li class="process-step"><span>02</span><h3>Architecture</h3></li>
+            <li class="process-step"><span>03</span><h3>Design</h3></li>
+            <li class="process-step"><span>04</span><h3>Engineering</h3></li>
+            <li class="process-step"><span>05</span><h3>Verification</h3></li>
+            <li class="process-step"><span>06</span><h3>Deployment</h3></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- About: Minimal & Visual -->
-    <section id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="about-heading">Useful Over Decorative</h2>
-          <p class="section-lead">ASVIRO Studio turns ideas into fast, focused browser experiences.</p>
-        </div>
-
-        <ul class="principles-grid">
-          <li class="principle-item">
-            <h3>Intentional UI</h3>
-            <p>Every screen serves one clear goal.</p>
-          </li>
-          <li class="principle-item">
-            <h3>Secure Defaults</h3>
-            <p>Validated forms and strict headers.</p>
-          </li>
-          <li class="principle-item">
-            <h3>360px First</h3>
-            <p>Built for phones before desktops.</p>
-          </li>
-          <li class="principle-item">
-            <h3>Honest Iteration</h3>
-            <p>Refined directly from real usage.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Contact -->
+    <!-- SECTION 06 — EDITORIAL CONTACT (Preserves Web3Forms /api/contact Backend) -->
     <section id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid">
-        <div>
-          <h2 id="contact-heading">Start a Project</h2>
-          <p class="section-lead">Share your idea or link — direct reply via email.</p>
+        <div class="contact-intro">
+          <span class="section-kicker">06 // INITIATE</span>
+          <h2 id="contact-heading" class="reveal-title">Start a Project.</h2>
+          <p class="contact-lead">Have an ambitious product or site in mind? Send the brief directly.</p>
 
-          <div class="card direct-box">
+          <div class="direct-box">
             <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
-            <button type="button" class="btn btn-secondary btn-compact" id="copy-email-btn">Copy Email</button>
+            <button type="button" class="btn btn-secondary btn-compact is-magnetic" id="copy-email-btn" data-cursor="action">Copy Email</button>
           </div>
         </div>
 
-        <form class="card contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
+        <form class="contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
           <div class="form-row-2">
             <div class="field-group">
               <label for="contact-name">Your Name *</label>
@@ -944,23 +883,23 @@
             <div class="field-group">
               <label for="contact-service">Project Type *</label>
               <select class="input" id="contact-service" name="project_type" required>
-                <option value="Business Website Development">Business Website Development</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Digital Product Design">Digital Product Design</option>
+                <option value="Interactive Experiences">Interactive Experiences</option>
+                <option value="AI-Powered Applications">AI-Powered Applications</option>
                 <option value="Educational Technology">Educational Technology</option>
-                <option value="Web Application Development">Web Application Development</option>
-                <option value="AI Product Development">AI Product Development</option>
-                <option value="Website Audit & Redesign">Website Audit &amp; Redesign</option>
               </select>
             </div>
             <div class="field-group">
               <label for="contact-subject">Subject *</label>
-              <input type="text" class="input" id="contact-subject" name="subject" required minlength="2" maxlength="120" placeholder="Coaching site redesign" aria-describedby="error-subject">
+              <input type="text" class="input" id="contact-subject" name="subject" required minlength="2" maxlength="120" placeholder="Custom web app or redesign" aria-describedby="error-subject">
               <span class="field-error" id="error-subject" role="alert"></span>
             </div>
           </div>
 
           <div class="field-group">
             <label for="contact-message">Project Details *</label>
-            <textarea class="input" id="contact-message" name="message" required minlength="10" maxlength="2500" placeholder="What are you building and when do you need it?" aria-describedby="error-message"></textarea>
+            <textarea class="input" id="contact-message" name="message" required minlength="10" maxlength="2500" placeholder="Outline your goals, timeline, and links." aria-describedby="error-message"></textarea>
             <span class="field-error" id="error-message" role="alert"></span>
           </div>
 
@@ -972,7 +911,7 @@
 
           <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
-          <button type="submit" class="btn btn-primary" id="contact-submit-btn">
+          <button type="submit" class="btn btn-primary is-magnetic" id="contact-submit-btn" data-cursor="action">
             <span class="btn-label">Send Enquiry &rarr;</span>
             <span class="btn-spinner" aria-hidden="true"></span>
           </button>
@@ -987,36 +926,36 @@
         <div>
           <a href="/" class="brand" aria-label="ASVIRO Studio">
             <span class="brand-logo-wrap">
-              <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+              <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="36" height="36" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
               <span class="brand-logo-fallback" aria-hidden="true">A</span>
             </span>
             <span class="brand-text">
               <span class="brand-name">ASVIRO</span>
-              <span class="brand-sub">Studio</span>
+              <span class="brand-sub">STUDIO</span>
             </span>
           </a>
           <p class="footer-tagline">Ideas into Intelligent Experiences.</p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Live Apps</h3>
+          <h3 class="footer-heading">Live Systems</h3>
           <ul class="footer-links">
-            <li><a href="/cbt/">ASVIRO CBT Test Studio</a></li>
+            <li><a href="/cbt/">ASVIRO CBT</a></li>
             <li><a href="/practical-lab/">ASVIRO Practical Lab</a></li>
             <li><a href="/practical-lab/experiments/">STEM Experiments (95)</a></li>
-            <li><a href="/habit-tracker/">HabitTracker Pro</a></li>
-            <li><a href="/ekagrata/">Ekagrata Focus</a></li>
-            <li><a href="/winter-arc/">Winter Arc</a></li>
+            <li><a href="/habit-tracker/">ASVIRO HabitTracker</a></li>
+            <li><a href="/ekagrata/">ASVIRO Ekagrata</a></li>
+            <li><a href="/winter-arc/">ASVIRO Winter Arc</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Studio</h3>
+          <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-links">
-            <li><a href="#projects">Apps</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#about">Studio</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#process">Process</a></li>
-            <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a></li>
           </ul>
@@ -1025,12 +964,12 @@
 
       <div class="footer-bottom">
         <span>&copy; <span id="footer-year">2026</span> ASVIRO Studio</span>
-        <span>Built for speed &amp; clarity.</span>
+        <span>Crafted for speed, clarity &amp; depth.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Pinned GSAP + ScrollTrigger (content stays visible if CDN fails) -->
+  <!-- Pinned GSAP + ScrollTrigger (Content remains visible if CDN fails) -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="/assets/home.js"></script>
