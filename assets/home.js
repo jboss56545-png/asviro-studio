@@ -1,6 +1,5 @@
 /* ==========================================================================
-   ASVIRO Studio — Visual-First Interactions, Shared State, GSAP & Three.js
-   Animations strictly use transform and opacity only.
+   ASVIRO Studio — Visual-First Interactions, Isometric SVG Motion, GSAP & Three.js
    ========================================================================== */
 
 (function () {
@@ -22,11 +21,20 @@
   var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   var reducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
+  if (!reducedMotion) {
+    document.documentElement.classList.add('iso-js');
+  }
+
   var yearEl = byId('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   var tsInput = byId('contact-ts');
   if (tsInput) tsInput.value = String(Date.now());
+
+  /* Pause all looping SVG animations whenever browser tab is hidden */
+  document.addEventListener('visibilitychange', function () {
+    document.documentElement.classList.toggle('is-page-hidden', document.hidden);
+  });
 
   /* ========================================================================
      1. Single Shared Product State (Synced Across Project Slides & Three.js)
@@ -132,7 +140,7 @@
   });
 
   /* ========================================================================
-     4. Project Slides: Mobile Swipe Dots & Active Product Sync
+     4. Project Slides: Swipe Dots, Draw-In, Off-Screen Pause & Desktop 3D Tilt
      ======================================================================== */
 
   var deck = byId('projects-list');
@@ -161,17 +169,75 @@
     });
   });
 
+  /* Active product sync + pause off-screen SVG animations + trigger draw-in */
   if ('IntersectionObserver' in window && slides.length) {
-    var slideObserver = new IntersectionObserver(function (entries) {
+    var slideVisObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var key = entry.target.getAttribute('data-product-key');
-        if (key) setSelectedProduct(key);
+        var slide = entry.target;
+        var visible = entry.isIntersecting;
+        slide.classList.toggle('is-inview', visible);
+        if (visible) {
+          slide.classList.add('is-drawn');
+        }
+        if (visible && entry.intersectionRatio >= 0.45) {
+          var key = slide.getAttribute('data-product-key');
+          if (key) setSelectedProduct(key);
+        }
       });
-    }, { threshold: 0.6 });
+    }, { threshold: [0.08, 0.45] });
 
     slides.forEach(function (slide) {
-      slideObserver.observe(slide);
+      slideVisObserver.observe(slide);
+    });
+  } else {
+    slides.forEach(function (slide) {
+      slide.classList.add('is-inview', 'is-drawn');
+    });
+  }
+
+  /* Desktop-only layered parallax and 3D tilt (fine pointer + >= 900px + no reduced motion) */
+  var desktopTiltQuery = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 900px)');
+
+  if (!reducedMotion && desktopTiltQuery && desktopTiltQuery.matches) {
+    slides.forEach(function (slide) {
+      var stage = slide.querySelector('.iso-stage');
+      if (!stage) return;
+      var rafPending = false;
+      var targetX = 0;
+      var targetY = 0;
+
+      function applyTilt() {
+        rafPending = false;
+        stage.style.setProperty('--tilt-x', (targetX * 6).toFixed(2) + 'deg');
+        stage.style.setProperty('--tilt-y', (-targetY * 5).toFixed(2) + 'deg');
+        stage.style.setProperty('--px', (targetX * 9).toFixed(2) + 'px');
+        stage.style.setProperty('--py', (targetY * 7).toFixed(2) + 'px');
+      }
+
+      slide.addEventListener('pointerenter', function () {
+        stage.classList.add('is-tilting');
+      });
+
+      slide.addEventListener('pointermove', function (e) {
+        var rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+        targetY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(applyTilt);
+        }
+      });
+
+      slide.addEventListener('pointerleave', function () {
+        stage.classList.remove('is-tilting');
+        targetX = 0;
+        targetY = 0;
+        stage.style.setProperty('--tilt-x', '0deg');
+        stage.style.setProperty('--tilt-y', '0deg');
+        stage.style.setProperty('--px', '0px');
+        stage.style.setProperty('--py', '0px');
+      });
     });
   }
 
@@ -349,7 +415,6 @@
     var mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      /* Hero entrance */
       gsap.from('.hero-entrance', {
         y: 22,
         opacity: 0,
@@ -359,7 +424,6 @@
         clearProps: 'transform,opacity'
       });
 
-      /* Process progress line */
       var progressFill = byId('process-progress-fill');
       var processTimeline = byId('process-timeline');
       if (progressFill && processTimeline) {
@@ -376,7 +440,6 @@
       }
     });
 
-    /* Desktop-only gentle scale-back as sticky project cards stack */
     mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
       slides.forEach(function (slide, idx) {
         var nextSlide = slides[idx + 1];
