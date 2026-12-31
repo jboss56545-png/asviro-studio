@@ -135,7 +135,7 @@
       </div>
     </section>
 
-    <!-- Slide Deck: 5 Products (Shown Once — Sticky Stack on Desktop, Swipe + Dots on Mobile) -->
+    <!-- Slide Deck: 5 Products with Inline 16:10 Isometric SVG Scenes -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
@@ -146,29 +146,116 @@
         <div class="projects-deck" id="projects-list" role="region" aria-label="Five live ASVIRO apps">
           <!-- 1. CBT Test Studio -->
           <article class="card project-slide" data-product-key="cbt" data-accent="blue" style="--stack-i: 0;">
-            <div class="slide-visual">
-              <img src="/assets/screenshots/cbt.png" alt="ASVIRO CBT Test Studio exam interface" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="slide-preview" hidden aria-hidden="true">
-                <div class="pv-chrome">
-                  <span class="pv-badge">Exam Hall</span>
-                  <span class="pv-pill">Timer &bull; AI Coach</span>
-                </div>
-                <div class="pv-cbt-layout">
-                  <div class="pv-cbt-main">
-                    <div class="pv-line pv-line-lg"></div>
-                    <div class="pv-line pv-line-md"></div>
-                    <div class="pv-opts">
-                      <span class="pv-opt">A</span>
-                      <span class="pv-opt is-active">B</span>
-                      <span class="pv-opt">C</span>
-                      <span class="pv-opt">D</span>
-                    </div>
-                  </div>
-                  <div class="pv-palette">
-                    <span class="pv-cell is-done"></span><span class="pv-cell is-done"></span><span class="pv-cell is-active"></span>
-                    <span class="pv-cell"></span><span class="pv-cell"></span><span class="pv-cell"></span>
-                  </div>
-                </div>
+            <div class="slide-visual iso-stage">
+              <div class="iso-tilt">
+                <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="cbt-svg-title cbt-svg-desc">
+                  <title id="cbt-svg-title">ASVIRO CBT Test Studio isometric illustration</title>
+                  <desc id="cbt-svg-desc">Isometric 3D exam screen with a circular countdown timer ring and answer bubbles filling sequentially.</desc>
+                  <defs>
+                    <linearGradient id="cbt-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0B1328"/>
+                      <stop offset="100%" stop-color="#070A12"/>
+                    </linearGradient>
+                    <radialGradient id="cbt-glow-grad" cx="52%" cy="46%" r="54%">
+                      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+                      <stop offset="60%" stop-color="#1D4ED8" stop-opacity="0.1"/>
+                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="cbt-plat-top" x1="120" y1="220" x2="520" y2="330" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1B2A4A"/>
+                      <stop offset="100%" stop-color="#0E172C"/>
+                    </linearGradient>
+                    <linearGradient id="cbt-plat-left" x1="100" y1="268" x2="320" y2="375" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#101B34"/>
+                      <stop offset="100%" stop-color="#080E1C"/>
+                    </linearGradient>
+                    <linearGradient id="cbt-plat-right" x1="320" y1="375" x2="540" y2="268" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#152342"/>
+                      <stop offset="100%" stop-color="#0C1426"/>
+                    </linearGradient>
+                    <linearGradient id="cbt-screen-face" x1="160" y1="90" x2="430" y2="280" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1E2F54"/>
+                      <stop offset="100%" stop-color="#0D162B"/>
+                    </linearGradient>
+                    <linearGradient id="cbt-accent-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#93C5FD"/>
+                      <stop offset="100%" stop-color="#3B82F6"/>
+                    </linearGradient>
+                    <radialGradient id="cbt-floor-shadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#02040A" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#02040A" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <rect width="640" height="400" fill="url(#cbt-bg-grad)"/>
+                  <rect width="640" height="400" fill="url(#cbt-glow-grad)"/>
+
+                  <!-- Depth 1: Isometric Grid & Base Platform -->
+                  <g class="iso-layer" data-depth="1">
+                    <g stroke="#3B82F6" stroke-opacity="0.1" stroke-width="1">
+                      <path d="M80 280 L320 160 L560 280 L320 400 Z"/>
+                      <path d="M160 240 L400 360 M240 200 L480 320 M400 200 L160 320 M480 240 L240 360"/>
+                    </g>
+                    <ellipse cx="320" cy="336" rx="190" ry="44" fill="url(#cbt-floor-shadow)"/>
+                    <polygon points="320,174 528,278 320,382 112,278" fill="url(#cbt-plat-top)" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <polygon points="112,278 320,382 320,398 112,294" fill="url(#cbt-plat-left)"/>
+                    <polygon points="528,278 320,382 320,398 528,294" fill="url(#cbt-plat-right)"/>
+                  </g>
+
+                  <!-- Depth 2: Isometric Exam Screen & Sequential Answer Bubbles -->
+                  <g class="iso-layer" data-depth="2">
+                    <polygon points="170,256 392,334 456,292 234,214" fill="#03060E" opacity="0.52"/>
+                    <!-- Monitor 3D Slab -->
+                    <polygon points="164,132 420,66 432,74 176,140" fill="#273D6B"/>
+                    <polygon points="164,132 176,140 176,276 164,268" fill="#0C1529"/>
+                    <polygon points="176,140 432,74 432,210 176,276" fill="url(#cbt-screen-face)" stroke="#60A5FA" stroke-opacity="0.5" stroke-width="1.5"/>
+
+                    <!-- Screen Header & Question Lines (Draw-In) -->
+                    <path class="iso-draw" style="--dash: 210;" d="M196 154 L394 103" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+                    <path class="iso-draw" style="--dash: 165;" d="M196 172 L348 133" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- 4 Isometric Answer Rows + Sequential Filling Bubbles -->
+                    <g stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.2">
+                      <polygon points="196,192 296,166 296,190 196,216" fill="#0E1A33"/>
+                      <polygon points="310,162 410,136 410,160 310,186" fill="#0E1A33"/>
+                      <polygon points="196,226 296,200 296,224 196,250" fill="#0E1A33"/>
+                      <polygon points="310,196 410,170 410,194 310,220" fill="#0E1A33"/>
+                    </g>
+
+                    <!-- Bubble Rings -->
+                    <circle cx="212" cy="200" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
+                    <circle cx="326" cy="170" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
+                    <circle cx="212" cy="234" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
+                    <circle cx="326" cy="204" r="6.5" stroke="#60A5FA" stroke-width="1.5" fill="#091122"/>
+
+                    <!-- Animated Answer Bubble Fills -->
+                    <circle class="cbt-bubble cbt-b1" cx="212" cy="200" r="4.5" fill="url(#cbt-accent-grad)"/>
+                    <circle class="cbt-bubble cbt-b2" cx="326" cy="170" r="4.5" fill="url(#cbt-accent-grad)"/>
+                    <circle class="cbt-bubble cbt-b3" cx="212" cy="234" r="4.5" fill="url(#cbt-accent-grad)"/>
+                    <circle class="cbt-bubble cbt-b4" cx="326" cy="204" r="4.5" fill="url(#cbt-accent-grad)"/>
+
+                    <!-- Option Text Bars -->
+                    <path d="M228 196 L282 182 M342 166 L396 152 M228 230 L282 216 M342 200 L396 186" stroke="#94A3B8" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Question Palette Tile Block on Left Floor -->
+                    <polygon points="154,282 230,244 274,266 198,304" fill="#162442" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
+                    <polygon points="178,280 194,272 206,278 190,286" fill="#3B82F6"/>
+                    <polygon points="200,269 216,261 228,267 212,275" fill="#60A5FA"/>
+                    <polygon points="222,258 238,250 250,256 234,264" fill="#1E3A8A"/>
+                  </g>
+
+                  <!-- Depth 3: Floating Timer Ring Card -->
+                  <g class="iso-layer" data-depth="3">
+                    <g class="iso-float-slow">
+                      <polygon points="418,162 522,134 522,238 418,266" fill="#111C36" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.4"/>
+                      <polygon points="410,156 418,162 418,266 410,260" fill="#0A1224"/>
+                      <circle cx="470" cy="200" r="34" stroke="#1E3A8A" stroke-width="6"/>
+                      <circle class="cbt-timer-arc iso-draw" style="--dash: 214;" cx="470" cy="200" r="34" stroke="url(#cbt-accent-grad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 470 200)"/>
+                      <circle cx="470" cy="200" r="14" fill="#3B82F6" fill-opacity="0.22"/>
+                      <path d="M470 192 V200 L477 205" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </g>
+                </svg>
               </div>
             </div>
             <div class="slide-info">
@@ -181,22 +268,115 @@
 
           <!-- 2. Practical Lab -->
           <article class="card project-slide" data-product-key="lab" data-accent="emerald" style="--stack-i: 1;">
-            <div class="slide-visual">
-              <img src="/assets/screenshots/practical-lab.png" alt="ASVIRO Practical Lab interactive STEM simulator" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="slide-preview" hidden aria-hidden="true">
-                <div class="pv-chrome">
-                  <span class="pv-badge">95 STEM Labs</span>
-                  <span class="pv-pill">Physics &bull; Chem &bull; Bio &bull; Math</span>
-                </div>
-                <svg class="pv-wave-svg" viewBox="0 0 360 120" fill="none">
-                  <line x1="0" y1="60" x2="360" y2="60" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 4"/>
-                  <path d="M0 60 Q45 12 90 60 T180 60 T270 60 T360 60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M0 60 Q60 28 120 60 T240 60 T360 60" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+            <div class="slide-visual iso-stage">
+              <div class="iso-tilt">
+                <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="lab-svg-title lab-svg-desc">
+                  <title id="lab-svg-title">ASVIRO Practical Lab isometric illustration</title>
+                  <desc id="lab-svg-desc">Isometric STEM workbench featuring a bubbling flask, a glowing circuit board with moving current, and a rotating DNA double helix.</desc>
+                  <defs>
+                    <linearGradient id="lab-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#071B18"/>
+                      <stop offset="100%" stop-color="#070A12"/>
+                    </linearGradient>
+                    <radialGradient id="lab-glow-grad" cx="50%" cy="48%" r="54%">
+                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+                      <stop offset="60%" stop-color="#047857" stop-opacity="0.1"/>
+                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="lab-plat-top" x1="112" y1="220" x2="528" y2="340" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#14332C"/>
+                      <stop offset="100%" stop-color="#0B1C1A"/>
+                    </linearGradient>
+                    <linearGradient id="lab-plat-left" x1="112" y1="278" x2="320" y2="398" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0D221E"/>
+                      <stop offset="100%" stop-color="#071210"/>
+                    </linearGradient>
+                    <linearGradient id="lab-plat-right" x1="320" y1="398" x2="528" y2="278" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#122B26"/>
+                      <stop offset="100%" stop-color="#091715"/>
+                    </linearGradient>
+                    <linearGradient id="lab-liquid-grad" x1="280" y1="195" x2="360" y2="290" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#6EE7B7"/>
+                      <stop offset="55%" stop-color="#10B981"/>
+                      <stop offset="100%" stop-color="#047857"/>
+                    </linearGradient>
+                    <linearGradient id="lab-glass-grad" x1="270" y1="115" x2="370" y2="285" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#10B981" stop-opacity="0.06"/>
+                    </linearGradient>
+                    <linearGradient id="lab-dna-grad" x1="450" y1="90" x2="520" y2="250" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#A7F3D0"/>
+                      <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+                    <radialGradient id="lab-floor-shadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#020605" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#020605" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <rect width="640" height="400" fill="url(#lab-bg-grad)"/>
+                  <rect width="640" height="400" fill="url(#lab-glow-grad)"/>
+
+                  <!-- Depth 1: Isometric Lab Bench -->
+                  <g class="iso-layer" data-depth="1">
+                    <ellipse cx="320" cy="340" rx="196" ry="44" fill="url(#lab-floor-shadow)"/>
+                    <polygon points="320,174 532,278 320,382 108,278" fill="url(#lab-plat-top)" stroke="#34D399" stroke-opacity="0.3" stroke-width="1.2"/>
+                    <polygon points="108,278 320,382 320,398 108,294" fill="url(#lab-plat-left)"/>
+                    <polygon points="532,278 320,382 320,398 532,294" fill="url(#lab-plat-right)"/>
+                  </g>
+
+                  <!-- Depth 2: Circuit with Moving Current + Bubbling Flask -->
+                  <g class="iso-layer" data-depth="2">
+                    <!-- Isometric Circuit Board Traces -->
+                    <polygon points="134,274 232,226 300,260 202,308" fill="#0B1F1B" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2"/>
+                    <path class="iso-draw" style="--dash: 180;" d="M160 274 L196 256 L220 268 L266 245" stroke="#065F46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lab-current" d="M160 274 L196 256 L220 268 L266 245" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 42"/>
+                    <path class="iso-draw" style="--dash: 160;" d="M188 290 L226 271 L248 282 L278 267" stroke="#065F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="lab-current lab-current-2" d="M188 290 L226 271 L248 282 L278 267" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 38"/>
+                    <circle cx="160" cy="274" r="4.5" fill="#6EE7B7"/>
+                    <circle cx="266" cy="245" r="4.5" fill="#34D399"/>
+                    <circle cx="188" cy="290" r="4" fill="#34D399"/>
+                    <circle cx="278" cy="267" r="4" fill="#6EE7B7"/>
+
+                    <!-- Conical Flask Shadow -->
+                    <ellipse cx="322" cy="278" rx="52" ry="20" fill="#030A08" opacity="0.58"/>
+                    <!-- Conical Flask Body -->
+                    <path d="M304 128 H340 V168 L374 260 C378 272 366 286 322 286 C278 286 266 272 270 260 L304 168 Z" fill="url(#lab-glass-grad)" stroke="#A7F3D0" stroke-opacity="0.65" stroke-width="1.6"/>
+                    <!-- Liquid Fill -->
+                    <path d="M286 220 L271 260 C268 270 280 284 322 284 C364 284 376 270 373 260 L358 220 Z" fill="url(#lab-liquid-grad)" fill-opacity="0.86"/>
+                    <ellipse cx="322" cy="220" rx="36" ry="11" fill="#A7F3D0" fill-opacity="0.65"/>
+                    <ellipse cx="322" cy="128" rx="18" ry="6" fill="#0D221E" stroke="#A7F3D0" stroke-opacity="0.7" stroke-width="1.5"/>
+                    <!-- Rising Flask Bubbles -->
+                    <circle class="lab-bubble lab-bub-1" cx="308" cy="246" r="5" fill="#ECFDF5"/>
+                    <circle class="lab-bubble lab-bub-2" cx="332" cy="252" r="6" fill="#A7F3D0"/>
+                    <circle class="lab-bubble lab-bub-3" cx="320" cy="236" r="4" fill="#ECFDF5"/>
+                    <circle class="lab-bubble lab-bub-4" cx="316" cy="194" r="3.5" fill="#6EE7B7"/>
+                    <!-- Glass Specular Highlight -->
+                    <path d="M309 144 V170 L284 246" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Depth 3: Rotating DNA Double Helix -->
+                  <g class="iso-layer" data-depth="3">
+                    <ellipse cx="468" cy="264" rx="44" ry="18" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.2"/>
+                    <g class="lab-dna-spin" style="transform-origin: 468px 170px;">
+                      <!-- Base-Pair Rungs -->
+                      <g stroke="#A7F3D0" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="446" y1="104" x2="490" y2="104"/>
+                        <line x1="454" y1="126" x2="482" y2="126"/>
+                        <line x1="444" y1="150" x2="492" y2="150"/>
+                        <line x1="452" y1="174" x2="484" y2="174"/>
+                        <line x1="446" y1="198" x2="490" y2="198"/>
+                        <line x1="454" y1="220" x2="482" y2="220"/>
+                      </g>
+                      <!-- Helix Strands -->
+                      <path class="iso-draw" style="--dash: 210;" d="M446 92 C494 118, 442 146, 490 172 C442 198, 494 222, 448 242" stroke="url(#lab-dna-grad)" stroke-width="4" stroke-linecap="round"/>
+                      <path class="iso-draw" style="--dash: 210;" d="M490 92 C442 118, 494 146, 446 172 C494 198, 442 222, 488 242" stroke="#34D399" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="446" cy="104" r="4" fill="#ECFDF5"/>
+                      <circle cx="490" cy="150" r="4" fill="#6EE7B7"/>
+                      <circle cx="446" cy="198" r="4" fill="#ECFDF5"/>
+                    </g>
+                  </g>
                 </svg>
-                <div class="pv-sliders">
-                  <span class="pv-slider"><i style="transform: scaleX(0.72)"></i></span>
-                  <span class="pv-slider"><i style="transform: scaleX(0.45)"></i></span>
-                </div>
               </div>
             </div>
             <div class="slide-info">
@@ -209,403 +389,90 @@
 
           <!-- 3. HabitTracker Pro -->
           <article class="card project-slide" data-product-key="habit" data-accent="amber" style="--stack-i: 2;">
-            <div class="slide-visual">
-              <img src="/assets/screenshots/habit-tracker.png" alt="HabitTracker Pro daily streak tracker" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="slide-preview" hidden aria-hidden="true">
-                <div class="pv-chrome">
-                  <span class="pv-badge">Daily Check-Ins</span>
-                  <span class="pv-pill">Local Storage</span>
-                </div>
-                <div class="pv-habit-rows">
-                  <div class="pv-habit-row is-done"><span></span><i></i></div>
-                  <div class="pv-habit-row is-done"><span></span><i></i></div>
-                  <div class="pv-habit-row"><span></span><i></i></div>
-                </div>
-                <div class="pv-heatmap">
-                  <span class="hm-2"></span><span class="hm-3"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-3"></span><span class="hm-1"></span>
-                  <span class="hm-3"></span><span class="hm-2"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-3"></span>
-                </div>
-              </div>
-            </div>
-            <div class="slide-info">
-              <span class="slide-num">03 / 05</span>
-              <h3>HabitTracker Pro</h3>
-              <p>Zero-login daily check-ins, streaks, and consistency heatmap.</p>
-              <a href="/habit-tracker/" class="btn btn-slide">Open HabitTracker &nearr;</a>
-            </div>
-          </article>
+            <div class="slide-visual iso-stage">
+              <div class="iso-tilt">
+                <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="habit-svg-title habit-svg-desc">
+                  <title id="habit-svg-title">HabitTracker Pro isometric illustration</title>
+                  <desc id="habit-svg-desc">Isometric checklist blocks ticking sequentially beside a growing amber streak flame.</desc>
+                  <defs>
+                    <linearGradient id="habit-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1E150A"/>
+                      <stop offset="100%" stop-color="#070A12"/>
+                    </linearGradient>
+                    <radialGradient id="habit-glow-grad" cx="56%" cy="46%" r="54%">
+                      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+                      <stop offset="60%" stop-color="#B45309" stop-opacity="0.1"/>
+                      <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="habit-plat-top" x1="112" y1="210" x2="528" y2="350" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2B2114"/>
+                      <stop offset="100%" stop-color="#14110D"/>
+                    </linearGradient>
+                    <linearGradient id="habit-plat-left" x1="112" y1="278" x2="320" y2="398" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1C150C"/>
+                      <stop offset="100%" stop-color="#0C0906"/>
+                    </linearGradient>
+                    <linearGradient id="habit-plat-right" x1="320" y1="398" x2="528" y2="278" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#241B10"/>
+                      <stop offset="100%" stop-color="#100C08"/>
+                    </linearGradient>
+                    <linearGradient id="habit-block-top" x1="150" y1="120" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#332818"/>
+                      <stop offset="100%" stop-color="#1B160F"/>
+                    </linearGradient>
+                    <linearGradient id="habit-flame-outer" x1="468" y1="104" x2="468" y2="262" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FEF08A"/>
+                      <stop offset="45%" stop-color="#F59E0B"/>
+                      <stop offset="100%" stop-color="#EA580C"/>
+                    </linearGradient>
+                    <linearGradient id="habit-flame-inner" x1="468" y1="158" x2="468" y2="254" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFBEB"/>
+                      <stop offset="100%" stop-color="#FBBF24"/>
+                    </linearGradient>
+                    <radialGradient id="habit-floor-shadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#050301" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#050301" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
 
-          <!-- 4. Ekagrata Focus System -->
-          <article class="card project-slide" data-product-key="ekagrata" data-accent="violet" style="--stack-i: 3;">
-            <div class="slide-visual">
-              <img src="/assets/screenshots/ekagrata.png" alt="Ekagrata Focus System study timer" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="slide-preview" hidden aria-hidden="true">
-                <div class="pv-chrome">
-                  <span class="pv-badge">Single-Goal Lock</span>
-                  <span class="pv-pill">Calm Dark UI</span>
-                </div>
-                <svg class="pv-focus-svg" viewBox="0 0 220 120" fill="none">
-                  <circle cx="110" cy="60" r="46" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
-                  <circle cx="110" cy="60" r="34" stroke="currentColor" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="148 66" stroke-linecap="round"/>
-                  <circle cx="110" cy="60" r="14" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
-                </svg>
-                <div class="pv-focus-bar">
-                  <div class="pv-line pv-line-md"></div>
-                  <span class="pv-pill">Focus Mode</span>
-                </div>
-              </div>
-            </div>
-            <div class="slide-info">
-              <span class="slide-num">04 / 05</span>
-              <h3>Ekagrata Focus</h3>
-              <p>Distraction-free study timer locked to one clear goal.</p>
-              <a href="/ekagrata/" class="btn btn-slide">Open Ekagrata &nearr;</a>
-            </div>
-          </article>
+                  <rect width="640" height="400" fill="url(#habit-bg-grad)"/>
+                  <rect width="640" height="400" fill="url(#habit-glow-grad)"/>
 
-          <!-- 5. Winter Arc -->
-          <article class="card project-slide" data-product-key="winter" data-accent="rose" style="--stack-i: 4;">
-            <div class="slide-visual">
-              <img src="/assets/screenshots/winter-arc.png" alt="Winter Arc multi-week sprint tracker" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="slide-preview" hidden aria-hidden="true">
-                <div class="pv-chrome">
-                  <span class="pv-badge">Sprint Tracker</span>
-                  <span class="pv-pill">Daily Quests</span>
-                </div>
-                <div class="pv-arc-track">
-                  <span class="pv-arc-bar"><i style="transform: scaleX(0.68)"></i></span>
-                  <div class="pv-arc-nodes">
-                    <span class="is-done">W1</span>
-                    <span class="is-done">W4</span>
-                    <span class="is-done">W8</span>
-                    <span>W12</span>
-                  </div>
-                </div>
-                <div class="pv-habit-rows">
-                  <div class="pv-habit-row is-done"><span></span><i></i></div>
-                </div>
-              </div>
-            </div>
-            <div class="slide-info">
-              <span class="slide-num">05 / 05</span>
-              <h3>Winter Arc</h3>
-              <p>Seasonal self-improvement sprints with daily quests and milestones.</p>
-              <a href="/winter-arc/" class="btn btn-slide">Open Winter Arc &nearr;</a>
-            </div>
-          </article>
-        </div>
+                  <!-- Depth 1: Isometric Base Platform & Heatmap Tiles -->
+                  <g class="iso-layer" data-depth="1">
+                    <ellipse cx="320" cy="340" rx="196" ry="44" fill="url(#habit-floor-shadow)"/>
+                    <polygon points="320,174 532,278 320,382 108,278" fill="url(#habit-plat-top)" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <polygon points="108,278 320,382 320,398 108,294" fill="url(#habit-plat-left)"/>
+                    <polygon points="532,278 320,382 320,398 532,294" fill="url(#habit-plat-right)"/>
+                    <!-- Consistency Heatmap Mini-Tiles -->
+                    <polygon points="274,322 294,312 314,322 294,332" fill="#F59E0B" fill-opacity="0.35"/>
+                    <polygon points="302,336 322,326 342,336 322,346" fill="#F59E0B" fill-opacity="0.65"/>
+                    <polygon points="330,322 350,312 370,322 350,332" fill="#FBBF24" fill-opacity="0.9"/>
+                    <polygon points="358,308 378,298 398,308 378,318" fill="#F59E0B" fill-opacity="0.5"/>
+                  </g>
 
-        <!-- Mobile Swipe Dots -->
-        <div class="deck-dots" id="projects-dots" role="tablist" aria-label="Choose app slide">
-          <button type="button" class="deck-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: CBT Test Studio" data-slide-index="0"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 2: Practical Lab" data-slide-index="1"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 3: HabitTracker Pro" data-slide-index="2"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 4: Ekagrata Focus" data-slide-index="3"></button>
-          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 5: Winter Arc" data-slide-index="4"></button>
-        </div>
-      </div>
-    </section>
+                  <!-- Depth 2: Three Stacked Isometric Checklist Blocks -->
+                  <g class="iso-layer" data-depth="2">
+                    <!-- Block 3 (Bottom) -->
+                    <g>
+                      <polygon points="154,238 308,162 362,188 208,264" fill="url(#habit-block-top)" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1.2"/>
+                      <polygon points="154,238 208,264 208,282 154,256" fill="#17120B"/>
+                      <polygon points="362,188 208,264 208,282 362,206" fill="#21190F"/>
+                      <polygon points="184,238 206,227 224,236 202,247" fill="#0F0C08" stroke="#FBBF24" stroke-opacity="0.5"/>
+                      <path class="habit-tick habit-t3" d="M196 238 L203 243 L216 231" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M234 222 L322 178" stroke="#94A3B8" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+                    </g>
 
-    <!-- Services: Compact Visual Cards -->
-    <section id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="services-heading">What We Build</h2>
-          <p class="section-lead">Fast, reliable software for educators, founders, and businesses.</p>
-        </div>
+                    <!-- Block 2 (Middle) -->
+                    <g>
+                      <polygon points="154,186 308,110 362,136 208,212" fill="url(#habit-block-top)" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1.2"/>
+                      <polygon points="154,186 208,212 208,230 154,204" fill="#17120B"/>
+                      <polygon points="362,136 208,212 208,230 362,154" fill="#241B10"/>
+                      <polygon points="184,186 206,175 224,184 202,195" fill="#0F0C08" stroke="#FBBF24" stroke-opacity="0.6"/>
+                      <path class="habit-tick habit-t2" d="M196 186 L203 191 L216 179" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M234 170 L328 124" stroke="#CBD5E1" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round"/>
+                    </g>
 
-        <div class="compact-grid services-grid">
-          <a href="#contact" class="card visual-tile" data-select-service="AI Product Development">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-              </svg>
-            </span>
-            <h3>AI Systems</h3>
-            <p>Scoped AI assistants with safe validation.</p>
-          </a>
-
-          <a href="#contact" class="card visual-tile" data-select-service="Educational Technology">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-              </svg>
-            </span>
-            <h3>EdTech</h3>
-            <p>Exam engines and interactive science labs.</p>
-          </a>
-
-          <a href="#contact" class="card visual-tile" data-select-service="Web Application Development">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                <path d="M3 9h18M8 14h4M8 17h8"/>
-              </svg>
-            </span>
-            <h3>Web Apps</h3>
-            <p>Lightweight browser tools and trackers.</p>
-          </a>
-
-          <a href="#contact" class="card visual-tile" data-select-service="Business Website Development">
-            <span class="tile-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
-              </svg>
-            </span>
-            <h3>Business Sites</h3>
-            <p>Clear, fast sites for institutes and startups.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Process: 6 Compact Visual Stages + GSAP Progress Line -->
-    <section id="process" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="process-heading">Six-Stage Process</h2>
-          <p class="section-lead">From first scope to live launch — clear at every step.</p>
-        </div>
-
-        <div class="process-wrap" id="process-timeline">
-          <div class="process-rail" aria-hidden="true">
-            <div class="process-rail-fill" id="process-progress-fill"></div>
-          </div>
-
-          <ol class="process-cards">
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-                  </svg>
-                </span>
-                <span class="step-num">01</span>
-              </div>
-              <h3>Discovery</h3>
-              <p>Define goals and scope.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-                  </svg>
-                </span>
-                <span class="step-num">02</span>
-              </div>
-              <h3>Planning</h3>
-              <p>Map flows and structure.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                  </svg>
-                </span>
-                <span class="step-num">03</span>
-              </div>
-              <h3>Design</h3>
-              <p>Craft mobile-first UI.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                  </svg>
-                </span>
-                <span class="step-num">04</span>
-              </div>
-              <h3>Development</h3>
-              <p>Ship clean, fast code.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                  </svg>
-                </span>
-                <span class="step-num">05</span>
-              </div>
-              <h3>Testing</h3>
-              <p>Verify speed and access.</p>
-            </li>
-
-            <li class="card process-tile">
-              <div class="process-head">
-                <span class="tile-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
-                </span>
-                <span class="step-num">06</span>
-              </div>
-              <h3>Deployment</h3>
-              <p>Launch securely on Vercel.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- About: Minimal & Visual -->
-    <section id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="about-heading">Useful Over Decorative</h2>
-          <p class="section-lead">ASVIRO Studio turns ideas into fast, focused browser experiences.</p>
-        </div>
-
-        <ul class="principles-grid">
-          <li class="principle-item">
-            <h3>Intentional UI</h3>
-            <p>Every screen serves one clear goal.</p>
-          </li>
-          <li class="principle-item">
-            <h3>Secure Defaults</h3>
-            <p>Validated forms and strict headers.</p>
-          </li>
-          <li class="principle-item">
-            <h3>360px First</h3>
-            <p>Built for phones before desktops.</p>
-          </li>
-          <li class="principle-item">
-            <h3>Honest Iteration</h3>
-            <p>Refined directly from real usage.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-grid">
-        <div>
-          <h2 id="contact-heading">Start a Project</h2>
-          <p class="section-lead">Share your idea or link — direct reply via email.</p>
-
-          <div class="card direct-box">
-            <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
-            <button type="button" class="btn btn-secondary btn-compact" id="copy-email-btn">Copy Email</button>
-          </div>
-        </div>
-
-        <form class="card contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="contact-name">Your Name *</label>
-              <input type="text" class="input" id="contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Aarav Sharma" aria-describedby="error-name">
-              <span class="field-error" id="error-name" role="alert"></span>
-            </div>
-            <div class="field-group">
-              <label for="contact-email">Email *</label>
-              <input type="email" class="input" id="contact-email" name="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" aria-describedby="error-email">
-              <span class="field-error" id="error-email" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="field-group">
-              <label for="contact-service">Project Type *</label>
-              <select class="input" id="contact-service" name="project_type" required>
-                <option value="Business Website Development">Business Website Development</option>
-                <option value="Educational Technology">Educational Technology</option>
-                <option value="Web Application Development">Web Application Development</option>
-                <option value="AI Product Development">AI Product Development</option>
-                <option value="Website Audit & Redesign">Website Audit &amp; Redesign</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="contact-subject">Subject *</label>
-              <input type="text" class="input" id="contact-subject" name="subject" required minlength="2" maxlength="120" placeholder="Coaching site redesign" aria-describedby="error-subject">
-              <span class="field-error" id="error-subject" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="contact-message">Project Details *</label>
-            <textarea class="input" id="contact-message" name="message" required minlength="10" maxlength="2500" placeholder="What are you building and when do you need it?" aria-describedby="error-message"></textarea>
-            <span class="field-error" id="error-message" role="alert"></span>
-          </div>
-
-          <div class="hp-field" aria-hidden="true">
-            <label for="contact-website">Leave this field empty</label>
-            <input type="text" id="contact-website" name="botcheck" tabindex="-1" autocomplete="off">
-          </div>
-          <input type="hidden" id="contact-ts" name="_ts" value="">
-
-          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-
-          <button type="submit" class="btn btn-primary" id="contact-submit-btn">
-            <span class="btn-label">Send Enquiry &rarr;</span>
-            <span class="btn-spinner" aria-hidden="true"></span>
-          </button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="/" class="brand" aria-label="ASVIRO Studio">
-            <span class="brand-logo-wrap">
-              <img src="/logo.png" alt="ASVIRO Studio Logo" class="brand-logo" width="40" height="40" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-              <span class="brand-logo-fallback" aria-hidden="true">A</span>
-            </span>
-            <span class="brand-text">
-              <span class="brand-name">ASVIRO</span>
-              <span class="brand-sub">Studio</span>
-            </span>
-          </a>
-          <p class="footer-tagline">Ideas into Intelligent Experiences.</p>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Live Apps</h3>
-          <ul class="footer-links">
-            <li><a href="/cbt/">ASVIRO CBT Test Studio</a></li>
-            <li><a href="/practical-lab/">ASVIRO Practical Lab</a></li>
-            <li><a href="/practical-lab/experiments/">STEM Experiments (95)</a></li>
-            <li><a href="/habit-tracker/">HabitTracker Pro</a></li>
-            <li><a href="/ekagrata/">Ekagrata Focus</a></li>
-            <li><a href="/winter-arc/">Winter Arc</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Studio</h3>
-          <ul class="footer-links">
-            <li><a href="#projects">Apps</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; <span id="footer-year">2026</span> ASVIRO Studio</span>
-        <span>Built for speed &amp; clarity.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Pinned GSAP + ScrollTrigger (content stays visible if CDN fails) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="/assets/home.js"></script>
-</body>
-</html>
+                    <!-- Block 1 (Top) -->
+                    <g>
+                      <polygon points="154,134 308,58 362,84 208,160" fill="url(#habit-block-top)" stroke="#FBBF24" stroke-opacity="0.65" stroke-
