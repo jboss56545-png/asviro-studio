@@ -26,7 +26,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/home.css">
 
   <script type="application/ld+json">
   {
@@ -52,1524 +54,6 @@
     ]
   }
   </script>
-
-  <style>
-    :root {
-      --bg-void: #070A12;
-      --bg-elevated: #0D1220;
-      --bg-surface: #131B2E;
-      --bg-surface-2: #1A243D;
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --studio-primary: #4F46E5;
-      --studio-soft: #818CF8;
-      --studio-tint: rgba(99, 102, 241, 0.14);
-      --border-subtle: rgba(148, 163, 184, 0.12);
-      --border-medium: rgba(148, 163, 184, 0.22);
-      --border-accent: rgba(129, 140, 248, 0.42);
-      --font-brand: 'Syne', 'Outfit', sans-serif;
-      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --container-max: 1200px;
-      --header-height: 74px;
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 28px);
-      background-color: var(--bg-void);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    body {
-      background-color: var(--bg-void);
-      color: var(--text-primary);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      top: -220px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1150px, 145vw);
-      height: 520px;
-      background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.18) 0%, rgba(99, 102, 241, 0.06) 48%, transparent 74%);
-      pointer-events: none;
-      z-index: 0;
-      animation: ambientFloat 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes ambientFloat {
-      0% { transform: translateX(-50%) translateY(0) scale(1); }
-      100% { transform: translateX(-50%) translateY(24px) scale(1.06); }
-    }
-
-    img, svg { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; background: none; border: none; }
-
-    :focus-visible { outline: 2px solid var(--studio-soft); outline-offset: 3px; }
-
-    /* Top Scroll Progress Line */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2.5px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--studio-primary), var(--studio-soft), #C7D2FE);
-      z-index: 250;
-      transition: width 80ms linear;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: -100px;
-      left: 16px;
-      z-index: 300;
-      background: var(--studio-primary);
-      color: #FFFFFF;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.875rem;
-    }
-    .skip-link:focus { top: 16px; }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 1;
-    }
-    @media (min-width: 768px) { .container { padding: 0 32px; } }
-
-    /* Reveal Animation System */
-    [data-reveal] {
-      opacity: 0;
-      filter: blur(5px);
-      transform: translateY(22px) scale(0.985);
-      transition:
-        opacity 740ms var(--ease-out-expo),
-        transform 740ms var(--ease-out-expo),
-        filter 740ms var(--ease-out-expo);
-    }
-    [data-reveal].is-visible {
-      opacity: 1;
-      filter: blur(0);
-      transform: translateY(0) scale(1);
-    }
-    [data-delay="1"] { transition-delay: 90ms; }
-    [data-delay="2"] { transition-delay: 180ms; }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      height: var(--header-height);
-      background: rgba(7, 10, 18, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 260ms ease, border-color 260ms ease;
-    }
-    .site-header.is-scrolled {
-      background: rgba(7, 10, 18, 0.97);
-      border-bottom-color: var(--border-medium);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 100%;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1E1B4B, #0F172A);
-      border: 1px solid rgba(129, 140, 248, 0.36);
-      box-shadow: 0 4px 18px -6px rgba(99, 102, 241, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      position: relative;
-      transition: transform 340ms var(--ease-spring), border-color 240ms ease, box-shadow 240ms ease;
-    }
-    .brand:hover .brand-logo-wrap {
-      transform: scale(1.06) rotate(-2deg);
-      border-color: var(--studio-soft);
-      box-shadow: 0 6px 22px -4px rgba(99, 102, 241, 0.65);
-    }
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .brand-logo-fallback {
-      font-family: var(--font-brand);
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #C7D2FE;
-      display: none;
-    }
-
-    .brand-text {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-name {
-      font-family: var(--font-brand);
-      font-weight: 800;
-      font-size: 1.24rem;
-      letter-spacing: 0.06em;
-      line-height: 1;
-      background: linear-gradient(135deg, #FFFFFF 22%, #C7D2FE 88%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .brand-sub {
-      font-family: var(--font-display);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #A5B4FC;
-      background: rgba(99, 102, 241, 0.16);
-      border: 1px solid rgba(129, 140, 248, 0.32);
-      padding: 3px 8px;
-      border-radius: 6px;
-      line-height: 1;
-    }
-
-    .nav-desktop {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 22, 38, 0.76);
-      border: 1px solid var(--border-subtle);
-      padding: 5px;
-      border-radius: 999px;
-    }
-    @media (min-width: 900px) { .nav-desktop { display: flex; } }
-
-    .nav-link {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 7px 15px;
-      border-radius: 999px;
-      transition: color 200ms ease, background-color 200ms ease;
-    }
-    .nav-link:hover, .nav-link:focus-visible {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .nav-link.is-active {
-      color: #FFFFFF;
-      background: rgba(99, 102, 241, 0.22);
-      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.34);
-    }
-
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-
-    /* Tactile Buttons */
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 11px 22px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: transform 220ms var(--ease-out-expo), background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: linear-gradient(180deg, #6366F1 0%, #4F46E5 100%);
-      color: #FFFFFF;
-      border: 1px solid rgba(165, 180, 252, 0.38);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 8px 24px -8px rgba(79, 70, 229, 0.65);
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(180deg, #818CF8 0%, #4F46E5 100%);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.24) inset, 0 12px 28px -6px rgba(79, 70, 229, 0.8);
-    }
-    .btn-primary::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
-      transform: skewX(-20deg);
-      transition: left 620ms var(--ease-out-expo);
-      pointer-events: none;
-    }
-    .btn-primary:hover::after { left: 140%; }
-
-    .btn-secondary {
-      background: rgba(22, 31, 51, 0.88);
-      color: var(--text-primary);
-      border: 1px solid var(--border-medium);
-    }
-    .btn-secondary:hover {
-      transform: translateY(-1px);
-      background: var(--bg-surface-2);
-      border-color: var(--border-accent);
-    }
-
-    .btn-sm { min-height: 38px; padding: 8px 16px; font-size: 0.84rem; }
-    .header-cta { display: none; }
-    @media (min-width: 640px) { .header-cta { display: inline-flex; } }
-
-    .mobile-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-medium);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    @media (min-width: 900px) { .mobile-menu-btn { display: none; } }
-
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      inset: var(--header-height) 0 0 0;
-      z-index: 115;
-      background: rgba(7, 10, 18, 0.98);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 24px 20px 36px;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-    }
-    .mobile-nav.is-open { display: flex; }
-    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .mobile-nav-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 1.05rem;
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .mobile-nav-link span { font-size: 0.8rem; font-weight: 500; color: var(--studio-soft); }
-    .mobile-nav-footer { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
-
-    /* Sleek Studio Showcase Banner */
-    .studio-banner-wrap {
-      padding-top: 20px;
-      position: relative;
-      z-index: 10;
-    }
-    .studio-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(120deg, rgba(79, 70, 229, 0.18) 0%, rgba(16, 22, 38, 0.94) 52%, rgba(99, 102, 241, 0.14) 100%);
-      border: 1px solid rgba(129, 140, 248, 0.32);
-      box-shadow: 0 12px 32px -16px rgba(79, 70, 229, 0.45);
-    }
-    .studio-banner.is-hidden { display: none; }
-    .banner-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      flex: 1 1 320px;
-    }
-    .banner-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.24);
-      border: 1px solid rgba(165, 180, 252, 0.35);
-      color: #C7D2FE;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    .banner-copy {
-      font-size: 0.88rem;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-    .banner-copy span { color: var(--text-secondary); }
-    .banner-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .banner-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #FFFFFF;
-      transition: background-color 200ms ease, border-color 200ms ease;
-    }
-    .banner-cta:hover {
-      background: rgba(99, 102, 241, 0.3);
-      border-color: var(--studio-soft);
-    }
-    .banner-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-      transition: background-color 200ms ease, color 200ms ease;
-    }
-    .banner-close:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
-
-    /* Sections */
-    section {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      position: relative;
-    }
-    @media (min-width: 900px) { section { padding: 104px 0; } }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--font-display);
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--studio-soft);
-      margin-bottom: 14px;
-    }
-    .eyebrow-line {
-      width: 18px;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--studio-primary), var(--studio-soft));
-    }
-
-    h1, h2, h3, h4 {
-      font-family: var(--font-display);
-      color: var(--text-primary);
-      letter-spacing: -0.03em;
-      line-height: 1.14;
-    }
-    h2 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 800; margin-bottom: 18px; }
-
-    .section-header { max-width: 700px; margin-bottom: 52px; }
-    .section-lead { font-size: clamp(1rem, 1.45vw, 1.125rem); color: var(--text-secondary); line-height: 1.7; }
-
-    /* Hero */
-    .hero {
-      padding: 46px 0 84px;
-      background-image:
-        linear-gradient(to right, rgba(226, 232, 240, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.03) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
-    }
-    @media (min-width: 900px) { .hero { padding: 72px 0 108px; } }
-
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
-    @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 56px; } }
-
-    /* Stylish Curved Hero Tagline Ribbon */
-    .hero-tagline-card {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 12px 16px;
-      background: linear-gradient(135deg, rgba(22, 31, 51, 0.94) 0%, rgba(11, 15, 26, 0.98) 100%);
-      border: 1px solid rgba(129, 140, 248, 0.36);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px -14px rgba(79, 70, 229, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      margin-bottom: 26px;
-      max-width: 100%;
-      overflow: hidden;
-    }
-    @media (min-width: 640px) {
-      .hero-tagline-card {
-        flex-direction: row;
-        align-items: center;
-        gap: 12px;
-        padding: 9px 16px 9px 11px;
-        border-radius: 999px;
-      }
-    }
-    .hero-tagline-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(165, 180, 252, 0.14), transparent);
-      animation: ribbonSweep 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes ribbonSweep {
-      0%, 35% { left: -100%; }
-      75%, 100% { left: 150%; }
-    }
-
-    .tagline-brand-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(79, 70, 229, 0.24);
-      border: 1px solid rgba(129, 140, 248, 0.38);
-      font-family: var(--font-brand);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E0E7FF;
-      white-space: nowrap;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #818CF8;
-      box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.65);
-      animation: softPulse 2.4s infinite;
-      flex-shrink: 0;
-    }
-    @keyframes softPulse {
-      0% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.6); }
-      70% { box-shadow: 0 0 0 7px rgba(129, 140, 248, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); }
-    }
-
-    .tagline-dynamic-text {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #E2E8F0;
-      letter-spacing: -0.01em;
-      min-height: 1.45em;
-    }
-    .type-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.05em;
-      background: var(--studio-soft);
-      margin-left: 4px;
-      border-radius: 2px;
-      animation: cursorBlink 0.9s steps(2) infinite;
-    }
-    @keyframes cursorBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .hero-anim-1 { animation: heroRise 760ms var(--ease-out-expo) 60ms both; }
-    .hero-anim-2 { animation: heroRise 820ms var(--ease-out-expo) 150ms both; }
-    .hero-anim-3 { animation: heroRise 820ms var(--ease-out-expo) 240ms both; }
-    .hero-anim-4 { animation: heroRise 820ms var(--ease-out-expo) 330ms both; }
-    .hero-anim-5 { animation: heroRise 820ms var(--ease-out-expo) 420ms both; }
-
-    @keyframes heroRise {
-      from {
-        opacity: 0;
-        filter: blur(6px);
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-      }
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
-      margin-bottom: 22px;
-    }
-    .hero h1 .accent-gradient {
-      background: linear-gradient(120deg, #F8FAFC 10%, #C7D2FE 45%, #818CF8 75%, #E0E7FF 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: textShimmer 7s ease-in-out infinite alternate;
-    }
-    @keyframes textShimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-
-    .hero-description {
-      font-size: clamp(1.05rem, 1.55vw, 1.2rem);
-      color: var(--text-secondary);
-      max-width: 56ch;
-      margin-bottom: 34px;
-      line-height: 1.68;
-    }
-
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .stat-box dt {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .stat-box dd {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Interactive Hero Product Switcher */
-    .hero-console {
-      --console-accent: #3B82F6;
-      --console-soft: rgba(59, 130, 246, 0.16);
-      background: linear-gradient(180deg, rgba(22, 31, 51, 0.88) 0%, rgba(11, 15, 26, 0.97) 100%);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.78);
-      overflow: hidden;
-      transition: border-color 280ms ease;
-    }
-
-    .console-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 18px;
-      background: rgba(7, 10, 18, 0.84);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .window-dots { display: flex; align-items: center; gap: 7px; }
-    .window-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, 0.25); }
-    .window-dots span:first-child { background: rgba(244, 63, 94, 0.75); }
-    .window-dots span:nth-child(2) { background: rgba(245, 158, 11, 0.75); }
-    .window-dots span:nth-child(3) { background: rgba(16, 185, 129, 0.75); }
-    .console-label { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); }
-
-    .console-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 12px 14px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--border-subtle);
-      scrollbar-width: none;
-    }
-    .console-tabs::-webkit-scrollbar { display: none; }
-
-    .console-tab {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: transparent;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      transition: all 200ms ease;
-    }
-    .console-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
-    .console-tab[aria-selected="true"] {
-      color: #FFFFFF;
-      background: var(--console-soft);
-      border-color: var(--console-accent);
-    }
-
-    .console-stage {
-      padding: 24px;
-      min-height: 246px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: opacity 220ms ease;
-    }
-    .stage-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .stage-route {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--console-accent);
-      background: var(--console-soft);
-      border: 1px solid var(--console-accent);
-      padding: 4px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .stage-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
-    .stage-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
-    .stage-visual-box {
-      background: rgba(7, 10, 18, 0.8);
-      border: 1px solid var(--console-accent);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-    .stage-visual-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .stage-visual-metric {
-      color: var(--console-accent);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .stage-visual-bars {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .stage-vbar {
-      height: 26px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    .stage-vbar.is-lit {
-      background: var(--console-soft);
-      border-color: var(--console-accent);
-      color: #FFFFFF;
-    }
-    .stage-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .stage-chip {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(7, 10, 18, 0.7);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-    .stage-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .stage-status { font-size: 0.8rem; font-weight: 600; color: var(--console-accent); }
-    .console-launch-btn {
-      background: var(--console-accent) !important;
-      border-color: rgba(255, 255, 255, 0.25) !important;
-      box-shadow: 0 8px 22px -8px var(--console-accent) !important;
-    }
-
-    /* Spotlight Card Base */
-    .spotlight-card {
-      position: relative;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: transform 320ms var(--ease-out-expo), border-color 320ms ease, box-shadow 320ms ease;
-    }
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color, rgba(129, 140, 248, 0.1)), transparent 45%);
-      opacity: 0;
-      transition: opacity 320ms ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .spotlight-card:hover {
-      border-color: var(--card-border-hover, var(--border-accent));
-      box-shadow: 0 20px 50px -24px var(--card-shadow-hover, rgba(79, 70, 229, 0.28));
-    }
-    .spotlight-card:hover::before { opacity: 1; }
-    .spotlight-card > * { position: relative; z-index: 1; }
-
-    /* Per-Project Distinct Color Themes */
-    .project-dossier[data-theme="blue"] {
-      --p-accent: #3B82F6;
-      --p-accent-light: #93C5FD;
-      --p-soft: rgba(59, 130, 246, 0.15);
-      --p-border: rgba(59, 130, 246, 0.42);
-      --spot-color: rgba(59, 130, 246, 0.12);
-      --card-border-hover: rgba(59, 130, 246, 0.55);
-      --card-shadow-hover: rgba(59, 130, 246, 0.32);
-    }
-    .project-dossier[data-theme="emerald"] {
-      --p-accent: #10B981;
-      --p-accent-light: #6EE7B7;
-      --p-soft: rgba(16, 185, 129, 0.15);
-      --p-border: rgba(16, 185, 129, 0.42);
-      --spot-color: rgba(16, 185, 129, 0.12);
-      --card-border-hover: rgba(16, 185, 129, 0.55);
-      --card-shadow-hover: rgba(16, 185, 129, 0.32);
-    }
-    .project-dossier[data-theme="amber"] {
-      --p-accent: #F59E0B;
-      --p-accent-light: #FCD34D;
-      --p-soft: rgba(245, 158, 11, 0.15);
-      --p-border: rgba(245, 158, 11, 0.42);
-      --spot-color: rgba(245, 158, 11, 0.12);
-      --card-border-hover: rgba(245, 158, 11, 0.55);
-      --card-shadow-hover: rgba(245, 158, 11, 0.3);
-    }
-    .project-dossier[data-theme="violet"] {
-      --p-accent: #8B5CF6;
-      --p-accent-light: #C4B5FD;
-      --p-soft: rgba(139, 92, 246, 0.16);
-      --p-border: rgba(139, 92, 246, 0.45);
-      --spot-color: rgba(139, 92, 246, 0.13);
-      --card-border-hover: rgba(139, 92, 246, 0.55);
-      --card-shadow-hover: rgba(139, 92, 246, 0.32);
-    }
-    .project-dossier[data-theme="rose"] {
-      --p-accent: #F43F5E;
-      --p-accent-light: #FDA4AF;
-      --p-soft: rgba(244, 63, 94, 0.15);
-      --p-border: rgba(244, 63, 94, 0.42);
-      --spot-color: rgba(244, 63, 94, 0.12);
-      --card-border-hover: rgba(244, 63, 94, 0.55);
-      --card-shadow-hover: rgba(244, 63, 94, 0.3);
-    }
-
-    /* Categorized Project Showcase */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 36px;
-    }
-    .filter-btn {
-      min-height: 42px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: all 240ms var(--ease-out-expo);
-    }
-    .filter-btn:hover { border-color: var(--border-medium); color: var(--text-primary); }
-    .filter-btn[aria-pressed="true"] {
-      background: linear-gradient(180deg, rgba(79, 70, 229, 0.3), rgba(79, 70, 229, 0.16));
-      border-color: var(--studio-soft);
-      color: #FFFFFF;
-      box-shadow: 0 6px 20px -8px rgba(79, 70, 229, 0.7);
-    }
-
-    .projects-stack { display: flex; flex-direction: column; gap: 32px; }
-
-    .project-dossier {
-      transition: opacity 320ms ease, transform 360ms var(--ease-out-expo), border-color 320ms ease;
-    }
-    .project-dossier.is-filtering-out {
-      opacity: 0;
-      transform: scale(0.985) translateY(8px);
-    }
-    .project-dossier[hidden] { display: none; }
-    .dossier-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
-    @media (min-width: 940px) { .dossier-grid { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); } }
-
-    /* Live Interactive Inside-App Stage */
-    .live-stage-wrap {
-      min-width: 0;
-      background: linear-gradient(165deg, var(--p-soft) 0%, #090D18 65%, #070A12 100%);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    @media (min-width: 940px) {
-      .live-stage-wrap {
-        border-bottom: none;
-        border-right: 1px solid var(--border-subtle);
-        padding: 26px;
-      }
-    }
-
-    .stage-chrome {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .stage-app-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 9px;
-      background: rgba(11, 15, 26, 0.92);
-      border: 1px solid var(--p-border);
-      box-shadow: 0 4px 16px -4px var(--p-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      font-family: var(--font-display);
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #FFFFFF;
-    }
-    .stage-app-bar {
-      width: 4px;
-      height: 15px;
-      border-radius: 4px;
-      background: var(--p-accent);
-      box-shadow: 0 0 10px var(--p-accent);
-      flex-shrink: 0;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--p-soft);
-      border: 1px solid var(--p-border);
-      color: var(--p-accent-light);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .live-pill i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--p-accent);
-      display: inline-block;
-    }
-
-    .sim-screen {
-      min-width: 0;
-      background: rgba(11, 15, 26, 0.94);
-      border: 1px solid var(--p-border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .sim-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
-    }
-    .sim-title { color: var(--text-primary); font-weight: 600; }
-    .sim-badge { color: var(--p-accent-light); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-    /* 1. CBT Live Exam Animation Styles */
-    .cbt-question {
-      font-size: 0.83rem;
-      color: var(--text-primary);
-      background: rgba(7, 10, 18, 0.68);
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      line-height: 1.45;
-    }
-    .cbt-options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .cbt-opt {
-      padding: 8px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-align: left;
-      cursor: pointer;
-      transition: all 240ms ease;
-    }
-    .cbt-opt:hover {
-      border-color: var(--p-border);
-      color: var(--text-primary);
-    }
-    .cbt-opt.is-selected {
-      border-color: var(--p-accent);
-      background: var(--p-soft);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-    }
-    .cbt-palette {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 5px;
-      padding-top: 6px;
-    }
-    .pal-cell {
-      height: 24px;
-      border-radius: 5px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      transition: all 240ms ease;
-    }
-    .pal-cell:hover { border-color: var(--p-border); color: var(--text-primary); }
-    .pal-cell.is-done { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #A7F3D0; }
-    .pal-cell.is-active { background: var(--p-soft); border-color: var(--p-accent); color: #FFFFFF; transform: scale(1.06); }
-
-    /* 2. Practical Lab Live Oscilloscope & Slider Animation */
-    .lab-scope {
-      background: #060A10;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-    .lab-wave {
-      stroke: var(--p-accent);
-      stroke-width: 2.4;
-      fill: none;
-      stroke-linecap: round;
-    }
-    .lab-wave-2 {
-      stroke: var(--p-accent-light);
-      stroke-width: 1.5;
-      fill: none;
-      opacity: 0.5;
-      stroke-linecap: round;
-    }
-    .lab-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    .lab-range {
-      flex: 1;
-      accent-color: #10B981;
-      height: 6px;
-      cursor: pointer;
-    }
-
-    /* 3. HabitTracker Live Streak & Heatmap Animation */
-    .habit-rows { display: flex; flex-direction: column; gap: 7px; }
-    .habit-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      text-align: left;
-      transition: all 240ms ease;
-    }
-    .habit-item:hover { border-color: var(--p-border); }
-    .habit-item.is-checked {
-      border-color: var(--p-border);
-      color: var(--text-primary);
-    }
-    .habit-check {
-      width: 17px;
-      height: 17px;
-      border-radius: 4px;
-      border: 1.5px solid var(--border-medium);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      flex-shrink: 0;
-      transition: all 240ms var(--ease-spring);
-    }
-    .habit-item.is-checked .habit-check {
-      background: var(--p-accent);
-      border-color: var(--p-accent);
-      color: #070A12;
-      font-weight: 800;
-    }
-    .heatmap-grid {
-      display: grid;
-      grid-template-columns: repeat(14, 1fr);
-      gap: 4px;
-      padding-top: 4px;
-    }
-    .hm-cell {
-      height: 13px;
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: background-color 260ms ease, transform 260ms ease;
-    }
-    .hm-cell.lvl-1 { background: rgba(245, 158, 11, 0.28); border-color: rgba(245, 158, 11, 0.35); }
-    .hm-cell.lvl-2 { background: rgba(245, 158, 11, 0.56); border-color: rgba(245, 158, 11, 0.65); }
-    .hm-cell.lvl-3 { background: #F59E0B; border-color: #FCD34D; box-shadow: 0 0 8px rgba(245, 158, 11, 0.42); }
-
-    /* 4. Ekagrata Realistic Brain & Calm Waves Animation */
-    .ekagrata-mind-stage {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .mind-canvas {
-      position: relative;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(139, 92, 246, 0.24) 0%, rgba(17, 22, 40, 0.94) 62%, rgba(8, 11, 20, 0.98) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.32);
-      border-radius: 10px;
-      padding: 4px 6px;
-      overflow: hidden;
-    }
-    .mind-aura {
-      transform-origin: 170px 58px;
-      animation: calmAuraBreath 5.2s ease-in-out infinite alternate;
-    }
-    @keyframes calmAuraBreath {
-      0% { opacity: 0.5; transform: scale(0.93); }
-      100% { opacity: 0.95; transform: scale(1.07); }
-    }
-    .brain-core {
-      animation: brainCalmGlow 4.6s ease-in-out infinite alternate;
-    }
-    @keyframes brainCalmGlow {
-      0% { filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.38)); }
-      100% { filter: drop-shadow(0 0 14px rgba(196, 181, 253, 0.78)); }
-    }
-    .calm-wave-line {
-      fill: none;
-      stroke-linecap: round;
-      stroke-dasharray: 26 14;
-      animation: calmWaveFlow 3.2s linear infinite;
-    }
-    .calm-wave-line.wave-2 {
-      stroke-dasharray: 32 16;
-      animation-duration: 4.1s;
-    }
-    .calm-wave-line.wave-3 {
-      stroke-dasharray: 22 14;
-      animation-duration: 4.9s;
-    }
-    @keyframes calmWaveFlow {
-      from { stroke-dashoffset: 80; }
-      to { stroke-dashoffset: 0; }
-    }
-    .mind-ring {
-      fill: none;
-      stroke: rgba(196, 181, 253, 0.35);
-      stroke-width: 1.1;
-      transform-origin: 170px 58px;
-      animation: brainWaveExpand 4.8s ease-out infinite;
-    }
-    .mind-ring.r2 { animation-delay: 2.4s; }
-    @keyframes brainWaveExpand {
-      0% { opacity: 0.65; transform: scale(0.76); }
-      100% { opacity: 0; transform: scale(1.38); }
-    }
-    .synapse-node {
-      animation: synapsePulse 3s ease-in-out infinite alternate;
-    }
-    .synapse-node.n2 { animation-delay: 1s; }
-    .synapse-node.n3 { animation-delay: 2s; }
-    @keyframes synapsePulse {
-      0% { opacity: 0.35; r: 1.4; }
-      100% { opacity: 1; r: 2.3; }
-    }
-    .ekagrata-footer-row {
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--bg-surface);
-      padding: 8px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
-    }
-    .ekagrata-task-text {
-      min-width: 0;
-      flex: 1;
-      color: var(--text-primary);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ekagrata-calm-tag {
-      color: var(--p-accent-light);
-      font-size: 0.72rem;
-      font-weight: 600;
-      white-space: nowrap;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.18);
-      border: 1px solid rgba(167, 139, 250, 0.38);
-      cursor: pointer;
-    }
-    .ekagrata-mind-stage.is-paused .calm-wave-line,
-    .ekagrata-mind-stage.is-paused .mind-aura,
-    .ekagrata-mind-stage.is-paused .mind-ring,
-    .ekagrata-mind-stage.is-paused .synapse-node {
-      animation-play-state: paused;
-    }
-
-    /* 5. Winter Arc Seasonal Sprint Animation */
-    .arc-progress-bar {
-      height: 8px;
-      background: var(--bg-surface);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-    }
-    .arc-progress-fill {
-      height: 100%;
-      width: 72%;
-      background: linear-gradient(90deg, var(--p-accent), var(--p-accent-light));
-      border-radius: 999px;
-      transition: width 420ms var(--ease-out-expo);
-    }
-    .arc-milestones {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-    .arc-ms {
-      padding: 6px 4px;
-      border-radius: 5px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-    .arc-ms.is-reached {
-      border-color: var(--p-border);
-      color: var(--p-accent-light);
-      background: var(--p-soft);
-    }
-
-    .stage-caption {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* Project Card Body */
-    .dossier-body {
-      min-width: 0;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    @media (min-width: 940px) { .dossier-body { padding: 32px; } }
-
-    .dossier-meta-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .category-tag { font-size: 0.8rem; font-weight: 700; color: var(--p-accent-light); }
-    .classification-tag { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 3px 10px; border-radius: 999px; }
-
-    .dossier-body h3 { font-size: 1.55rem; font-weight: 800; margin-bottom: 10px; }
-    .dossier-summary {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      line-height: 1.65;
-      margin-bottom: 18px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .stack-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .stack-pill {
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--bg-void);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .dossier-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border-subtle); }
-
-    .btn-project {
-      background: var(--p-accent);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 22px -8px var(--p-accent);
-    }
-    .btn-project:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-      box-shadow: 0 12px 26px -6px var(--p-accent);
-    }
-    .project-dossier[data-theme="amber"] .btn-project {
-      color: #070A12;
-      font-weight: 700;
-    }
-
-    /* Capabilities */
-    .capabilities-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
-    @media (min-width: 740px) { .capabilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    .capability-card {
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-    }
-    .capability-card:hover { transform: translateY(-3px); }
-
-    .cap-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .cap-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--studio-tint);
-      border: 1px solid var(--border-accent);
-      color: var(--studio-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cap-index { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
-    .capability-card h3 { font-size: 1.28rem; font-weight: 700; margin-bottom: 10px; }
-    .capability-card p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 18px; line-height: 1.65; }
-
-    .cap-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-    .cap-list li { display: flex; align-items: center; gap: 10px; }
-    .cap-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--studio-soft); flex-shrink: 0; }
-
-    .cap-action {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--studio-soft);
-      transition: gap 200ms ease;
-    }
-    .cap-action:hover { gap: 10px; }
-
-    /* Process */
-    .process-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 640px) { .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-    .process-step { padding: 26px; }
-    .process-step:hover { transform: translateY(-2px); }
-    .step-number { font-size: 0.8rem; font-weight: 600; color: var(--studio-soft); margin-bottom: 10px; display: block; }
-    .process-step h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
-    .process-step p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
-
-    .scope-note {
-      margin-top: 28px;
-      padding: 18px 22px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-    .scope-note strong { color: var(--text-primary); }
-
-    /* About */
-    .about-grid { display: grid; grid-template-columns: 1fr; max-width: 880px; }
-
-    .about-copy p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 18px; line-height: 1.72; }
-    .principles-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
-    @media (min-width: 560px) { .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .principle-item { padding: 18px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
-    .principle-item h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 5px; }
-    .principle-item p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0; }
-
-    /* Contact */
-    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
-    @media (min-width: 900px) { .contact-grid { grid-template-columns: 0.85fr 1.15fr; gap: 48px; } }
-
-    .direct-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 22px; margin-top: 24px; }
-    .direct-label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; }
-    .email-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .email-address { font-size: 0.95rem; font-weight: 600; word-break: break-all; }
-
-    .contact-checklist { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 11px; font-size: 0.9rem; color: var(--text-secondary); }
-    .contact-checklist li { display: flex; align-items: center; gap: 10px; }
-    .contact-checklist svg { width: 17px; height: 17px; color: var(--studio-soft); flex-shrink: 0; }
-
-    .contact-form {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    @media (min-width: 640px) { .contact-form { padding: 34px; } }
-
-    .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 600px) { .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    .field-group { display: flex; flex-direction: column; gap: 7px; }
-    .field-group label { font-size: 0.86rem; font-weight: 500; }
-    .field-group input, .field-group select, .field-group textarea {
-      width: 100%;
-      background: var(--bg-void);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      color: var(--text-primary);
-      transition: border-color 200ms ease, box-shadow 200ms ease;
-    }
-    .field-group input:focus, .field-group select:focus, .field-group textarea:focus {
-      outline: none;
-      border-color: var(--studio-soft);
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.16);
-    }
-    .field-group textarea { min-height: 132px; resize: vertical; }
-
-    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-
-    .form-status { padding: 13px 15px; border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.5; display: none; }
-    .form-status.is-visible { display: block; }
-    .form-status.is-loading { background: rgba(79, 70, 229, 0.18); border: 1px solid rgba(129, 140, 248, 0.38); color: #C7D2FE; }
-    .form-status.is-success { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #A7F3D0; }
-    .form-status.is-error { background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); color: #FECDD3; }
-    .form-status a { text-decoration: underline; font-weight: 600; }
-
-    /* Footer */
-    .site-footer { padding: 60px 0 40px; background: #04060B; }
-    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 34px; padding-bottom: 42px; border-bottom: 1px solid var(--border-subtle); }
-    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; } }
-    .footer-tagline { margin-top: 14px; font-size: 0.9rem; color: var(--text-secondary); max-width: 36ch; line-height: 1.65; }
-    .footer-heading { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 14px; }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); }
-    .footer-links a:hover { color: var(--text-primary); }
-    .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: var(--text-muted); }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      [data-reveal] { opacity: 1; filter: none; transform: none; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
-  </style>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -1597,7 +81,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#contact" class="btn btn-primary btn-sm header-cta">Start a Project</a>
+        <a href="#contact" class="btn btn-primary header-cta">Start a Project</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
           <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/>
@@ -1623,18 +107,17 @@
     </div>
   </div>
 
-  <!-- Studio Showcase Banner -->
   <div class="studio-banner-wrap">
     <div class="container">
       <div class="studio-banner" id="studio-banner" role="region" aria-label="Studio Highlights">
         <div class="banner-left">
-          <span class="banner-badge">Live Ecosystem</span>
+          <span class="chip chip-active">Live Ecosystem</span>
           <p class="banner-copy">
-            <strong>Explore 5 Live Apps &amp; 95 Interactive STEM Labs</strong> — <span>Test every project directly in your browser with zero sign-up.</span>
+            <strong>5 Live Web Apps &amp; 95 STEM Labs</strong> — Test every project directly in your browser with zero sign-up.
           </p>
         </div>
         <div class="banner-right">
-          <a href="#projects" class="banner-cta">Explore Demos &rarr;</a>
+          <a href="#projects" class="btn btn-secondary btn-compact">Explore Demos &rarr;</a>
           <button type="button" class="banner-close" id="banner-close-btn" aria-label="Dismiss banner">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/>
@@ -1649,420 +132,284 @@
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
-        <div>
-          <div class="hero-tagline-card hero-anim-1">
-            <span class="tagline-brand-chip">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>ASVIRO STUDIO</span>
-            </span>
-            <span class="tagline-dynamic-text">
-              <span id="typed-tagline">Ideas into Intelligent Experiences</span><span class="type-cursor" aria-hidden="true"></span>
-            </span>
-          </div>
-          <h1 id="hero-heading" class="hero-anim-2">
-            Build Smarter.<br>
-            <span class="accent-gradient">Create Better.</span>
+        <div class="hero-copy">
+          <p class="hero-kicker hero-entrance">Independent Digital Product Studio</p>
+          <h1 id="hero-heading" class="hero-entrance">
+            Live EdTech &amp; Focus Apps.<br>
+            <span class="text-accent">Built to Use Today.</span>
           </h1>
-          <p class="hero-description hero-anim-3">
-            From intelligent educational platforms to custom web applications, we design and build practical digital solutions that solve real problems.
+          <p class="hero-description hero-entrance">
+            ASVIRO Studio designs and builds practical browser software — from computer-based exam runners and 95 STEM lab simulations to daily habit and deep-focus tools.
           </p>
-          <div class="hero-actions hero-anim-4">
-            <a href="#projects" class="btn btn-primary">Try Live Projects &darr;</a>
+          <div class="hero-actions hero-entrance">
+            <a href="#projects" class="btn btn-primary">Open Live Demos &darr;</a>
             <a href="#contact" class="btn btn-secondary">Start a Project</a>
           </div>
-          <dl class="hero-stats hero-anim-5">
+          <dl class="hero-stats hero-entrance">
             <div class="stat-box">
               <dt>Live Ecosystem</dt>
-              <dd><span data-count="5">5</span> Deployed Apps</dd>
+              <dd>5 Working Apps</dd>
             </div>
             <div class="stat-box">
-              <dt>STEM Simulations</dt>
-              <dd><span data-count="95">95</span> Virtual Labs</dd>
+              <dt>Practical Lab</dt>
+              <dd>95 STEM Modules</dd>
             </div>
             <div class="stat-box">
-              <dt>Experience</dt>
-              <dd>Fast &amp; Responsive</dd>
+              <dt>Access</dt>
+              <dd>Browser-Native</dd>
             </div>
           </dl>
         </div>
 
-        <aside class="hero-console" id="hero-console" aria-label="Interactive Product Ecosystem Preview" data-reveal data-delay="1">
-          <div class="console-bar">
-            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="console-label">Interactive Product Preview</span>
+        <div class="hero-visual hero-entrance">
+          <div class="hero-3d-backdrop" id="hero-3d-backdrop" aria-hidden="true">
+            <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
+            <div class="hero-3d-fallback" id="hero-3d-fallback"></div>
           </div>
-          <div class="console-tabs" role="tablist" aria-label="Select deployed product">
-            <button type="button" class="console-tab" role="tab" aria-selected="true" data-console-key="cbt">CBT Studio</button>
-            <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="lab">Practical Lab</button>
-            <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="habit">HabitTracker</button>
-            <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="ekagrata">Ekagrata</button>
-            <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="winter">Winter Arc</button>
-          </div>
-          <div class="console-stage" id="console-stage">
-            <div>
-              <div class="stage-top">
-                <h2 class="stage-title" id="stage-title">ASVIRO CBT Test Studio</h2>
-                <span class="stage-route" id="stage-route">EdTech</span>
-              </div>
-              <p class="stage-desc" id="stage-desc">Practice timed computer-based exams, build custom question sets, and get step-by-step explanations from the built-in AI Study Coach.</p>
+
+          <aside class="card hero-console" id="hero-console" aria-label="Interactive Product Ecosystem Preview">
+            <div class="console-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="console-label">Interactive Product Console</span>
             </div>
-            <div class="stage-visual-box" id="stage-visual-box">
-              <div class="stage-visual-top">
-                <span id="stage-visual-label">Live Exam Hall Simulation</span>
-                <span class="stage-visual-metric" id="stage-visual-metric">Timer Active &bull; 90 Qs</span>
-              </div>
-              <div class="stage-visual-bars" id="stage-visual-bars">
-                <span class="stage-vbar is-lit">Q1 &#10003;</span>
-                <span class="stage-vbar is-lit">Q2 &#10003;</span>
-                <span class="stage-vbar is-lit">Q3 Active</span>
-                <span class="stage-vbar">AI Help</span>
+
+            <div class="console-tabs-wrap">
+              <div class="console-tabs" id="console-tabs" role="tablist" aria-label="Select deployed product">
+                <span class="console-indicator" id="console-indicator" aria-hidden="true"></span>
+                <button type="button" class="console-tab" role="tab" aria-selected="true" data-console-key="cbt">CBT Studio</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="lab">Practical Lab</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="habit">HabitTracker</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="ekagrata">Ekagrata</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="winter">Winter Arc</button>
               </div>
             </div>
-            <div class="stage-chips" id="stage-chips">
-              <span class="stage-chip">Timed Exam Hall UI</span>
-              <span class="stage-chip">Custom Test Builder</span>
-              <span class="stage-chip">AI Study Coach</span>
+
+            <div class="console-stage" id="console-stage" role="tabpanel" aria-live="polite">
+              <div>
+                <div class="stage-top">
+                  <h2 class="stage-title" id="stage-title">ASVIRO CBT Test Studio</h2>
+                  <span class="chip chip-active" id="stage-route">EdTech</span>
+                </div>
+                <p class="stage-desc" id="stage-desc">Practice timed computer-based exams, build custom question sets, and review explanations with the built-in AI Study Coach.</p>
+              </div>
+
+              <div class="stage-visual-box" id="stage-visual-box">
+                <div class="stage-visual-top">
+                  <span id="stage-visual-label">Core Workspace Modules</span>
+                  <span class="stage-visual-metric" id="stage-visual-metric">/cbt/</span>
+                </div>
+                <div class="stage-visual-bars" id="stage-visual-bars">
+                  <span class="stage-vbar is-lit">Exam Timer</span>
+                  <span class="stage-vbar is-lit">Palette</span>
+                  <span class="stage-vbar is-lit">Test Builder</span>
+                  <span class="stage-vbar">AI Coach</span>
+                </div>
+              </div>
+
+              <div class="stage-chips" id="stage-chips">
+                <span class="chip">Timed Exam UI</span>
+                <span class="chip">Custom Test Builder</span>
+                <span class="chip">AI Study Coach</span>
+              </div>
+
+              <div class="stage-footer">
+                <span class="stage-status" id="stage-status">Ready to open in browser</span>
+                <a href="/cbt/" id="stage-link" class="btn btn-primary btn-compact">Launch App &nearr;</a>
+              </div>
             </div>
-            <div class="stage-footer">
-              <span class="stage-status" id="stage-status">&bull; Ready to explore in browser</span>
-              <a href="/cbt/" id="stage-link" class="btn btn-primary btn-sm console-launch-btn">Try It Yourself &nearr;</a>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Live Products</div>
-          <h2 id="projects-heading">Explore Our Products &amp; Try Every Demo Live</h2>
+        <div class="section-header">
+          <h2 id="projects-heading">Five Live Products You Can Test Right Now</h2>
           <p class="section-lead">
-            Each project has its own distinct workspace and live interactive preview. Pick a category below and click <strong>Try Live Demo</strong> to test any product yourself.
+            Hover, tap, or focus any project card to inspect its key features, then open the working web app directly in your browser.
           </p>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter projects by category" data-reveal data-delay="1">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Projects (5)</button>
-          <button type="button" class="filter-btn" data-filter="edtech" aria-pressed="false">Educational Technology (2)</button>
-          <button type="button" class="filter-btn" data-filter="productivity" aria-pressed="false">Productivity &amp; Focus (2)</button>
-          <button type="button" class="filter-btn" data-filter="behavioral" aria-pressed="false">Behavioral Systems (1)</button>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="chip filter-btn" data-filter="all" aria-pressed="true">All Projects (5)</button>
+          <button type="button" class="chip filter-btn" data-filter="edtech" aria-pressed="false">Educational Technology (2)</button>
+          <button type="button" class="chip filter-btn" data-filter="productivity" aria-pressed="false">Productivity &amp; Focus (2)</button>
+          <button type="button" class="chip filter-btn" data-filter="behavioral" aria-pressed="false">Behavioral Systems (1)</button>
         </div>
 
-        <div class="projects-stack" id="projects-list">
-          <!-- 1. ASVIRO CBT Test Studio (Royal Cobalt Blue Theme) -->
-          <article class="project-dossier spotlight-card" data-category="edtech" data-theme="blue" data-reveal>
-            <div class="dossier-grid">
-              <div class="live-stage-wrap">
-                <div class="stage-chrome">
-                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>CBT Test Studio</span>
-                  <span class="live-pill"><i></i> Live Exam UI</span>
-                </div>
-                <div class="sim-screen">
-                  <div class="sim-header">
-                    <span class="sim-title" id="sim-cbt-qtitle">Mock Exam &bull; Question 4</span>
-                    <span class="sim-badge" id="sim-cbt-timer">02:44:18</span>
-                  </div>
-                  <div class="cbt-question" id="sim-cbt-q">
-                    According to Faraday&rsquo;s law, induced EMF in a closed loop is proportional to:
-                  </div>
-                  <div class="cbt-options" id="sim-cbt-opts">
-                    <button type="button" class="cbt-opt" data-opt="0">A. Magnetic flux</button>
-                    <button type="button" class="cbt-opt is-selected" data-opt="1">B. Rate of flux change</button>
-                    <button type="button" class="cbt-opt" data-opt="2">C. Loop resistance</button>
-                    <button type="button" class="cbt-opt" data-opt="3">D. Core permeability</button>
-                  </div>
-                  <div class="cbt-palette" id="sim-cbt-palette">
-                    <button type="button" class="pal-cell is-done" data-qidx="0">1</button>
-                    <button type="button" class="pal-cell is-done" data-qidx="1">2</button>
-                    <button type="button" class="pal-cell is-done" data-qidx="2">3</button>
-                    <button type="button" class="pal-cell is-active" data-qidx="3">4</button>
-                    <button type="button" class="pal-cell" data-qidx="4">5</button>
-                    <button type="button" class="pal-cell" data-qidx="5">6</button>
-                    <button type="button" class="pal-cell" data-qidx="6">7</button>
-                    <button type="button" class="pal-cell" data-qidx="7">8</button>
-                  </div>
-                </div>
-                <p class="stage-caption">Tap any option (A–D) or question number (1–8) above to test the live exam runner.</p>
+        <div class="projects-grid" id="projects-list">
+          <article class="card project-card" data-category="edtech" data-product-key="cbt">
+            <div class="project-media">
+              <img src="/assets/screenshots/cbt.png" alt="Screenshot of ASVIRO CBT Test Studio exam interface" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="shot-placeholder" hidden>
+                <span class="shot-placeholder-tag">Screenshot Pending</span>
+                <span class="shot-placeholder-file">Add assets/screenshots/cbt.png</span>
               </div>
-
-              <div class="dossier-body">
-                <div>
-                  <div class="dossier-meta-top">
-                    <span class="category-tag">Educational Technology</span>
-                    <span class="classification-tag">Live Web App</span>
-                  </div>
-                  <h3>ASVIRO CBT Test Studio</h3>
-                  <p class="dossier-summary">A browser-based Computer-Based Test (CBT) platform where students and educators create custom tests, practice timed exams, and get instant AI Study Coach explanations.</p>
-                  <div class="stack-list">
-                    <span class="stack-pill">Timed Exam Engine</span>
-                    <span class="stack-pill">Custom Test Builder</span>
-                    <span class="stack-pill">AI Study Coach</span>
-                  </div>
-                </div>
-                <div class="dossier-actions">
-                  <a href="/cbt/" class="btn btn-project btn-sm">Try Live Demo &nearr;</a>
-                </div>
+              <div class="project-preview" id="preview-cbt">
+                <p class="preview-heading">Inside CBT Test Studio</p>
+                <ul class="preview-list">
+                  <li>Real-time countdown timer &amp; question palette</li>
+                  <li>Build and import custom MCQ papers</li>
+                  <li>Step-by-step AI Study Coach explanations</li>
+                </ul>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="text-accent project-cat">Educational Technology</span>
+                <span class="chip">Live App</span>
+              </div>
+              <h3>ASVIRO CBT Test Studio</h3>
+              <p class="project-summary">A browser-based Computer-Based Test platform where students and educators create custom tests, practice timed exams, and review explanations.</p>
+              <div class="stack-list">
+                <span class="chip">Timed Exam Engine</span>
+                <span class="chip">Custom Test Builder</span>
+                <span class="chip">AI Study Coach</span>
+              </div>
+              <div class="project-actions">
+                <a href="/cbt/" class="btn btn-primary">Try Live Demo &nearr;</a>
+                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-cbt">Preview</button>
               </div>
             </div>
           </article>
 
-          <!-- 2. ASVIRO Practical Lab (Scientific Emerald Green Theme) -->
-          <article class="project-dossier spotlight-card" data-category="edtech" data-theme="emerald" data-reveal>
-            <div class="dossier-grid">
-              <div class="live-stage-wrap">
-                <div class="stage-chrome">
-                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>Practical Lab</span>
-                  <span class="live-pill"><i></i> 95 STEM Labs</span>
-                </div>
-                <div class="sim-screen">
-                  <div class="sim-header">
-                    <span class="sim-title">Wave &amp; Circuit Simulator</span>
-                    <span class="sim-badge" id="sim-lab-readout">12.0V &bull; 50Hz</span>
-                  </div>
-                  <div class="lab-scope">
-                    <svg viewBox="0 0 360 88" width="100%" height="88" preserveAspectRatio="none" aria-hidden="true">
-                      <line x1="0" y1="44" x2="360" y2="44" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
-                      <path class="lab-wave-2" id="sim-lab-wave-2" d="M0 44 L360 44"/>
-                      <path class="lab-wave" id="sim-lab-wave-1" d="M0 44 L360 44"/>
-                    </svg>
-                  </div>
-                  <div class="lab-controls">
-                    <label for="sim-lab-slider">Voltage</label>
-                    <input type="range" id="sim-lab-slider" class="lab-range" min="4" max="24" value="12" aria-label="Adjust simulated voltage">
-                    <span>Live Graph</span>
-                  </div>
-                </div>
-                <p class="stage-caption">Drag the voltage slider to adjust wave amplitude and live circuit readings.</p>
+          <article class="card project-card" data-category="edtech" data-product-key="lab">
+            <div class="project-media">
+              <img src="/assets/screenshots/practical-lab.png" alt="Screenshot of ASVIRO Practical Lab interactive STEM simulator" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="shot-placeholder" hidden>
+                <span class="shot-placeholder-tag">Screenshot Pending</span>
+                <span class="shot-placeholder-file">Add assets/screenshots/practical-lab.png</span>
               </div>
-
-              <div class="dossier-body">
-                <div>
-                  <div class="dossier-meta-top">
-                    <span class="category-tag">Educational Technology</span>
-                    <span class="classification-tag">95 Live Modules</span>
-                  </div>
-                  <h3>ASVIRO Practical Lab</h3>
-                  <p class="dossier-summary">An interactive virtual laboratory with 95 hands-on simulations across Physics, Chemistry, Biology, and Calculus—adjust variables and observe real-time results right in your browser.</p>
-                  <div class="stack-list">
-                    <span class="stack-pill">Physics &amp; Chemistry</span>
-                    <span class="stack-pill">Biology &amp; Math</span>
-                    <span class="stack-pill">Real-Time Controls</span>
-                  </div>
-                </div>
-                <div class="dossier-actions">
-                  <a href="/practical-lab/" class="btn btn-project btn-sm">Try It Yourself &nearr;</a>
-                </div>
+              <div class="project-preview" id="preview-lab">
+                <p class="preview-heading">Inside Practical Lab</p>
+                <ul class="preview-list">
+                  <li>95 interactive Physics, Chemistry, Biology &amp; Math modules</li>
+                  <li>Live sliders &amp; instant graph/circuit updates</li>
+                  <li>Runs directly in mobile and desktop browsers</li>
+                </ul>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="text-accent project-cat">Educational Technology</span>
+                <span class="chip">95 Modules</span>
+              </div>
+              <h3>ASVIRO Practical Lab</h3>
+              <p class="project-summary">An interactive virtual laboratory with 95 hands-on simulations across Physics, Chemistry, Biology, and Calculus — adjust variables and see real-time results.</p>
+              <div class="stack-list">
+                <span class="chip">Physics &amp; Chemistry</span>
+                <span class="chip">Biology &amp; Math</span>
+                <span class="chip">Real-Time Controls</span>
+              </div>
+              <div class="project-actions">
+                <a href="/practical-lab/" class="btn btn-primary">Try Live Demo &nearr;</a>
+                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-lab">Preview</button>
               </div>
             </div>
           </article>
 
-          <!-- 3. HabitTracker Pro (Warm Amber Gold Theme) -->
-          <article class="project-dossier spotlight-card" data-category="productivity" data-theme="amber" data-reveal>
-            <div class="dossier-grid">
-              <div class="live-stage-wrap">
-                <div class="stage-chrome">
-                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>HabitTracker Pro</span>
-                  <span class="live-pill"><i></i> Streak Tracker</span>
-                </div>
-                <div class="sim-screen">
-                  <div class="sim-header">
-                    <span class="sim-title">Today&rsquo;s Priorities</span>
-                    <span class="sim-badge" id="sim-habit-streak">15 Day Streak</span>
-                  </div>
-                  <div class="habit-rows" id="sim-habit-rows">
-                    <button type="button" class="habit-item is-checked"><span>1. Morning Deep Study Block</span><span class="habit-check">&#10003;</span></button>
-                    <button type="button" class="habit-item is-checked"><span>2. Solve 20 Practice Questions</span><span class="habit-check">&#10003;</span></button>
-                    <button type="button" class="habit-item"><span>3. Evening Progress Reflection</span><span class="habit-check"></span></button>
-                  </div>
-                  <div class="heatmap-grid" id="sim-habit-heatmap" aria-hidden="true"></div>
-                </div>
-                <p class="stage-caption">Tap any habit above to check it off and watch the streak &amp; heatmap respond.</p>
+          <article class="card project-card" data-category="productivity" data-product-key="habit">
+            <div class="project-media">
+              <img src="/assets/screenshots/habit-tracker.png" alt="Screenshot of HabitTracker Pro daily streak dashboard" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="shot-placeholder" hidden>
+                <span class="shot-placeholder-tag">Screenshot Pending</span>
+                <span class="shot-placeholder-file">Add assets/screenshots/habit-tracker.png</span>
               </div>
-
-              <div class="dossier-body">
-                <div>
-                  <div class="dossier-meta-top">
-                    <span class="category-tag">Productivity &amp; Focus</span>
-                    <span class="classification-tag">Live Web App</span>
-                  </div>
-                  <h3>HabitTracker Pro</h3>
-                  <p class="dossier-summary">A fast, zero-login daily habit and priority tracker that builds consecutive streaks, visualizes your consistency, and saves everything privately on your device.</p>
-                  <div class="stack-list">
-                    <span class="stack-pill">Daily Check-Ins</span>
-                    <span class="stack-pill">Streak Analytics</span>
-                    <span class="stack-pill">Instant Save</span>
-                  </div>
-                </div>
-                <div class="dossier-actions">
-                  <a href="/habit-tracker/" class="btn btn-project btn-sm">Try Live Demo &nearr;</a>
-                </div>
+              <div class="project-preview" id="preview-habit">
+                <p class="preview-heading">Inside HabitTracker Pro</p>
+                <ul class="preview-list">
+                  <li>Fast daily check-ins with streak counter</li>
+                  <li>Visual consistency heatmap across weeks</li>
+                  <li>Private on-device storage with zero login</li>
+                </ul>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="text-accent project-cat">Productivity &amp; Focus</span>
+                <span class="chip">Live App</span>
+              </div>
+              <h3>HabitTracker Pro</h3>
+              <p class="project-summary">A fast, zero-login daily habit and priority tracker that tracks consecutive streaks, visualizes consistency, and saves everything privately on your device.</p>
+              <div class="stack-list">
+                <span class="chip">Daily Check-Ins</span>
+                <span class="chip">Streak Analytics</span>
+                <span class="chip">Local Storage</span>
+              </div>
+              <div class="project-actions">
+                <a href="/habit-tracker/" class="btn btn-primary">Try Live Demo &nearr;</a>
+                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-habit">Preview</button>
               </div>
             </div>
           </article>
 
-          <!-- 4. Ekagrata Focus System (Calm Royal Violet Theme) -->
-          <article class="project-dossier spotlight-card" data-category="productivity" data-theme="violet" data-reveal>
-            <div class="dossier-grid">
-              <div class="live-stage-wrap">
-                <div class="stage-chrome">
-                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>Ekagrata Focus</span>
-                  <span class="live-pill"><i></i> Calm Mind Mode</span>
-                </div>
-                <div class="sim-screen">
-                  <div class="sim-header">
-                    <span class="sim-title">Deep Alpha Focus</span>
-                    <span class="sim-badge" id="sim-ekagrata-clock">24:59</span>
-                  </div>
-                  <div class="ekagrata-mind-stage" id="sim-ekagrata-stage">
-                    <div class="mind-canvas">
-                      <svg viewBox="0 0 340 120" width="100%" height="118" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="ekaWaveFade" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
-                            <stop offset="24%" stop-color="#A78BFA" stop-opacity="0.72"/>
-                            <stop offset="50%" stop-color="#F5F3FF" stop-opacity="1"/>
-                            <stop offset="76%" stop-color="#A78BFA" stop-opacity="0.72"/>
-                            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-                          </linearGradient>
-                          <radialGradient id="ekaCoreGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.46"/>
-                            <stop offset="65%" stop-color="#7C3AED" stop-opacity="0.14"/>
-                            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-                          </radialGradient>
-                          <linearGradient id="brainCortexGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-                            <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.34"/>
-                            <stop offset="52%" stop-color="#8B5CF6" stop-opacity="0.22"/>
-                            <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.35"/>
-                          </linearGradient>
-                          <linearGradient id="temporalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.28"/>
-                            <stop offset="100%" stop-color="#5B21B6" stop-opacity="0.38"/>
-                          </linearGradient>
-                        </defs>
-
-                        <!-- Ambient Calm Aura & Expanding Alpha Rings -->
-                        <circle class="mind-aura" cx="170" cy="58" r="54" fill="url(#ekaCoreGlow)"/>
-                        <circle class="mind-ring" cx="170" cy="58" r="46"/>
-                        <circle class="mind-ring r2" cx="170" cy="58" r="46"/>
-
-                        <!-- Background Calm Wave Passing Into Brain -->
-                        <path class="calm-wave-line wave-3" stroke="url(#ekaWaveFade)" stroke-width="1.4"
-                          d="M 6 42 Q 25 31, 44 42 T 82 42 T 120 42 T 158 42 T 196 42 T 234 42 T 272 42 T 310 42 T 334 42"/>
-
-                        <!-- Realistic Anatomical Brain -->
-                        <g class="brain-core">
-                          <path d="M 155 82 L 151 104 C 154 107, 161 107, 164 104 L 167 83"
-                            fill="rgba(124, 58, 237, 0.24)" stroke="#A78BFA" stroke-width="1.4" stroke-linecap="round"/>
-
-                          <path d="M 118 73 C 115 84, 124 94, 140 94 C 153 94, 161 88, 160 79 C 148 80, 129 77, 118 73 Z"
-                            fill="rgba(109, 40, 217, 0.34)" stroke="#C4B5FD" stroke-width="1.5" stroke-linejoin="round"/>
-                          <path d="M 121 80 Q 139 83, 157 80 M 122 85 Q 139 88, 155 85 M 127 90 Q 139 92, 150 90"
-                            fill="none" stroke="#DDD6FE" stroke-width="1.05" stroke-linecap="round" opacity="0.75"/>
-
-                          <path d="M 226 56 C 228 37, 214 21, 191 17 C 169 13, 143 17, 127 28 C 113 38, 109 53, 114 66 C 118 75, 128 80, 142 79 C 164 78, 196 83, 214 75 C 223 71, 226 64, 226 56 Z"
-                            fill="url(#brainCortexGrad)" stroke="#EDE9FE" stroke-width="1.8" stroke-linejoin="round"/>
-
-                          <path d="M 171 17 C 168 29, 173 39, 167 50" fill="none" stroke="#DDD6FE" stroke-width="1.35" stroke-linecap="round" opacity="0.88"/>
-                          <path d="M 186 21 C 184 31, 193 37, 205 35" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
-                          <path d="M 197 30 C 205 36, 214 38, 222 44" fill="none" stroke="#DDD6FE" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
-                          <path d="M 181 41 C 193 44, 206 46, 220 52" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
-                          <path d="M 177 50 C 189 51, 202 54, 215 61" fill="none" stroke="#DDD6FE" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
-                          <path d="M 154 19 C 152 31, 159 39, 153 49" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
-                          <path d="M 138 25 C 141 36, 134 45, 141 55" fill="none" stroke="#DDD6FE" stroke-width="1.25" stroke-linecap="round" opacity="0.8"/>
-                          <path d="M 123 37 C 129 46, 123 56, 131 64" fill="none" stroke="#C4B5FD" stroke-width="1.25" stroke-linecap="round" opacity="0.78"/>
-                          <path d="M 117 54 C 124 60, 122 68, 131 73" fill="none" stroke="#DDD6FE" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
-
-                          <path d="M 142 66 C 144 55, 159 51, 178 53 C 196 55, 208 63, 205 73 C 202 82, 185 86, 165 84 C 149 82, 140 75, 142 66 Z"
-                            fill="url(#temporalGrad)" stroke="#E9D5FF" stroke-width="1.55" stroke-linejoin="round"/>
-                          <path d="M 150 68 C 165 65, 181 67, 197 70 M 155 76 C 169 74, 183 76, 194 78"
-                            fill="none" stroke="#DDD6FE" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
-
-                          <circle class="synapse-node" cx="168" cy="36" r="1.8" fill="#FFFFFF"/>
-                          <circle class="synapse-node n2" cx="195" cy="44" r="1.8" fill="#FFFFFF"/>
-                          <circle class="synapse-node n3" cx="144" cy="48" r="1.8" fill="#FFFFFF"/>
-                          <circle class="synapse-node n2" cx="176" cy="67" r="1.8" fill="#FFFFFF"/>
-                        </g>
-
-                        <!-- Foreground Calm Alpha Waves Passing Through Brain -->
-                        <path class="calm-wave-line" stroke="url(#ekaWaveFade)" stroke-width="1.9"
-                          d="M 6 56 Q 25 43, 44 56 T 82 56 T 120 56 T 158 56 T 196 56 T 234 56 T 272 56 T 310 56 T 334 56"/>
-                        <path class="calm-wave-line wave-2" stroke="url(#ekaWaveFade)" stroke-width="2.1"
-                          d="M 6 68 Q 25 81, 44 68 T 82 68 T 120 68 T 158 68 T 196 68 T 234 68 T 272 68 T 310 68 T 334 68"/>
-                      </svg>
-                    </div>
-                    <div class="ekagrata-footer-row">
-                      <span class="ekagrata-task-text">Goal: Electromagnetism Revision</span>
-                      <button type="button" class="ekagrata-calm-tag" id="sim-ekagrata-toggle">Pause Focus</button>
-                    </div>
-                  </div>
-                </div>
-                <p class="stage-caption">Calm alpha waves flowing through the brain inside Ekagrata&rsquo;s focus mode.</p>
+          <article class="card project-card" data-category="productivity" data-product-key="ekagrata">
+            <div class="project-media">
+              <img src="/assets/screenshots/ekagrata.png" alt="Screenshot of Ekagrata Focus System deep study timer" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="shot-placeholder" hidden>
+                <span class="shot-placeholder-tag">Screenshot Pending</span>
+                <span class="shot-placeholder-file">Add assets/screenshots/ekagrata.png</span>
               </div>
-
-              <div class="dossier-body">
-                <div>
-                  <div class="dossier-meta-top">
-                    <span class="category-tag">Productivity &amp; Focus</span>
-                    <span class="classification-tag">Live Web App</span>
-                  </div>
-                  <h3>Ekagrata Focus System</h3>
-                  <p class="dossier-summary">A calm, distraction-free deep study timer designed around single-task concentration—set one clear goal, start the timer, and work without visual noise.</p>
-                  <div class="stack-list">
-                    <span class="stack-pill">Precision Timer</span>
-                    <span class="stack-pill">Single-Goal Lock</span>
-                    <span class="stack-pill">Low-Glare Dark UI</span>
-                  </div>
-                </div>
-                <div class="dossier-actions">
-                  <a href="/ekagrata/" class="btn btn-project btn-sm">Try It Yourself &nearr;</a>
-                </div>
+              <div class="project-preview" id="preview-ekagrata">
+                <p class="preview-heading">Inside Ekagrata Focus</p>
+                <ul class="preview-list">
+                  <li>Single-goal lock to eliminate task switching</li>
+                  <li>Calm, low-glare dark countdown interface</li>
+                  <li>Built for long distraction-free study sessions</li>
+                </ul>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="text-accent project-cat">Productivity &amp; Focus</span>
+                <span class="chip">Live App</span>
+              </div>
+              <h3>Ekagrata Focus System</h3>
+              <p class="project-summary">A calm, distraction-free deep study timer designed around single-task concentration — set one clear goal, start the timer, and work without visual noise.</p>
+              <div class="stack-list">
+                <span class="chip">Precision Timer</span>
+                <span class="chip">Single-Goal Lock</span>
+                <span class="chip">Low-Glare UI</span>
+              </div>
+              <div class="project-actions">
+                <a href="/ekagrata/" class="btn btn-primary">Try Live Demo &nearr;</a>
+                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-ekagrata">Preview</button>
               </div>
             </div>
           </article>
 
-          <!-- 5. Winter Arc (Coral Crimson Rose Theme) -->
-          <article class="project-dossier spotlight-card" data-category="behavioral" data-theme="rose" data-reveal>
-            <div class="dossier-grid">
-              <div class="live-stage-wrap">
-                <div class="stage-chrome">
-                  <span class="stage-app-label"><span class="stage-app-bar" aria-hidden="true"></span>Winter Arc</span>
-                  <span class="live-pill"><i></i> Sprint Tracker</span>
-                </div>
-                <div class="sim-screen">
-                  <div class="sim-header">
-                    <span class="sim-title">90-Day Discipline Sprint</span>
-                    <span class="sim-badge" id="sim-arc-pct">Day 65 &bull; 72%</span>
-                  </div>
-                  <div class="arc-progress-bar"><div class="arc-progress-fill" id="sim-arc-fill"></div></div>
-                  <div class="arc-milestones">
-                    <div class="arc-ms is-reached">Week 1 &#10003;</div>
-                    <div class="arc-ms is-reached">Week 4 &#10003;</div>
-                    <div class="arc-ms is-reached">Week 8 &#10003;</div>
-                    <div class="arc-ms">Week 12</div>
-                  </div>
-                  <button type="button" class="habit-item is-checked" id="sim-arc-quest"><span>Daily Quest: Zero-Distraction Execution</span><span class="habit-check">&#10003;</span></button>
-                </div>
-                <p class="stage-caption">Tap the daily quest to toggle completion inside the 12-week sprint tracker.</p>
+          <article class="card project-card project-card-wide" data-category="behavioral" data-product-key="winter">
+            <div class="project-media">
+              <img src="/assets/screenshots/winter-arc.png" alt="Screenshot of Winter Arc multi-week sprint tracker" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="shot-placeholder" hidden>
+                <span class="shot-placeholder-tag">Screenshot Pending</span>
+                <span class="shot-placeholder-file">Add assets/screenshots/winter-arc.png</span>
               </div>
-
-              <div class="dossier-body">
-                <div>
-                  <div class="dossier-meta-top">
-                    <span class="category-tag">Behavioral Systems</span>
-                    <span class="classification-tag">Live Web App</span>
-                  </div>
-                  <h3>Winter Arc</h3>
-                  <p class="dossier-summary">A structured multi-week self-improvement sprint tracker that turns ambitious seasonal goals into daily quests, milestone checkpoints, and visual progress bars.</p>
-                  <div class="stack-list">
-                    <span class="stack-pill">Daily Quests</span>
-                    <span class="stack-pill">Weekly Milestones</span>
-                    <span class="stack-pill">Progress Tracking</span>
-                  </div>
-                </div>
-                <div class="dossier-actions">
-                  <a href="/winter-arc/" class="btn btn-project btn-sm">Try Live Demo &nearr;</a>
-                </div>
+              <div class="project-preview" id="preview-winter">
+                <p class="preview-heading">Inside Winter Arc</p>
+                <ul class="preview-list">
+                  <li>Structured multi-week discipline sprint tracker</li>
+                  <li>Daily quests &amp; weekly milestone checkpoints</li>
+                  <li>Clear visual progress bars to stay accountable</li>
+                </ul>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="text-accent project-cat">Behavioral Systems</span>
+                <span class="chip">Live App</span>
+              </div>
+              <h3>Winter Arc</h3>
+              <p class="project-summary">A structured multi-week self-improvement sprint tracker that turns ambitious seasonal goals into daily quests, milestone checkpoints, and visual progress bars.</p>
+              <div class="stack-list">
+                <span class="chip">Daily Quests</span>
+                <span class="chip">Weekly Milestones</span>
+                <span class="chip">Progress Tracking</span>
+              </div>
+              <div class="project-actions">
+                <a href="/winter-arc/" class="btn btn-primary">Try Live Demo &nearr;</a>
+                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-winter">Preview</button>
               </div>
             </div>
           </article>
@@ -2072,27 +419,26 @@
 
     <section id="services" aria-labelledby="services-heading">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Studio Capabilities</div>
-          <h2 id="services-heading">Engineering Practical Software &amp; High-Clarity Web Experiences</h2>
+        <div class="section-header">
+          <h2 id="services-heading">Engineering Practical Software &amp; Clear Web Experiences</h2>
           <p class="section-lead">
-            Alongside our in-house digital products, ASVIRO Studio partners with educators, founders, and businesses to ship reliable software built for speed, usability, and real-world workflows.
+            Alongside our in-house digital products, ASVIRO Studio partners with educators, founders, and businesses to ship reliable software built for speed and usability.
           </p>
         </div>
 
         <div class="capabilities-grid">
-          <article class="capability-card spotlight-card" data-reveal>
+          <article class="card capability-card">
             <div>
               <div class="cap-top">
                 <div class="cap-icon" aria-hidden="true">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                   </svg>
                 </div>
                 <span class="cap-index">01 &bull; AI Systems</span>
               </div>
               <h3>AI Product Development</h3>
-              <p>Purpose-built AI integrations backed by strict validation, usage protection, and structured prompt workflows—designed to assist users reliably.</p>
+              <p>Purpose-built AI integrations backed by strict validation, usage protection, and structured prompt workflows designed to assist users reliably.</p>
               <ul class="cap-list">
                 <li>Domain-scoped AI study &amp; workflow assistants</li>
                 <li>Smart usage protection &amp; reliable response handling</li>
@@ -2102,11 +448,11 @@
             <a href="#contact" class="cap-action" data-select-service="AI Product Development">Discuss AI Integration &rarr;</a>
           </article>
 
-          <article class="capability-card spotlight-card" data-reveal data-delay="1">
+          <article class="card capability-card">
             <div>
               <div class="cap-top">
                 <div class="cap-icon" aria-hidden="true">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                   </svg>
@@ -2124,11 +470,11 @@
             <a href="#contact" class="cap-action" data-select-service="Educational Technology">Scope an EdTech Platform &rarr;</a>
           </article>
 
-          <article class="capability-card spotlight-card" data-reveal>
+          <article class="card capability-card">
             <div>
               <div class="cap-top">
                 <div class="cap-icon" aria-hidden="true">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <rect x="3" y="4" width="18" height="16" rx="2"/>
                     <path d="M3 9h18M8 14h4M8 17h8"/>
                   </svg>
@@ -2146,11 +492,11 @@
             <a href="#contact" class="cap-action" data-select-service="Web Application Development">Plan a Web Application &rarr;</a>
           </article>
 
-          <article class="capability-card spotlight-card" data-reveal data-delay="1">
+          <article class="card capability-card">
             <div>
               <div class="cap-top">
                 <div class="cap-icon" aria-hidden="true">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <circle cx="12" cy="12" r="9"/>
                     <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
                   </svg>
@@ -2158,7 +504,7 @@
                 <span class="cap-index">04 &bull; Business Web</span>
               </div>
               <h3>Business Website Development</h3>
-              <p>Clear, conversion-focused websites for coaching institutes, educators, startups, and local businesses—built with strong typography, technical SEO, and reliable enquiry forms.</p>
+              <p>Clear, conversion-focused websites for coaching institutes, educators, startups, and local businesses built with strong typography and reliable enquiry forms.</p>
               <ul class="cap-list">
                 <li>Institutional, coaching, and service company websites</li>
                 <li>Focused product &amp; program launch landing pages</li>
@@ -2173,105 +519,169 @@
 
     <section id="process" aria-labelledby="process-heading">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Engineering Workflow</div>
+        <div class="section-header">
           <h2 id="process-heading">Six-Stage Delivery From Discovery to Production</h2>
-          <p class="section-lead">A structured, transparent product lifecycle designed so you always know what is being designed, built, tested, and launched at every stage.</p>
+          <p class="section-lead">A structured, sequential workflow so you always know what is being designed, built, tested, and shipped next.</p>
         </div>
 
-        <div class="process-grid">
-          <div class="process-step spotlight-card" data-reveal><span class="step-number">Stage 01</span><h3>Discovery</h3><p>Review your goals, target audience, core workflows, reference links, and existing content to establish a realistic, high-impact scope.</p></div>
-          <div class="process-step spotlight-card" data-reveal data-delay="1"><span class="step-number">Stage 02</span><h3>Planning</h3><p>Define page hierarchy, user journeys, content structure, and clear deliverables before building the final product.</p></div>
-          <div class="process-step spotlight-card" data-reveal data-delay="2"><span class="step-number">Stage 03</span><h3>Design</h3><p>Establish visual contrast, typography scales, accessible forms, and responsive mobile-first layouts tailored to your brand identity.</p></div>
-          <div class="process-step spotlight-card" data-reveal><span class="step-number">Stage 04</span><h3>Development</h3><p>Build fast, responsive user interfaces and reliable enquiry handling with high security and zero unnecessary bloat.</p></div>
-          <div class="process-step spotlight-card" data-reveal data-delay="1"><span class="step-number">Stage 05</span><h3>Testing</h3><p>Verify mobile and desktop viewports, keyboard navigation, form handling, link integrity, and search optimization.</p></div>
-          <div class="process-step spotlight-card" data-reveal data-delay="2"><span class="step-number">Stage 06</span><h3>Deployment</h3><p>Configure live production hosting, security headers, search indexing, and complete project handover.</p></div>
+        <div class="process-timeline" id="process-timeline">
+          <div class="process-rail" aria-hidden="true">
+            <div class="process-rail-fill" id="process-progress-fill"></div>
+          </div>
+
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true">01</span>
+              <div class="step-content">
+                <h3>Discovery</h3>
+                <p>Review your goals, target audience, core workflows, reference links, and existing content to establish a realistic, high-impact scope.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true">02</span>
+              <div class="step-content">
+                <h3>Planning</h3>
+                <p>Define page hierarchy, user journeys, content structure, and clear deliverables before building the final product.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true">03</span>
+              <div class="step-content">
+                <h3>Design</h3>
+                <p>Establish visual contrast, typography scales, accessible forms, and responsive mobile-first layouts tailored to your brand identity.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true">04</span>
+              <div class="step-content">
+                <h3>Development</h3>
+                <p>Build fast, responsive user interfaces and reliable enquiry handling with high security and zero unnecessary bloat.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true">05</span>
+              <div class="step-content">
+                <h3>Testing</h3>
+                <p>Verify mobile and desktop viewports, keyboard navigation, form handling, link integrity, and search optimization.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="step-marker" aria-hidden="true">06</span>
+              <div class="step-content">
+                <h3>Deployment</h3>
+                <p>Configure live production hosting, security headers, search indexing, and complete project handover.</p>
+              </div>
+            </li>
+          </ol>
         </div>
 
-        <div class="scope-note" data-reveal>
+        <div class="scope-note">
           <strong>Transparent Project Arrangements:</strong> Third-party domain registration, paid hosting tiers, external email/AI subscriptions, and ongoing post-launch content maintenance are scoped transparently according to your project requirements.
         </div>
       </div>
     </section>
 
     <section id="about" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <div class="about-copy" data-reveal>
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About ASVIRO Studio</div>
+      <div class="container about-layout">
+        <div class="about-copy">
           <h2 id="about-heading">Useful Software Beats Decorative Noise</h2>
           <p>ASVIRO Studio is an independent digital product and web engineering studio guided by a simple principle: <strong>Ideas into Intelligent Experiences</strong>.</p>
-          <p>Rather than shipping fragile templates or bloated interfaces, we focus on software that solves concrete problems—whether helping students practice computer-based exams, visualize 95 STEM laboratory experiments, maintain daily study focus, or represent a growing business online with clarity.</p>
-
-          <div class="principles-grid">
-            <div class="principle-item"><h4>Intentional Design</h4><p>Every page, interaction, and feature exists to serve a clear user goal.</p></div>
-            <div class="principle-item"><h4>Security &amp; Reliability</h4><p>Built with strong input validation, spam protection, and dependable performance.</p></div>
-            <div class="principle-item"><h4>Mobile-First Precision</h4><p>Engineered to perform smoothly on Android devices, iPhones, tablets, and desktop monitors.</p></div>
-            <div class="principle-item"><h4>Honest Iteration</h4><p>Clear communication, transparent deliverables, and continuous refinement based on real usage.</p></div>
-          </div>
+          <p>Rather than shipping fragile templates or bloated interfaces, we focus on software that solves concrete problems — whether helping students practice computer-based exams, visualize 95 STEM laboratory experiments, maintain daily study focus, or represent a growing business online with clarity.</p>
         </div>
+
+        <ul class="principles-list">
+          <li class="principle-item">
+            <h3>Intentional Design</h3>
+            <p>Every page, interaction, and feature exists to serve a clear user goal.</p>
+          </li>
+          <li class="principle-item">
+            <h3>Security &amp; Reliability</h3>
+            <p>Built with strong input validation, spam protection, and dependable performance.</p>
+          </li>
+          <li class="principle-item">
+            <h3>Mobile-First Precision</h3>
+            <p>Engineered to perform smoothly on Android devices, iPhones, tablets, and desktop monitors.</p>
+          </li>
+          <li class="principle-item">
+            <h3>Honest Iteration</h3>
+            <p>Clear communication, transparent deliverables, and continuous refinement based on real usage.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid">
-        <div data-reveal>
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Start a Project</div>
+        <div>
           <h2 id="contact-heading">Tell Us What You Are Building</h2>
           <p class="section-lead">Whether you need a custom business or coaching website, a focused landing page, an interactive web tool, or an upgrade of an existing site, share your goals below.</p>
 
-          <div class="direct-box">
+          <div class="card direct-box">
             <div class="direct-label">Direct Studio Email</div>
             <div class="email-row">
               <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
-              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">Copy Email</button>
+              <button type="button" class="btn btn-secondary btn-compact" id="copy-email-btn">Copy Email</button>
             </div>
           </div>
 
           <ul class="contact-checklist">
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Direct delivery to ASVIRO Studio with instant confirmation</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Clear scope, timeline, and design recommendation</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>No obligation—share an early idea or an existing URL</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>No obligation — share an early idea or an existing URL</span></li>
           </ul>
         </div>
 
-        <form class="contact-form" id="contact-form" action="/api/contact" method="POST" novalidate data-reveal data-delay="1">
+        <form class="card contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
           <div class="form-row-2">
             <div class="field-group">
               <label for="contact-name">Your Name *</label>
-              <input type="text" id="contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="e.g., Aarav Sharma">
+              <input type="text" class="input" id="contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="e.g., Aarav Sharma" aria-describedby="error-name">
+              <span class="field-error" id="error-name" role="alert"></span>
             </div>
             <div class="field-group">
               <label for="contact-email">Email Address *</label>
-              <input type="email" id="contact-email" name="email" required maxlength="160" autocomplete="email" placeholder="you@example.com">
+              <input type="email" class="input" id="contact-email" name="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" aria-describedby="error-email">
+              <span class="field-error" id="error-email" role="alert"></span>
             </div>
           </div>
 
-          <div class="field-group">
-            <label for="contact-service">Project Type *</label>
-            <select id="contact-service" name="service" required>
-              <option value="Business Website Development">Business Website Development</option>
-              <option value="Educational Technology">Educational Technology Platform / Tool</option>
-              <option value="Web Application Development">Web Application Development</option>
-              <option value="AI Product Development">AI Product Development</option>
-              <option value="Website Audit & Redesign">Website Audit &amp; Redesign</option>
-              <option value="Product Feedback / Collaboration">Product Feedback / Collaboration</option>
-            </select>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="contact-service">Project Type *</label>
+              <select class="input" id="contact-service" name="project_type" required>
+                <option value="Business Website Development">Business Website Development</option>
+                <option value="Educational Technology">Educational Technology Platform / Tool</option>
+                <option value="Web Application Development">Web Application Development</option>
+                <option value="AI Product Development">AI Product Development</option>
+                <option value="Website Audit & Redesign">Website Audit &amp; Redesign</option>
+                <option value="Product Feedback / Collaboration">Product Feedback / Collaboration</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="contact-subject">Subject *</label>
+              <input type="text" class="input" id="contact-subject" name="subject" required minlength="2" maxlength="120" placeholder="e.g., Coaching website redesign" aria-describedby="error-subject">
+              <span class="field-error" id="error-subject" role="alert"></span>
+            </div>
           </div>
 
           <div class="field-group">
             <label for="contact-message">Project Details &amp; Goals *</label>
-            <textarea id="contact-message" name="message" required minlength="15" maxlength="2500" placeholder="Describe what you want to build, your target users, any reference links, and your expected timeline..."></textarea>
+            <textarea class="input" id="contact-message" name="message" required minlength="10" maxlength="2500" placeholder="Describe what you want to build, your target users, any reference links, and your expected timeline..." aria-describedby="error-message"></textarea>
+            <span class="field-error" id="error-message" role="alert"></span>
           </div>
 
           <div class="hp-field" aria-hidden="true">
             <label for="contact-website">Leave this field empty</label>
-            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+            <input type="text" id="contact-website" name="botcheck" tabindex="-1" autocomplete="off">
           </div>
           <input type="hidden" id="contact-ts" name="_ts" value="">
 
           <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
-          <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Project Enquiry &rarr;</button>
+          <button type="submit" class="btn btn-primary" id="contact-submit-btn">
+            <span class="btn-label">Send Project Enquiry &rarr;</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
         </form>
       </div>
     </section>
@@ -2326,679 +736,9 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      'use strict';
-
-      function byId(id) {
-        return document.getElementById(id);
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      var reducedMotion = Boolean(
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      );
-
-      var yearEl = byId('footer-year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      var tsInput = byId('contact-ts');
-      if (tsInput) tsInput.value = String(Date.now());
-
-      /* 1. Scroll Progress Bar & Header State */
-      var progressBar = byId('scroll-progress');
-      var siteHeader = byId('site-header');
-      function onScroll() {
-        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressBar && docHeight > 0) {
-          progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
-        }
-        if (siteHeader) {
-          siteHeader.classList.toggle('is-scrolled', scrollTop > 24);
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      /* 2. Smooth Scroll Reveal Choreography with Failsafe */
-      var revealTargets = document.querySelectorAll('[data-reveal]');
-      if ('IntersectionObserver' in window && !reducedMotion) {
-        var revealObserver = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-
-        revealTargets.forEach(function (el) { revealObserver.observe(el); });
-
-        setTimeout(function () {
-          revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
-        }, 1200);
-      } else {
-        revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
-      }
-
-      /* 3. Studio Banner Dismiss */
-      var studioBanner = byId('studio-banner');
-      var bannerCloseBtn = byId('banner-close-btn');
-      if (studioBanner && bannerCloseBtn) {
-        bannerCloseBtn.addEventListener('click', function () {
-          studioBanner.classList.add('is-hidden');
-        });
-      }
-
-      /* 4. Mobile Navigation Drawer */
-      var menuToggle = byId('mobile-menu-toggle');
-      var menuIcon = byId('mobile-menu-icon');
-      var mobileNav = byId('mobile-nav');
-
-      function setMobileNav(open) {
-        if (!menuToggle || !mobileNav) return;
-        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        mobileNav.classList.toggle('is-open', open);
-        mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
-        document.body.style.overflow = open ? 'hidden' : '';
-
-        if (menuIcon) {
-          menuIcon.innerHTML = open
-            ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
-            : '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
-        }
-      }
-
-      if (menuToggle && mobileNav) {
-        menuToggle.addEventListener('click', function () {
-          setMobileNav(menuToggle.getAttribute('aria-expanded') !== 'true');
-        });
-        mobileNav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () { setMobileNav(false); });
-        });
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { setMobileNav(false); }
-      });
-
-      /* 5. Pointer Spotlight & Subtle 3D Micro-Tilt on Cards */
-      var canHover = Boolean(window.matchMedia && window.matchMedia('(hover: hover)').matches);
-      document.querySelectorAll('.spotlight-card').forEach(function (card) {
-        card.addEventListener('pointermove', function (e) {
-          var rect = card.getBoundingClientRect();
-          var x = e.clientX - rect.left;
-          var y = e.clientY - rect.top;
-          card.style.setProperty('--mx', x + 'px');
-          card.style.setProperty('--my', y + 'px');
-
-          if (canHover && !card.classList.contains('project-dossier')) {
-            var rx = ((y / rect.height) - 0.5) * -3.5;
-            var ry = ((x / rect.width) - 0.5) * 3.5;
-            card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
-          }
-        });
-        card.addEventListener('pointerleave', function () {
-          if (!card.classList.contains('project-dossier')) {
-            card.style.transform = '';
-          }
-        });
-      });
-
-      /* 6. Typewriter Animation inside Hero Curve Box */
-      var typedEl = byId('typed-tagline');
-      var phrases = [
-        'Ideas into Intelligent Experiences',
-        'Interactive Educational Platforms',
-        '95 Interactive STEM Simulations',
-        'Custom Web & Product Design'
-      ];
-      if (typedEl && !reducedMotion) {
-        var pIdx = 0;
-        var cIdx = phrases[0].length;
-        var deleting = false;
-
-        function tickTypewriter() {
-          var current = phrases[pIdx];
-          if (!deleting) {
-            if (cIdx < current.length) {
-              cIdx++;
-              typedEl.textContent = current.slice(0, cIdx);
-              setTimeout(tickTypewriter, 42);
-            } else {
-              deleting = true;
-              setTimeout(tickTypewriter, 2400);
-            }
-          } else {
-            if (cIdx > 0) {
-              cIdx--;
-              typedEl.textContent = current.slice(0, cIdx);
-              setTimeout(tickTypewriter, 24);
-            } else {
-              deleting = false;
-              pIdx = (pIdx + 1) % phrases.length;
-              setTimeout(tickTypewriter, 260);
-            }
-          }
-        }
-        setTimeout(tickTypewriter, 2200);
-      }
-
-      /* 7. Smooth Stat Count-Up Animation */
-      document.querySelectorAll('[data-count]').forEach(function (el) {
-        var target = Number(el.getAttribute('data-count')) || 0;
-        if (!target || reducedMotion) return;
-        var start = null;
-        var duration = 1100;
-        function step(ts) {
-          if (!start) start = ts;
-          var progress = Math.min(1, (ts - start) / duration);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = String(Math.round(eased * target));
-          if (progress < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-
-      /* 8. Active Section Scroll-Spy on Desktop Nav */
-      var navLinks = document.querySelectorAll('.nav-desktop .nav-link');
-      var trackedSections = ['projects', 'services', 'process', 'about', 'contact']
-        .map(function (id) { return byId(id); })
-        .filter(Boolean);
-
-      function updateActiveNav() {
-        var scrollPos = (window.scrollY || document.documentElement.scrollTop || 0) + 160;
-        var currentId = '';
-        trackedSections.forEach(function (sec) {
-          if (sec.offsetTop <= scrollPos) currentId = sec.id;
-        });
-        navLinks.forEach(function (link) {
-          var href = link.getAttribute('href');
-          link.classList.toggle('is-active', Boolean(currentId && href === '#' + currentId));
-        });
-      }
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      updateActiveNav();
-
-      /* 9. Interactive Hero Product Switcher (Tap + Swipe) */
-      var CONSOLE_DATA = {
-        cbt: {
-          title: 'ASVIRO CBT Test Studio',
-          route: 'EdTech',
-          desc: 'Practice timed computer-based exams, build custom question sets, and get step-by-step explanations from the built-in AI Study Coach.',
-          visualLabel: 'Live Exam Hall Simulation',
-          visualMetric: 'Timer Active • 90 Qs',
-          bars: [
-            { text: 'Q1 ✓', lit: true },
-            { text: 'Q2 ✓', lit: true },
-            { text: 'Q3 Active', lit: true },
-            { text: 'AI Help', lit: false }
-          ],
-          chips: ['Timed Exam Hall UI', 'Custom Test Builder', 'AI Study Coach'],
-          url: '/cbt/',
-          accent: '#3B82F6',
-          soft: 'rgba(59, 130, 246, 0.18)'
-        },
-        lab: {
-          title: 'ASVIRO Practical Lab',
-          route: '95 Virtual Labs',
-          desc: 'Explore 95 interactive simulations in Physics, Chemistry, Biology, and Calculus—adjust variables and watch live graphs respond instantly.',
-          visualLabel: 'Interactive STEM Sandbox',
-          visualMetric: '12.0V • 50Hz Live',
-          bars: [
-            { text: 'Physics', lit: true },
-            { text: 'Chem', lit: true },
-            { text: 'Biology', lit: true },
-            { text: 'Math', lit: true }
-          ],
-          chips: ['Physics & Chemistry', 'Biology & Calculus', 'Real-Time Controls'],
-          url: '/practical-lab/',
-          accent: '#10B981',
-          soft: 'rgba(16, 185, 129, 0.18)'
-        },
-        habit: {
-          title: 'HabitTracker Pro',
-          route: 'Productivity',
-          desc: 'Track daily priorities, build consecutive streaks, and monitor your consistency heatmap with instant, private device storage.',
-          visualLabel: 'Consistency & Streak Engine',
-          visualMetric: '15 Day Streak',
-          bars: [
-            { text: 'Mon ✓', lit: true },
-            { text: 'Tue ✓', lit: true },
-            { text: 'Wed ✓', lit: true },
-            { text: 'Today', lit: false }
-          ],
-          chips: ['Daily Check-Ins', 'Streak Counter', 'Instant Save'],
-          url: '/habit-tracker/',
-          accent: '#F59E0B',
-          soft: 'rgba(245, 158, 11, 0.18)'
-        },
-        ekagrata: {
-          title: 'Ekagrata Focus System',
-          route: 'Deep Focus',
-          desc: 'Lock in a single study goal and work through distraction-free countdown sessions inside a calm, low-glare dark workspace.',
-          visualLabel: 'Alpha Wave Calm Focus',
-          visualMetric: '25:00 Deep Session',
-          bars: [
-            { text: '1 Goal', lit: true },
-            { text: 'Calm UI', lit: true },
-            { text: 'Alpha Flow', lit: true },
-            { text: 'Zero Noise', lit: false }
-          ],
-          chips: ['Precision Timer', 'Single-Goal Lock', 'Calm Dark Interface'],
-          url: '/ekagrata/',
-          accent: '#8B5CF6',
-          soft: 'rgba(139, 92, 246, 0.18)'
-        },
-        winter: {
-          title: 'Winter Arc',
-          route: 'Behavioral System',
-          desc: 'Turn seasonal self-improvement goals into structured daily quests, weekly milestones, and clear visual progress.',
-          visualLabel: '90-Day Transformation Arc',
-          visualMetric: 'Day 65 / 90 • 72%',
-          bars: [
-            { text: 'W1 ✓', lit: true },
-            { text: 'W4 ✓', lit: true },
-            { text: 'W8 ✓', lit: true },
-            { text: 'W12', lit: false }
-          ],
-          chips: ['Daily Quests', 'Weekly Milestones', 'Visual Progress'],
-          url: '/winter-arc/',
-          accent: '#F43F5E',
-          soft: 'rgba(244, 63, 94, 0.18)'
-        }
-      };
-
-      var heroConsole = byId('hero-console');
-      var consoleTabs = Array.prototype.slice.call(document.querySelectorAll('.console-tab'));
-      var stageEl = byId('console-stage');
-      var consoleKeys = ['cbt', 'lab', 'habit', 'ekagrata', 'winter'];
-      var currentConsoleIndex = 0;
-
-      function activateConsoleTab(key) {
-        var item = CONSOLE_DATA[key];
-        if (!item || !stageEl) return;
-        currentConsoleIndex = Math.max(0, consoleKeys.indexOf(key));
-
-        consoleTabs.forEach(function (t) {
-          t.setAttribute('aria-selected', t.getAttribute('data-console-key') === key ? 'true' : 'false');
-        });
-        if (heroConsole) {
-          heroConsole.style.setProperty('--console-accent', item.accent);
-          heroConsole.style.setProperty('--console-soft', item.soft);
-        }
-
-        stageEl.style.opacity = '0.35';
-        setTimeout(function () {
-          var titleEl = byId('stage-title');
-          var routeEl = byId('stage-route');
-          var descEl = byId('stage-desc');
-          var vLabelEl = byId('stage-visual-label');
-          var vMetricEl = byId('stage-visual-metric');
-          var vBarsEl = byId('stage-visual-bars');
-          var linkEl = byId('stage-link');
-          var chipsEl = byId('stage-chips');
-
-          if (titleEl) titleEl.textContent = item.title;
-          if (routeEl) routeEl.textContent = item.route;
-          if (descEl) descEl.textContent = item.desc;
-          if (vLabelEl) vLabelEl.textContent = item.visualLabel;
-          if (vMetricEl) vMetricEl.textContent = item.visualMetric;
-          if (vBarsEl) {
-            vBarsEl.innerHTML = item.bars.map(function (b) {
-              return '<span class="stage-vbar ' + (b.lit ? 'is-lit' : '') + '">' + escapeHtml(b.text) + '</span>';
-            }).join('');
-          }
-          if (linkEl) linkEl.setAttribute('href', item.url);
-          if (chipsEl) {
-            chipsEl.innerHTML = item.chips.map(function (c) {
-              return '<span class="stage-chip">' + escapeHtml(c) + '</span>';
-            }).join('');
-          }
-          stageEl.style.opacity = '1';
-        }, 120);
-      }
-
-      consoleTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          activateConsoleTab(tab.getAttribute('data-console-key'));
-        });
-      });
-
-      if (stageEl) {
-        var touchStartX = 0;
-        stageEl.addEventListener('touchstart', function (e) {
-          if (e.changedTouches && e.changedTouches[0]) {
-            touchStartX = e.changedTouches[0].clientX;
-          }
-        }, { passive: true });
-        stageEl.addEventListener('touchend', function (e) {
-          if (!e.changedTouches || !e.changedTouches[0]) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(dx) > 48) {
-            var nextIdx = dx < 0
-              ? (currentConsoleIndex + 1) % consoleKeys.length
-              : (currentConsoleIndex - 1 + consoleKeys.length) % consoleKeys.length;
-            activateConsoleTab(consoleKeys[nextIdx]);
-          }
-        }, { passive: true });
-      }
-
-      /* 10. Category Filtering */
-      var filterBtns = document.querySelectorAll('.filter-btn');
-      var projectCards = document.querySelectorAll('.project-dossier');
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-
-          projectCards.forEach(function (card) {
-            var matches = filter === 'all' || card.getAttribute('data-category') === filter;
-            if (!matches) {
-              card.classList.add('is-filtering-out');
-              setTimeout(function () { card.hidden = true; }, 220);
-            } else {
-              card.hidden = false;
-              requestAnimationFrame(function () {
-                card.classList.remove('is-filtering-out');
-              });
-            }
-          });
-        });
-      });
-
-      /* 11. Card 1: CBT Test Studio Interactive Mini-Exam */
-      var CBT_QUESTIONS = [
-        { q: 'SI unit of electric flux is:', opts: ['A. N·m²/C', 'B. V/m', 'C. C/m²', 'D. J/C'], ans: 0 },
-        { q: 'Which hybridization gives a tetrahedral geometry?', opts: ['A. sp', 'B. sp²', 'C. sp³', 'D. dsp²'], ans: 2 },
-        { q: 'Derivative of sin(2x) with respect to x is:', opts: ['A. cos(2x)', 'B. 2cos(2x)', 'C. -2cos(2x)', 'D. 2sin(x)'], ans: 1 },
-        { q: 'According to Faraday’s law, induced EMF in a closed loop is proportional to:', opts: ['A. Magnetic flux', 'B. Rate of flux change', 'C. Loop resistance', 'D. Core permeability'], ans: 1 },
-        { q: 'Powerhouse of the eukaryotic cell is:', opts: ['A. Ribosome', 'B. Golgi body', 'C. Mitochondria', 'D. Lysosome'], ans: 2 },
-        { q: 'Ohm’s law holds true when temperature remains:', opts: ['A. Constant', 'B. Increasing', 'C. Decreasing', 'D. Zero Kelvin'], ans: 0 },
-        { q: 'pH of a neutral aqueous solution at 25°C is:', opts: ['A. 0', 'B. 5', 'C. 7', 'D. 14'], ans: 2 },
-        { q: 'Value of lim (x → 0) [sin(x) / x] equals:', opts: ['A. 0', 'B. 1', 'C. ∞', 'D. -1'], ans: 1 }
-      ];
-
-      var cbtQTitle = byId('sim-cbt-qtitle');
-      var cbtQEl = byId('sim-cbt-q');
-      var cbtOpts = Array.prototype.slice.call(document.querySelectorAll('#sim-cbt-opts .cbt-opt'));
-      var palCells = Array.prototype.slice.call(document.querySelectorAll('#sim-cbt-palette .pal-cell'));
-      var currentCbtIdx = 3;
-      var cbtUserInteracted = false;
-
-      function loadCbtQuestion(qIndex) {
-        var item = CBT_QUESTIONS[qIndex];
-        if (!item) return;
-        currentCbtIdx = qIndex;
-        if (cbtQTitle) cbtQTitle.textContent = 'Mock Exam • Question ' + (qIndex + 1);
-        if (cbtQEl) cbtQEl.textContent = item.q;
-        cbtOpts.forEach(function (btn, idx) {
-          btn.textContent = item.opts[idx] || '';
-          btn.classList.toggle('is-selected', idx === item.ans);
-        });
-        palCells.forEach(function (cell, idx) {
-          cell.classList.toggle('is-active', idx === qIndex);
-        });
-      }
-
-      cbtOpts.forEach(function (optBtn) {
-        optBtn.addEventListener('click', function () {
-          cbtUserInteracted = true;
-          cbtOpts.forEach(function (b) { b.classList.remove('is-selected'); });
-          optBtn.classList.add('is-selected');
-          if (palCells[currentCbtIdx]) {
-            palCells[currentCbtIdx].classList.add('is-done');
-          }
-        });
-      });
-
-      palCells.forEach(function (cell) {
-        cell.addEventListener('click', function () {
-          cbtUserInteracted = true;
-          var idx = Number(cell.getAttribute('data-qidx')) || 0;
-          loadCbtQuestion(idx);
-        });
-      });
-
-      /* 12. Card 2: Practical Lab Live Sine Wave + Voltage Slider */
-      var labSlider = byId('sim-lab-slider');
-      var labReadout = byId('sim-lab-readout');
-      var labWave1 = byId('sim-lab-wave-1');
-      var labWave2 = byId('sim-lab-wave-2');
-      var labVoltage = 12;
-      var wavePhase = 0;
-
-      function buildWavePath(amplitude, frequency, phase) {
-        var points = [];
-        for (var x = 0; x <= 360; x += 6) {
-          var rad = (x / 360) * Math.PI * 2 * frequency + phase;
-          var y = 44 - Math.sin(rad) * amplitude;
-          points.push((x === 0 ? 'M' : 'L') + x + ' ' + y.toFixed(1));
-        }
-        return points.join(' ');
-      }
-
-      if (labSlider && labReadout) {
-        labSlider.addEventListener('input', function () {
-          labVoltage = Number(labSlider.value) || 12;
-          var hz = Math.round(30 + labVoltage * 1.7);
-          labReadout.textContent = labVoltage.toFixed(1) + 'V • ' + hz + 'Hz';
-        });
-      }
-
-      if (labWave1 && labWave2) {
-        function animateLabWave() {
-          var amp = 8 + (labVoltage / 24) * 26;
-          var freq = 3.2 + (labVoltage / 24) * 2.4;
-          labWave1.setAttribute('d', buildWavePath(amp, freq, wavePhase));
-          labWave2.setAttribute('d', buildWavePath(amp * 0.62, freq * 0.85, -wavePhase * 0.75));
-          wavePhase += reducedMotion ? 0 : (0.08 + (labVoltage / 24) * 0.06);
-          requestAnimationFrame(animateLabWave);
-        }
-        requestAnimationFrame(animateLabWave);
-      }
-
-      /* 13. Card 3: HabitTracker Heatmap & Interactive Checkboxes */
-      var heatmapEl = byId('sim-habit-heatmap');
-      if (heatmapEl) {
-        var levels = ['lvl-2', 'lvl-3', 'lvl-1', 'lvl-3', 'lvl-2', '', 'lvl-2', 'lvl-3', 'lvl-3', 'lvl-1', 'lvl-2', 'lvl-3', 'lvl-2', 'lvl-3'];
-        heatmapEl.innerHTML = levels.map(function (lvl) {
-          return '<span class="hm-cell ' + lvl + '"></span>';
-        }).join('');
-      }
-
-      var habitItems = Array.prototype.slice.call(document.querySelectorAll('#sim-habit-rows .habit-item'));
-      var streakEl = byId('sim-habit-streak');
-      var habitUserInteracted = false;
-
-      function syncHabitStreak() {
-        var checkedCount = document.querySelectorAll('#sim-habit-rows .habit-item.is-checked').length;
-        if (streakEl) streakEl.textContent = (13 + checkedCount) + ' Day Streak';
-        if (heatmapEl && heatmapEl.lastElementChild) {
-          heatmapEl.lastElementChild.className = 'hm-cell ' + (checkedCount === 3 ? 'lvl-3' : checkedCount === 2 ? 'lvl-2' : 'lvl-1');
-        }
-      }
-
-      habitItems.forEach(function (item) {
-        item.addEventListener('click', function () {
-          habitUserInteracted = true;
-          var nowChecked = !item.classList.contains('is-checked');
-          item.classList.toggle('is-checked', nowChecked);
-          var chk = item.querySelector('.habit-check');
-          if (chk) chk.innerHTML = nowChecked ? '&#10003;' : '';
-          syncHabitStreak();
-        });
-      });
-
-      /* 14. Card 4: Ekagrata Focus Pause/Resume */
-      var ekaPaused = false;
-      var ekaStage = byId('sim-ekagrata-stage');
-      var ekaToggleBtn = byId('sim-ekagrata-toggle');
-      if (ekaToggleBtn && ekaStage) {
-        ekaToggleBtn.addEventListener('click', function () {
-          ekaPaused = !ekaPaused;
-          ekaStage.classList.toggle('is-paused', ekaPaused);
-          ekaToggleBtn.textContent = ekaPaused ? 'Resume Focus' : 'Pause Focus';
-        });
-      }
-
-      /* 15. Card 5: Winter Arc Daily Quest Toggle */
-      var arcQuest = byId('sim-arc-quest');
-      var arcPct = byId('sim-arc-pct');
-      var arcFill = byId('sim-arc-fill');
-      if (arcQuest) {
-        arcQuest.addEventListener('click', function () {
-          var done = !arcQuest.classList.contains('is-checked');
-          arcQuest.classList.toggle('is-checked', done);
-          var chk = arcQuest.querySelector('.habit-check');
-          if (chk) chk.innerHTML = done ? '&#10003;' : '';
-          if (arcPct) arcPct.textContent = done ? 'Day 65 • 72%' : 'Day 64 • 71%';
-          if (arcFill) arcFill.style.width = done ? '72%' : '71%';
-        });
-      }
-
-      /* 16. Background Live Timers for CBT, Ekagrata & HabitTracker */
-      if (!reducedMotion) {
-        var cbtSecs = 2 * 3600 + 44 * 60 + 18;
-        var cbtTimerEl = byId('sim-cbt-timer');
-        var stepTick = 0;
-
-        setInterval(function () {
-          cbtSecs = Math.max(0, cbtSecs - 1);
-          if (cbtTimerEl) {
-            var h = String(Math.floor(cbtSecs / 3600)).padStart(2, '0');
-            var m = String(Math.floor((cbtSecs % 3600) / 60)).padStart(2, '0');
-            var s = String(cbtSecs % 60).padStart(2, '0');
-            cbtTimerEl.textContent = h + ':' + m + ':' + s;
-          }
-
-          stepTick++;
-          if (!cbtUserInteracted && stepTick % 3 === 0 && cbtOpts.length) {
-            var activeOpt = Math.floor(stepTick / 3) % cbtOpts.length;
-            cbtOpts.forEach(function (opt, idx) {
-              opt.classList.toggle('is-selected', idx === activeOpt);
-            });
-          }
-        }, 1000);
-
-        var ekaSecs = 24 * 60 + 59;
-        var ekaClockEl = byId('sim-ekagrata-clock');
-        setInterval(function () {
-          if (ekaPaused) return;
-          ekaSecs = ekaSecs > 1200 ? ekaSecs - 1 : 25 * 60;
-          if (ekaClockEl) {
-            var em = String(Math.floor(ekaSecs / 60)).padStart(2, '0');
-            var es = String(ekaSecs % 60).padStart(2, '0');
-            ekaClockEl.textContent = em + ':' + es;
-          }
-        }, 1000);
-
-        var habitToggle = false;
-        setInterval(function () {
-          if (habitUserInteracted) return;
-          habitToggle = !habitToggle;
-          if (habitItems[2]) {
-            habitItems[2].classList.toggle('is-checked', habitToggle);
-            var chk = habitItems[2].querySelector('.habit-check');
-            if (chk) chk.innerHTML = habitToggle ? '&#10003;' : '';
-          }
-          syncHabitStreak();
-        }, 3200);
-      }
-
-      /* 17. Capability Service Pre-Selection & Copy Email */
-      var serviceSelect = byId('contact-service');
-      document.querySelectorAll('[data-select-service]').forEach(function (trigger) {
-        trigger.addEventListener('click', function () {
-          var targetService = trigger.getAttribute('data-select-service');
-          if (serviceSelect && targetService) serviceSelect.value = targetService;
-        });
-      });
-
-      var copyBtn = byId('copy-email-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var email = 'asvirostudio@gmail.com';
-          var tempInput = document.createElement('input');
-          tempInput.value = email;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try {
-            document.execCommand('copy');
-            copyBtn.textContent = 'Copied ✓';
-            setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 2200);
-          } catch (_) {
-            copyBtn.textContent = email;
-          }
-          document.body.removeChild(tempInput);
-        });
-      }
-
-      /* 18. Validated Contact Form Submission (/api/contact) */
-      var contactForm = byId('contact-form');
-      var statusBox = byId('form-status');
-      var submitBtn = byId('contact-submit-btn');
-
-      function showStatus(type, htmlMessage) {
-        if (!statusBox) return;
-        statusBox.className = 'form-status is-visible is-' + type;
-        statusBox.innerHTML = htmlMessage;
-      }
-
-      if (contactForm) {
-        contactForm.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          var nameVal = (byId('contact-name').value || '').trim();
-          var emailVal = (byId('contact-email').value || '').trim();
-          var serviceVal = (byId('contact-service').value || '').trim();
-          var messageVal = (byId('contact-message').value || '').trim();
-          var websiteVal = (byId('contact-website').value || '').trim();
-          var tsVal = (byId('contact-ts').value || '').trim();
-
-          if (nameVal.length < 2) { showStatus('error', 'Please enter your name (at least 2 characters).'); return; }
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { showStatus('error', 'Please enter a valid email address.'); return; }
-          if (messageVal.length < 15) { showStatus('error', 'Please provide a brief project description (at least 15 characters).'); return; }
-
-          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending Enquiry...'; }
-          showStatus('loading', 'Submitting your project enquiry to ASVIRO Studio...');
-
-          try {
-            var response = await fetch('/api/contact', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ name: nameVal, email: emailVal, service: serviceVal, message: messageVal, website: websiteVal, _ts: tsVal })
-            });
-
-            var result = {};
-            try { result = await response.json(); } catch (_) { result = {}; }
-
-            if (!response.ok || !result.ok) {
-              var errMsg = result.error || 'Unable to send your enquiry right now.';
-              showStatus('error', escapeHtml(errMsg) + ' You can also email us directly at <a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a>.');
-            } else {
-              var refText = result.id ? ' (Reference: <strong>' + escapeHtml(result.id) + '</strong>)' : '';
-              showStatus('success', 'Thank you, ' + escapeHtml(nameVal) + '. Your project enquiry has been received' + refText + '. We will review your details and reply via email.');
-              contactForm.reset();
-              if (tsInput) tsInput.value = String(Date.now());
-            }
-          } catch (_) {
-            showStatus('error', 'Network error while connecting to the server. Please email us directly at <a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a>.');
-          } finally {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Project Enquiry →'; }
-          }
-        });
-      }
-    })();
-  </script>
+  <!-- Pinned GSAP + ScrollTrigger (content stays visible if CDN fails) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/home.js"></script>
 </body>
 </html>
