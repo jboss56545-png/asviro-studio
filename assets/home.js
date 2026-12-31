@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ASVIRO Studio — Creative Motion System, Custom Cursor, Magnetic CTAs,
-   Isometric SVG Parallax/Pause, GSAP ScrollTrigger & Sculptural Three.js Hero
+   ASVIRO Studio — Immersive Motion Engine, Interactive Ecosystem,
+   Custom Cursor, Magnetic CTAs, Opt-in UI Sound, GSAP ScrollTrigger & Three.js
    ========================================================================== */
 
 (function () {
@@ -39,14 +39,55 @@
   });
 
   /* ========================================================================
-     1. Scroll Progress, Header State & Section Rail Indicator
+     1. Optional Opt-In Subtle UI Sound Effects (OFF by default, Web Audio)
+     ======================================================================== */
+
+  var soundEnabled = false;
+  var audioCtx = null;
+  var soundBtn = byId('sound-toggle');
+
+  function playUiTone(freq, duration) {
+    if (!soundEnabled) return;
+    try {
+      var AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {
+      /* Audio blocked or unsupported */
+    }
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      soundBtn.classList.toggle('is-on', soundEnabled);
+      soundBtn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+      soundBtn.setAttribute('aria-label', soundEnabled ? 'Disable subtle UI sound effects' : 'Enable subtle UI sound effects');
+      if (soundEnabled) playUiTone(540, 0.08);
+    });
+  }
+
+  /* ========================================================================
+     2. Scroll Progress, Transparent-to-Glass Header & Section Rail
      ======================================================================== */
 
   var progressBar = byId('scroll-progress');
   var siteHeader = byId('site-header');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-desktop .nav-link'));
   var railItems = Array.prototype.slice.call(document.querySelectorAll('#section-rail .rail-item'));
-  var trackedSections = ['hero', 'projects', 'about', 'services', 'process', 'contact']
+  var trackedSections = ['hero', 'projects', 'ecosystem', 'services', 'process', 'about', 'contact']
     .map(byId)
     .filter(Boolean);
 
@@ -58,7 +99,7 @@
       progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
     if (siteHeader) {
-      siteHeader.classList.toggle('is-scrolled', scrollTop > 24);
+      siteHeader.classList.toggle('is-scrolled', scrollTop > 28);
     }
   }
 
@@ -86,7 +127,7 @@
           else item.removeAttribute('aria-current');
         });
       });
-    }, { rootMargin: '-32% 0px -52% 0px', threshold: 0 });
+    }, { rootMargin: '-30% 0px -54% 0px', threshold: 0 });
 
     trackedSections.forEach(function (sec) {
       sectionObserver.observe(sec);
@@ -94,7 +135,7 @@
   }
 
   /* ========================================================================
-     2. Mobile Navigation Drawer
+     3. Fullscreen Mobile Navigation Drawer
      ======================================================================== */
 
   var menuToggle = byId('mobile-menu-toggle');
@@ -118,6 +159,7 @@
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', function () {
+      playUiTone(420, 0.06);
       setMobileNav(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
     mobileNav.querySelectorAll('a').forEach(function (link) {
@@ -130,7 +172,7 @@
   });
 
   /* ========================================================================
-     3. Custom Desktop Cursor & Magnetic CTA Buttons
+     4. Custom Desktop Cursor & Magnetic Buttons / Links
      ======================================================================== */
 
   if (finePointer && !reducedMotion) {
@@ -182,6 +224,7 @@
         el.addEventListener('pointerenter', function () {
           cursorWrap.classList.toggle('is-action', mode === 'action');
           cursorWrap.classList.toggle('is-view', mode === 'view');
+          playUiTone(mode === 'view' ? 320 : 480, 0.045);
         });
         el.addEventListener('pointerleave', function () {
           cursorWrap.classList.remove('is-action', 'is-view');
@@ -189,7 +232,7 @@
       });
     }
 
-    /* Magnetic CTA Pull */
+    /* Magnetic CTA & Nav Pull */
     document.querySelectorAll('.is-magnetic').forEach(function (btn) {
       var magRaf = null;
       var mx = 0;
@@ -197,8 +240,8 @@
 
       btn.addEventListener('pointermove', function (e) {
         var rect = btn.getBoundingClientRect();
-        mx = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-        my = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        mx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+        my = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
         if (!magRaf) {
           magRaf = requestAnimationFrame(function () {
             magRaf = null;
@@ -214,11 +257,91 @@
   }
 
   /* ========================================================================
-     4. Project Showcases & Studio Geometry: Off-Screen Pause, Draw-In & Tilt
+     5. Interactive ASVIRO Ecosystem Nodes
+     ======================================================================== */
+
+  var ecoData = {
+    cbt: {
+      cat: '01 // ASSESSMENT PLATFORM',
+      title: 'ASVIRO CBT',
+      desc: 'Full computer-based examination engine with timed mocks, custom paper imports, result breakdown, and AI Study Coach.',
+      route: '/cbt/'
+    },
+    lab: {
+      cat: '02 // 95 STEM SIMULATIONS',
+      title: 'Practical Lab',
+      desc: 'Interactive browser laboratory covering Physics, Chemistry, Biology, and Calculus with live controls and visual feedback.',
+      route: '/practical-lab/'
+    },
+    habit: {
+      cat: '03 // LOCAL-FIRST HABIT SYSTEM',
+      title: 'HabitOS',
+      desc: 'Zero-login habit tracking workspace with daily check-ins, calendar heatmaps, and streak momentum stored locally.',
+      route: '/habit-tracker/'
+    },
+    ekagrata: {
+      cat: '04 // DEEP FOCUS ENGINE',
+      title: 'Ekagrata',
+      desc: 'Minimal concentration environment built for distraction-free study sessions locked to one clear objective.',
+      route: '/ekagrata/'
+    },
+    winter: {
+      cat: '05 // PERSONAL GROWTH PROTOCOL',
+      title: 'Winter Arc',
+      desc: 'Structured multi-week transformation dashboard with daily quests, timeline tracking, and milestone progression.',
+      route: '/winter-arc/'
+    }
+  };
+
+  var ecoNodes = Array.prototype.slice.call(document.querySelectorAll('[data-eco-node]'));
+  var ecoLines = Array.prototype.slice.call(document.querySelectorAll('[data-eco-line]'));
+  var ecoCat = byId('eco-detail-cat');
+  var ecoTitle = byId('eco-detail-title');
+  var ecoDesc = byId('eco-detail-desc');
+  var ecoRoute = byId('eco-detail-route');
+  var ecoLink = byId('eco-detail-link');
+
+  function activateEcoNode(key) {
+    var item = ecoData[key];
+    if (!item) return;
+
+    ecoNodes.forEach(function (node) {
+      var active = node.getAttribute('data-eco-node') === key;
+      node.classList.toggle('is-active', active);
+      node.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    ecoLines.forEach(function (line) {
+      line.classList.toggle('is-active', line.getAttribute('data-eco-line') === key);
+    });
+
+    if (ecoCat) ecoCat.textContent = item.cat;
+    if (ecoTitle) ecoTitle.textContent = item.title;
+    if (ecoDesc) ecoDesc.textContent = item.desc;
+    if (ecoRoute) ecoRoute.textContent = item.route;
+    if (ecoLink) ecoLink.setAttribute('href', item.route);
+  }
+
+  ecoNodes.forEach(function (node) {
+    var key = node.getAttribute('data-eco-node');
+    node.addEventListener('click', function () {
+      playUiTone(520, 0.06);
+      activateEcoNode(key);
+    });
+    if (finePointer) {
+      node.addEventListener('pointerenter', function () {
+        activateEcoNode(key);
+      });
+    }
+  });
+
+  /* ========================================================================
+     6. Project Showcases, Marquee & Studio Geometry: Off-Screen Pause & Tilt
      ======================================================================== */
 
   var showcases = Array.prototype.slice.call(document.querySelectorAll('.project-showcase'));
   var identityVisual = byId('identity-visual');
+  var marqueeBand = byId('marquee-band');
 
   if ('IntersectionObserver' in window) {
     var visualObserver = new IntersectionObserver(function (entries) {
@@ -228,13 +351,15 @@
         el.classList.toggle('is-inview', visible);
         if (visible) el.classList.add('is-drawn');
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     showcases.forEach(function (card) { visualObserver.observe(card); });
     if (identityVisual) visualObserver.observe(identityVisual);
+    if (marqueeBand) visualObserver.observe(marqueeBand);
   } else {
     showcases.forEach(function (card) { card.classList.add('is-inview', 'is-drawn'); });
     if (identityVisual) identityVisual.classList.add('is-inview');
+    if (marqueeBand) marqueeBand.classList.add('is-inview');
   }
 
   var desktopQuery = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 900px)');
@@ -280,7 +405,7 @@
   }
 
   /* ========================================================================
-     5. Service Pre-Selection & Copy Email
+     7. Service Pre-Selection & Copy Email
      ======================================================================== */
 
   var serviceSelect = byId('contact-service');
@@ -288,6 +413,7 @@
     trigger.addEventListener('click', function () {
       var targetService = trigger.getAttribute('data-select-service');
       if (serviceSelect && targetService) serviceSelect.value = targetService;
+      playUiTone(460, 0.055);
     });
   });
 
@@ -296,6 +422,7 @@
     copyBtn.addEventListener('click', function () {
       var email = 'asvirostudio@gmail.com';
       function showCopied() {
+        playUiTone(620, 0.08);
         copyBtn.textContent = 'Copied';
         setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 2200);
       }
@@ -320,7 +447,7 @@
   }
 
   /* ========================================================================
-     6. Contact Form Validation & Submission (Matches api/contact.js)
+     8. Contact Form Validation & Submission (Matches api/contact.js)
      ======================================================================== */
 
   var contactForm = byId('contact-form');
@@ -424,6 +551,7 @@
           var errMsg = result.message || 'Unable to send right now.';
           showStatus('error', escapeHtml(errMsg) + ' Email us at <a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a>.');
         } else {
+          playUiTone(680, 0.12);
           showStatus('success', 'Thanks, ' + escapeHtml(payload.name) + '. Your enquiry was sent.');
           contactForm.reset();
           Object.keys(fieldValidators).forEach(function (id) {
@@ -441,7 +569,7 @@
   }
 
   /* ========================================================================
-     7. GSAP + ScrollTrigger Motion Choreography (Safe if CDN Fails)
+     9. GSAP + ScrollTrigger Motion Choreography (Safe if CDN Fails)
      ======================================================================== */
 
   function initGSAP() {
@@ -453,46 +581,82 @@
     var mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      /* Page-load hero wordmark character stagger + line-mask reveal */
+      /* 1. Crisp Cinematic Hero Entrance */
       var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.wordmark-char', {
-        yPercent: 110,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.045,
-        clearProps: 'transform,opacity'
-      })
-      .from('.line-inner', {
-        yPercent: 100,
-        duration: 0.65,
-        stagger: 0.1,
-        clearProps: 'transform'
-      }, '-=0.45')
-      .from('.hero-entrance', {
+      tl.from('#hero-arch-grid', { opacity: 0, duration: 0.5, clearProps: 'opacity' })
+        .from('.wordmark-char', {
+          yPercent: 108,
+          opacity: 0,
+          duration: 0.68,
+          stagger: 0.04,
+          clearProps: 'transform,opacity'
+        }, '-=0.32')
+        .from('#hero-3d-backdrop', {
+          scale: 0.92,
+          opacity: 0,
+          duration: 0.75,
+          clearProps: 'transform,opacity'
+        }, '-=0.45')
+        .from('.line-inner', {
+          yPercent: 105,
+          duration: 0.6,
+          stagger: 0.09,
+          clearProps: 'transform'
+        }, '-=0.5')
+        .from('.hero-entrance', {
+          y: 16,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.06,
+          clearProps: 'transform,opacity'
+        }, '-=0.42');
+
+      /* 2. Section Headline Reveals */
+      gsap.utils.toArray('.reveal-title').forEach(function (title) {
+        gsap.from(title, {
+          y: 26,
+          opacity: 0,
+          duration: 0.68,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: title, start: 'top 86%', once: true }
+        });
+      });
+
+      /* 3. Interactive Ecosystem Node & Line Reveal */
+      var ecoStage = byId('ecosystem-stage');
+      if (ecoStage) {
+        gsap.from('.eco-line', {
+          strokeDashoffset: 240,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'strokeDashoffset',
+          scrollTrigger: { trigger: ecoStage, start: 'top 82%', once: true }
+        });
+        gsap.from('.eco-node', {
+          scale: 0.9,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: ecoStage, start: 'top 82%', once: true }
+        });
+      }
+
+      /* 4. Capabilities Row Stagger */
+      gsap.from('.service-row', {
         y: 18,
         opacity: 0,
         duration: 0.55,
         stagger: 0.07,
-        clearProps: 'transform,opacity'
-      }, '-=0.45');
-
-      /* Section headline reveals */
-      gsap.utils.toArray('.reveal-title').forEach(function (title) {
-        gsap.from(title, {
-          y: 28,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: title,
-            start: 'top 86%',
-            once: true
-          }
-        });
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#services', start: 'top 80%', once: true }
       });
 
-      /* Process progress rail */
+      /* 5. Process Progress Rail & Steps */
       var progressFill = byId('process-progress-fill');
       var processTimeline = byId('process-timeline');
       if (progressFill && processTimeline) {
@@ -506,10 +670,19 @@
             scrub: 0.3
           }
         });
+        gsap.from('.process-step', {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: processTimeline, start: 'top 84%', once: true }
+        });
       }
     });
 
-    /* Desktop-only alternating left/right editorial project entrances */
+    /* Desktop-only alternating project entrances with visual clip-mask reveal */
     mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
       showcases.forEach(function (item) {
         var fromLeft = item.classList.contains('layout-left');
@@ -518,31 +691,24 @@
 
         if (visual) {
           gsap.from(visual, {
-            x: fromLeft ? -48 : 48,
+            x: fromLeft ? -44 : 44,
+            clipPath: fromLeft ? 'inset(0 18% 0 0)' : 'inset(0 0 0 18%)',
             opacity: 0,
             duration: 0.85,
             ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 82%',
-              once: true
-            }
+            clearProps: 'transform,opacity,clipPath',
+            scrollTrigger: { trigger: item, start: 'top 82%', once: true }
           });
         }
         if (meta) {
           gsap.from(meta, {
-            x: fromLeft ? 32 : -32,
+            x: fromLeft ? 30 : -30,
             opacity: 0,
-            duration: 0.8,
+            duration: 0.78,
             delay: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 82%',
-              once: true
-            }
+            scrollTrigger: { trigger: item, start: 'top 82%', once: true }
           });
         }
       });
@@ -550,7 +716,7 @@
   }
 
   /* ========================================================================
-     8. Sculptural Geometric 3D Hero (Lazy-Loaded Three.js + Static Fallback)
+     10. Sculptural 3D Hero Centerpiece (Lazy-Loaded Three.js + Clean Fallback)
      ======================================================================== */
 
   function shouldEnableWebGL() {
@@ -586,12 +752,12 @@
     var sculpture = new THREE.Group();
     scene.add(sculpture);
 
-    /* Outer faceted wireframe icosahedron (electric blue / cyan) */
+    /* Outer faceted wireframe icosahedron (electric cyan) */
     var outerGeo = new THREE.IcosahedronGeometry(1.75, 1);
     var outerEdges = new THREE.EdgesGeometry(outerGeo);
     var outerLines = new THREE.LineSegments(
       outerEdges,
-      new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.42 })
+      new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.44 })
     );
     sculpture.add(outerLines);
 
@@ -600,13 +766,13 @@
     var innerEdges = new THREE.EdgesGeometry(innerGeo);
     var innerLines = new THREE.LineSegments(
       innerEdges,
-      new THREE.LineBasicMaterial({ color: 0x8B5CF6, transparent: true, opacity: 0.72 })
+      new THREE.LineBasicMaterial({ color: 0x8B5CF6, transparent: true, opacity: 0.74 })
     );
     sculpture.add(innerLines);
 
     /* Architectural orbital ring */
     var ringGeo = new THREE.RingGeometry(2.25, 2.275, 72);
-    var ringMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, side: THREE.DoubleSide, transparent: true, opacity: 0.35 });
+    var ringMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, side: THREE.DoubleSide, transparent: true, opacity: 0.36 });
     var orbitRing = new THREE.Mesh(ringGeo, ringMat);
     orbitRing.rotation.x = Math.PI * 0.36;
     orbitRing.rotation.y = Math.PI * 0.14;
@@ -624,11 +790,12 @@
 
     var mouseX = 0;
     var mouseY = 0;
+    function onPointerMove(e) {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.35;
+    }
     if (finePointer) {
-      window.addEventListener('pointermove', function (e) {
-        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.45;
-        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.35;
-      }, { passive: true });
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
     }
 
     function resize() {
@@ -669,17 +836,34 @@
       if (!rafId && isVisible && !document.hidden) animate();
     }
 
+    var visObserver = null;
     if ('IntersectionObserver' in window) {
-      var visObserver = new IntersectionObserver(function (entries) {
+      visObserver = new IntersectionObserver(function (entries) {
         isVisible = Boolean(entries[0] && entries[0].isIntersecting);
         if (isVisible) startLoop();
       }, { threshold: 0.05 });
       visObserver.observe(backdrop);
     }
 
-    document.addEventListener('visibilitychange', function () {
+    function onVisChange() {
       if (!document.hidden) startLoop();
-    });
+    }
+    document.addEventListener('visibilitychange', onVisChange);
+
+    window.addEventListener('pagehide', function () {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (visObserver) visObserver.disconnect();
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisChange);
+      outerGeo.dispose();
+      outerEdges.dispose();
+      innerGeo.dispose();
+      innerEdges.dispose();
+      ringGeo.dispose();
+      nodeGeo.dispose();
+      renderer.dispose();
+    }, { once: true });
 
     backdrop.classList.add('has-webgl');
     canvas.classList.add('is-ready');
