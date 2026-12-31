@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/home.css">
 
@@ -73,7 +73,7 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#projects" class="nav-link">Apps</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#process" class="nav-link">Process</a>
         <a href="#about" class="nav-link">About</a>
@@ -95,9 +95,9 @@
 
   <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <ul class="mobile-nav-list">
-      <li><a href="#projects" class="mobile-nav-link">Projects <span>5 Live Apps</span></a></li>
-      <li><a href="#services" class="mobile-nav-link">Services <span>4 Capabilities</span></a></li>
-      <li><a href="#process" class="mobile-nav-link">Development Process <span>6 Stages</span></a></li>
+      <li><a href="#projects" class="mobile-nav-link">Live Apps <span>5</span></a></li>
+      <li><a href="#services" class="mobile-nav-link">Services <span>4</span></a></li>
+      <li><a href="#process" class="mobile-nav-link">Process <span>6</span></a></li>
       <li><a href="#about" class="mobile-nav-link">About</a></li>
       <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
     </ul>
@@ -107,539 +107,407 @@
     </div>
   </div>
 
-  <div class="studio-banner-wrap">
-    <div class="container">
-      <div class="studio-banner" id="studio-banner" role="region" aria-label="Studio Highlights">
-        <div class="banner-left">
-          <span class="chip chip-active">Live Ecosystem</span>
-          <p class="banner-copy">
-            <strong>5 Live Web Apps &amp; 95 STEM Labs</strong> — Test every project directly in your browser with zero sign-up.
-          </p>
-        </div>
-        <div class="banner-right">
-          <a href="#projects" class="btn btn-secondary btn-compact">Explore Demos &rarr;</a>
-          <button type="button" class="banner-close" id="banner-close-btn" aria-label="Dismiss banner">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <main id="main-content">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker hero-entrance">Independent Digital Product Studio</p>
-          <h1 id="hero-heading" class="hero-entrance">
-            Live EdTech &amp; Focus Apps.<br>
-            <span class="text-accent">Built to Use Today.</span>
-          </h1>
-          <p class="hero-description hero-entrance">
-            ASVIRO Studio designs and builds practical browser software — from computer-based exam runners and 95 STEM lab simulations to daily habit and deep-focus tools.
-          </p>
-          <div class="hero-actions hero-entrance">
-            <a href="#projects" class="btn btn-primary">Open Live Demos &darr;</a>
-            <a href="#contact" class="btn btn-secondary">Start a Project</a>
-          </div>
-          <dl class="hero-stats hero-entrance">
-            <div class="stat-box">
-              <dt>Live Ecosystem</dt>
-              <dd>5 Working Apps</dd>
-            </div>
-            <div class="stat-box">
-              <dt>Practical Lab</dt>
-              <dd>95 STEM Modules</dd>
-            </div>
-            <div class="stat-box">
-              <dt>Access</dt>
-              <dd>Browser-Native</dd>
-            </div>
-          </dl>
+    <!-- Slide 0: Hero with Three.js 5-Node Backdrop -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-3d-backdrop" id="hero-3d-backdrop" aria-hidden="true">
+        <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
+        <div class="hero-3d-fallback" id="hero-3d-fallback"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <h1 id="hero-heading" class="hero-entrance">
+          Browser Apps Built<br>
+          <span class="text-accent">To Use Today.</span>
+        </h1>
+        <p class="hero-lead hero-entrance">
+          Independent studio building EdTech, STEM simulations, and focus software.
+        </p>
+        <div class="hero-actions hero-entrance">
+          <a href="#projects" class="btn btn-primary">Explore 5 Live Apps &darr;</a>
+          <a href="#contact" class="btn btn-secondary">Start a Project</a>
         </div>
-
-        <div class="hero-visual hero-entrance">
-          <div class="hero-3d-backdrop" id="hero-3d-backdrop" aria-hidden="true">
-            <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
-            <div class="hero-3d-fallback" id="hero-3d-fallback"></div>
-          </div>
-
-          <aside class="card hero-console" id="hero-console" aria-label="Interactive Product Ecosystem Preview">
-            <div class="console-bar">
-              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="console-label">Interactive Product Console</span>
-            </div>
-
-            <div class="console-tabs-wrap">
-              <div class="console-tabs" id="console-tabs" role="tablist" aria-label="Select deployed product">
-                <span class="console-indicator" id="console-indicator" aria-hidden="true"></span>
-                <button type="button" class="console-tab" role="tab" aria-selected="true" data-console-key="cbt">CBT Studio</button>
-                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="lab">Practical Lab</button>
-                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="habit">HabitTracker</button>
-                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="ekagrata">Ekagrata</button>
-                <button type="button" class="console-tab" role="tab" aria-selected="false" data-console-key="winter">Winter Arc</button>
-              </div>
-            </div>
-
-            <div class="console-stage" id="console-stage" role="tabpanel" aria-live="polite">
-              <div>
-                <div class="stage-top">
-                  <h2 class="stage-title" id="stage-title">ASVIRO CBT Test Studio</h2>
-                  <span class="chip chip-active" id="stage-route">EdTech</span>
-                </div>
-                <p class="stage-desc" id="stage-desc">Practice timed computer-based exams, build custom question sets, and review explanations with the built-in AI Study Coach.</p>
-              </div>
-
-              <div class="stage-visual-box" id="stage-visual-box">
-                <div class="stage-visual-top">
-                  <span id="stage-visual-label">Core Workspace Modules</span>
-                  <span class="stage-visual-metric" id="stage-visual-metric">/cbt/</span>
-                </div>
-                <div class="stage-visual-bars" id="stage-visual-bars">
-                  <span class="stage-vbar is-lit">Exam Timer</span>
-                  <span class="stage-vbar is-lit">Palette</span>
-                  <span class="stage-vbar is-lit">Test Builder</span>
-                  <span class="stage-vbar">AI Coach</span>
-                </div>
-              </div>
-
-              <div class="stage-chips" id="stage-chips">
-                <span class="chip">Timed Exam UI</span>
-                <span class="chip">Custom Test Builder</span>
-                <span class="chip">AI Study Coach</span>
-              </div>
-
-              <div class="stage-footer">
-                <span class="stage-status" id="stage-status">Ready to open in browser</span>
-                <a href="/cbt/" id="stage-link" class="btn btn-primary btn-compact">Launch App &nearr;</a>
-              </div>
-            </div>
-          </aside>
-        </div>
+        <ul class="hero-pills hero-entrance" aria-label="Studio facts">
+          <li class="chip chip-active">5 Live Apps</li>
+          <li class="chip">95 STEM Labs</li>
+          <li class="chip">Zero Sign-Up</li>
+        </ul>
       </div>
     </section>
 
+    <!-- Slide Deck: 5 Products (Shown Once — Sticky Stack on Desktop, Swipe + Dots on Mobile) -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="projects-heading">Five Live Products You Can Test Right Now</h2>
-          <p class="section-lead">
-            Hover, tap, or focus any project card to inspect its key features, then open the working web app directly in your browser.
-          </p>
+          <h2 id="projects-heading">Five Live Apps</h2>
+          <p class="section-lead">Scroll on desktop or swipe on mobile — open any app directly.</p>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="chip filter-btn" data-filter="all" aria-pressed="true">All Projects (5)</button>
-          <button type="button" class="chip filter-btn" data-filter="edtech" aria-pressed="false">Educational Technology (2)</button>
-          <button type="button" class="chip filter-btn" data-filter="productivity" aria-pressed="false">Productivity &amp; Focus (2)</button>
-          <button type="button" class="chip filter-btn" data-filter="behavioral" aria-pressed="false">Behavioral Systems (1)</button>
-        </div>
-
-        <div class="projects-grid" id="projects-list">
-          <article class="card project-card" data-category="edtech" data-product-key="cbt">
-            <div class="project-media">
-              <img src="/assets/screenshots/cbt.png" alt="Screenshot of ASVIRO CBT Test Studio exam interface" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="shot-placeholder" hidden>
-                <span class="shot-placeholder-tag">Screenshot Pending</span>
-                <span class="shot-placeholder-file">Add assets/screenshots/cbt.png</span>
-              </div>
-              <div class="project-preview" id="preview-cbt">
-                <p class="preview-heading">Inside CBT Test Studio</p>
-                <ul class="preview-list">
-                  <li>Real-time countdown timer &amp; question palette</li>
-                  <li>Build and import custom MCQ papers</li>
-                  <li>Step-by-step AI Study Coach explanations</li>
-                </ul>
+        <div class="projects-deck" id="projects-list" role="region" aria-label="Five live ASVIRO apps">
+          <!-- 1. CBT Test Studio -->
+          <article class="card project-slide" data-product-key="cbt" data-accent="blue" style="--stack-i: 0;">
+            <div class="slide-visual">
+              <img src="/assets/screenshots/cbt.png" alt="ASVIRO CBT Test Studio exam interface" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="slide-preview" hidden aria-hidden="true">
+                <div class="pv-chrome">
+                  <span class="pv-badge">Exam Hall</span>
+                  <span class="pv-pill">Timer &bull; AI Coach</span>
+                </div>
+                <div class="pv-cbt-layout">
+                  <div class="pv-cbt-main">
+                    <div class="pv-line pv-line-lg"></div>
+                    <div class="pv-line pv-line-md"></div>
+                    <div class="pv-opts">
+                      <span class="pv-opt">A</span>
+                      <span class="pv-opt is-active">B</span>
+                      <span class="pv-opt">C</span>
+                      <span class="pv-opt">D</span>
+                    </div>
+                  </div>
+                  <div class="pv-palette">
+                    <span class="pv-cell is-done"></span><span class="pv-cell is-done"></span><span class="pv-cell is-active"></span>
+                    <span class="pv-cell"></span><span class="pv-cell"></span><span class="pv-cell"></span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="text-accent project-cat">Educational Technology</span>
-                <span class="chip">Live App</span>
-              </div>
+            <div class="slide-info">
+              <span class="slide-num">01 / 05</span>
               <h3>ASVIRO CBT Test Studio</h3>
-              <p class="project-summary">A browser-based Computer-Based Test platform where students and educators create custom tests, practice timed exams, and review explanations.</p>
-              <div class="stack-list">
-                <span class="chip">Timed Exam Engine</span>
-                <span class="chip">Custom Test Builder</span>
-                <span class="chip">AI Study Coach</span>
-              </div>
-              <div class="project-actions">
-                <a href="/cbt/" class="btn btn-primary">Try Live Demo &nearr;</a>
-                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-cbt">Preview</button>
-              </div>
+              <p>Timed mock exams, custom question papers, and AI Study Coach.</p>
+              <a href="/cbt/" class="btn btn-slide">Open CBT Studio &nearr;</a>
             </div>
           </article>
 
-          <article class="card project-card" data-category="edtech" data-product-key="lab">
-            <div class="project-media">
-              <img src="/assets/screenshots/practical-lab.png" alt="Screenshot of ASVIRO Practical Lab interactive STEM simulator" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="shot-placeholder" hidden>
-                <span class="shot-placeholder-tag">Screenshot Pending</span>
-                <span class="shot-placeholder-file">Add assets/screenshots/practical-lab.png</span>
-              </div>
-              <div class="project-preview" id="preview-lab">
-                <p class="preview-heading">Inside Practical Lab</p>
-                <ul class="preview-list">
-                  <li>95 interactive Physics, Chemistry, Biology &amp; Math modules</li>
-                  <li>Live sliders &amp; instant graph/circuit updates</li>
-                  <li>Runs directly in mobile and desktop browsers</li>
-                </ul>
+          <!-- 2. Practical Lab -->
+          <article class="card project-slide" data-product-key="lab" data-accent="emerald" style="--stack-i: 1;">
+            <div class="slide-visual">
+              <img src="/assets/screenshots/practical-lab.png" alt="ASVIRO Practical Lab interactive STEM simulator" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="slide-preview" hidden aria-hidden="true">
+                <div class="pv-chrome">
+                  <span class="pv-badge">95 STEM Labs</span>
+                  <span class="pv-pill">Physics &bull; Chem &bull; Bio &bull; Math</span>
+                </div>
+                <svg class="pv-wave-svg" viewBox="0 0 360 120" fill="none">
+                  <line x1="0" y1="60" x2="360" y2="60" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+                  <path d="M0 60 Q45 12 90 60 T180 60 T270 60 T360 60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M0 60 Q60 28 120 60 T240 60 T360 60" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="pv-sliders">
+                  <span class="pv-slider"><i style="transform: scaleX(0.72)"></i></span>
+                  <span class="pv-slider"><i style="transform: scaleX(0.45)"></i></span>
+                </div>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="text-accent project-cat">Educational Technology</span>
-                <span class="chip">95 Modules</span>
-              </div>
+            <div class="slide-info">
+              <span class="slide-num">02 / 05</span>
               <h3>ASVIRO Practical Lab</h3>
-              <p class="project-summary">An interactive virtual laboratory with 95 hands-on simulations across Physics, Chemistry, Biology, and Calculus — adjust variables and see real-time results.</p>
-              <div class="stack-list">
-                <span class="chip">Physics &amp; Chemistry</span>
-                <span class="chip">Biology &amp; Math</span>
-                <span class="chip">Real-Time Controls</span>
-              </div>
-              <div class="project-actions">
-                <a href="/practical-lab/" class="btn btn-primary">Try Live Demo &nearr;</a>
-                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-lab">Preview</button>
-              </div>
+              <p>95 interactive Physics, Chemistry, Biology, and Calculus simulations.</p>
+              <a href="/practical-lab/" class="btn btn-slide">Open Practical Lab &nearr;</a>
             </div>
           </article>
 
-          <article class="card project-card" data-category="productivity" data-product-key="habit">
-            <div class="project-media">
-              <img src="/assets/screenshots/habit-tracker.png" alt="Screenshot of HabitTracker Pro daily streak dashboard" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="shot-placeholder" hidden>
-                <span class="shot-placeholder-tag">Screenshot Pending</span>
-                <span class="shot-placeholder-file">Add assets/screenshots/habit-tracker.png</span>
-              </div>
-              <div class="project-preview" id="preview-habit">
-                <p class="preview-heading">Inside HabitTracker Pro</p>
-                <ul class="preview-list">
-                  <li>Fast daily check-ins with streak counter</li>
-                  <li>Visual consistency heatmap across weeks</li>
-                  <li>Private on-device storage with zero login</li>
-                </ul>
+          <!-- 3. HabitTracker Pro -->
+          <article class="card project-slide" data-product-key="habit" data-accent="amber" style="--stack-i: 2;">
+            <div class="slide-visual">
+              <img src="/assets/screenshots/habit-tracker.png" alt="HabitTracker Pro daily streak tracker" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="slide-preview" hidden aria-hidden="true">
+                <div class="pv-chrome">
+                  <span class="pv-badge">Daily Check-Ins</span>
+                  <span class="pv-pill">Local Storage</span>
+                </div>
+                <div class="pv-habit-rows">
+                  <div class="pv-habit-row is-done"><span></span><i></i></div>
+                  <div class="pv-habit-row is-done"><span></span><i></i></div>
+                  <div class="pv-habit-row"><span></span><i></i></div>
+                </div>
+                <div class="pv-heatmap">
+                  <span class="hm-2"></span><span class="hm-3"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-3"></span><span class="hm-1"></span>
+                  <span class="hm-3"></span><span class="hm-2"></span><span class="hm-3"></span><span class="hm-2"></span><span class="hm-1"></span><span class="hm-3"></span><span class="hm-3"></span>
+                </div>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="text-accent project-cat">Productivity &amp; Focus</span>
-                <span class="chip">Live App</span>
-              </div>
+            <div class="slide-info">
+              <span class="slide-num">03 / 05</span>
               <h3>HabitTracker Pro</h3>
-              <p class="project-summary">A fast, zero-login daily habit and priority tracker that tracks consecutive streaks, visualizes consistency, and saves everything privately on your device.</p>
-              <div class="stack-list">
-                <span class="chip">Daily Check-Ins</span>
-                <span class="chip">Streak Analytics</span>
-                <span class="chip">Local Storage</span>
-              </div>
-              <div class="project-actions">
-                <a href="/habit-tracker/" class="btn btn-primary">Try Live Demo &nearr;</a>
-                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-habit">Preview</button>
-              </div>
+              <p>Zero-login daily check-ins, streaks, and consistency heatmap.</p>
+              <a href="/habit-tracker/" class="btn btn-slide">Open HabitTracker &nearr;</a>
             </div>
           </article>
 
-          <article class="card project-card" data-category="productivity" data-product-key="ekagrata">
-            <div class="project-media">
-              <img src="/assets/screenshots/ekagrata.png" alt="Screenshot of Ekagrata Focus System deep study timer" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="shot-placeholder" hidden>
-                <span class="shot-placeholder-tag">Screenshot Pending</span>
-                <span class="shot-placeholder-file">Add assets/screenshots/ekagrata.png</span>
-              </div>
-              <div class="project-preview" id="preview-ekagrata">
-                <p class="preview-heading">Inside Ekagrata Focus</p>
-                <ul class="preview-list">
-                  <li>Single-goal lock to eliminate task switching</li>
-                  <li>Calm, low-glare dark countdown interface</li>
-                  <li>Built for long distraction-free study sessions</li>
-                </ul>
+          <!-- 4. Ekagrata Focus System -->
+          <article class="card project-slide" data-product-key="ekagrata" data-accent="violet" style="--stack-i: 3;">
+            <div class="slide-visual">
+              <img src="/assets/screenshots/ekagrata.png" alt="Ekagrata Focus System study timer" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="slide-preview" hidden aria-hidden="true">
+                <div class="pv-chrome">
+                  <span class="pv-badge">Single-Goal Lock</span>
+                  <span class="pv-pill">Calm Dark UI</span>
+                </div>
+                <svg class="pv-focus-svg" viewBox="0 0 220 120" fill="none">
+                  <circle cx="110" cy="60" r="46" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>
+                  <circle cx="110" cy="60" r="34" stroke="currentColor" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="148 66" stroke-linecap="round"/>
+                  <circle cx="110" cy="60" r="14" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div class="pv-focus-bar">
+                  <div class="pv-line pv-line-md"></div>
+                  <span class="pv-pill">Focus Mode</span>
+                </div>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="text-accent project-cat">Productivity &amp; Focus</span>
-                <span class="chip">Live App</span>
-              </div>
-              <h3>Ekagrata Focus System</h3>
-              <p class="project-summary">A calm, distraction-free deep study timer designed around single-task concentration — set one clear goal, start the timer, and work without visual noise.</p>
-              <div class="stack-list">
-                <span class="chip">Precision Timer</span>
-                <span class="chip">Single-Goal Lock</span>
-                <span class="chip">Low-Glare UI</span>
-              </div>
-              <div class="project-actions">
-                <a href="/ekagrata/" class="btn btn-primary">Try Live Demo &nearr;</a>
-                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-ekagrata">Preview</button>
-              </div>
+            <div class="slide-info">
+              <span class="slide-num">04 / 05</span>
+              <h3>Ekagrata Focus</h3>
+              <p>Distraction-free study timer locked to one clear goal.</p>
+              <a href="/ekagrata/" class="btn btn-slide">Open Ekagrata &nearr;</a>
             </div>
           </article>
 
-          <article class="card project-card project-card-wide" data-category="behavioral" data-product-key="winter">
-            <div class="project-media">
-              <img src="/assets/screenshots/winter-arc.png" alt="Screenshot of Winter Arc multi-week sprint tracker" class="project-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-              <div class="shot-placeholder" hidden>
-                <span class="shot-placeholder-tag">Screenshot Pending</span>
-                <span class="shot-placeholder-file">Add assets/screenshots/winter-arc.png</span>
-              </div>
-              <div class="project-preview" id="preview-winter">
-                <p class="preview-heading">Inside Winter Arc</p>
-                <ul class="preview-list">
-                  <li>Structured multi-week discipline sprint tracker</li>
-                  <li>Daily quests &amp; weekly milestone checkpoints</li>
-                  <li>Clear visual progress bars to stay accountable</li>
-                </ul>
+          <!-- 5. Winter Arc -->
+          <article class="card project-slide" data-product-key="winter" data-accent="rose" style="--stack-i: 4;">
+            <div class="slide-visual">
+              <img src="/assets/screenshots/winter-arc.png" alt="Winter Arc multi-week sprint tracker" class="slide-shot" width="1200" height="750" loading="lazy" decoding="async" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+              <div class="slide-preview" hidden aria-hidden="true">
+                <div class="pv-chrome">
+                  <span class="pv-badge">Sprint Tracker</span>
+                  <span class="pv-pill">Daily Quests</span>
+                </div>
+                <div class="pv-arc-track">
+                  <span class="pv-arc-bar"><i style="transform: scaleX(0.68)"></i></span>
+                  <div class="pv-arc-nodes">
+                    <span class="is-done">W1</span>
+                    <span class="is-done">W4</span>
+                    <span class="is-done">W8</span>
+                    <span>W12</span>
+                  </div>
+                </div>
+                <div class="pv-habit-rows">
+                  <div class="pv-habit-row is-done"><span></span><i></i></div>
+                </div>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="text-accent project-cat">Behavioral Systems</span>
-                <span class="chip">Live App</span>
-              </div>
+            <div class="slide-info">
+              <span class="slide-num">05 / 05</span>
               <h3>Winter Arc</h3>
-              <p class="project-summary">A structured multi-week self-improvement sprint tracker that turns ambitious seasonal goals into daily quests, milestone checkpoints, and visual progress bars.</p>
-              <div class="stack-list">
-                <span class="chip">Daily Quests</span>
-                <span class="chip">Weekly Milestones</span>
-                <span class="chip">Progress Tracking</span>
-              </div>
-              <div class="project-actions">
-                <a href="/winter-arc/" class="btn btn-primary">Try Live Demo &nearr;</a>
-                <button type="button" class="btn btn-secondary preview-toggle" aria-expanded="false" aria-controls="preview-winter">Preview</button>
-              </div>
+              <p>Seasonal self-improvement sprints with daily quests and milestones.</p>
+              <a href="/winter-arc/" class="btn btn-slide">Open Winter Arc &nearr;</a>
             </div>
           </article>
+        </div>
+
+        <!-- Mobile Swipe Dots -->
+        <div class="deck-dots" id="projects-dots" role="tablist" aria-label="Choose app slide">
+          <button type="button" class="deck-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: CBT Test Studio" data-slide-index="0"></button>
+          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 2: Practical Lab" data-slide-index="1"></button>
+          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 3: HabitTracker Pro" data-slide-index="2"></button>
+          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 4: Ekagrata Focus" data-slide-index="3"></button>
+          <button type="button" class="deck-dot" role="tab" aria-selected="false" aria-label="Slide 5: Winter Arc" data-slide-index="4"></button>
         </div>
       </div>
     </section>
 
+    <!-- Services: Compact Visual Cards -->
     <section id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="services-heading">Engineering Practical Software &amp; Clear Web Experiences</h2>
-          <p class="section-lead">
-            Alongside our in-house digital products, ASVIRO Studio partners with educators, founders, and businesses to ship reliable software built for speed and usability.
-          </p>
+          <h2 id="services-heading">What We Build</h2>
+          <p class="section-lead">Fast, reliable software for educators, founders, and businesses.</p>
         </div>
 
-        <div class="capabilities-grid">
-          <article class="card capability-card">
-            <div>
-              <div class="cap-top">
-                <div class="cap-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-                  </svg>
-                </div>
-                <span class="cap-index">01 &bull; AI Systems</span>
-              </div>
-              <h3>AI Product Development</h3>
-              <p>Purpose-built AI integrations backed by strict validation, usage protection, and structured prompt workflows designed to assist users reliably.</p>
-              <ul class="cap-list">
-                <li>Domain-scoped AI study &amp; workflow assistants</li>
-                <li>Smart usage protection &amp; reliable response handling</li>
-                <li>Structured multi-turn context &amp; image analysis flows</li>
-              </ul>
-            </div>
-            <a href="#contact" class="cap-action" data-select-service="AI Product Development">Discuss AI Integration &rarr;</a>
-          </article>
+        <div class="compact-grid services-grid">
+          <a href="#contact" class="card visual-tile" data-select-service="AI Product Development">
+            <span class="tile-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            </span>
+            <h3>AI Systems</h3>
+            <p>Scoped AI assistants with safe validation.</p>
+          </a>
 
-          <article class="card capability-card">
-            <div>
-              <div class="cap-top">
-                <div class="cap-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                  </svg>
-                </div>
-                <span class="cap-index">02 &bull; EdTech</span>
-              </div>
-              <h3>Educational Technology</h3>
-              <p>Interactive learning environments, computer-based examination engines, and browser-native science simulations engineered to run smoothly on student devices.</p>
-              <ul class="cap-list">
-                <li>Computer-based test (CBT) platforms &amp; instant scoring</li>
-                <li>Interactive simulations for Physics, Chemistry &amp; Biology</li>
-                <li>Focused study timers and student accountability systems</li>
-              </ul>
-            </div>
-            <a href="#contact" class="cap-action" data-select-service="Educational Technology">Scope an EdTech Platform &rarr;</a>
-          </article>
+          <a href="#contact" class="card visual-tile" data-select-service="Educational Technology">
+            <span class="tile-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </span>
+            <h3>EdTech</h3>
+            <p>Exam engines and interactive science labs.</p>
+          </a>
 
-          <article class="card capability-card">
-            <div>
-              <div class="cap-top">
-                <div class="cap-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="3" y="4" width="18" height="16" rx="2"/>
-                    <path d="M3 9h18M8 14h4M8 17h8"/>
-                  </svg>
-                </div>
-                <span class="cap-index">03 &bull; Web Apps</span>
-              </div>
-              <h3>Web Application Development</h3>
-              <p>Lightweight, responsive browser applications, trackers, and interactive utilities crafted with clean design and offline-friendly persistence.</p>
-              <ul class="cap-list">
-                <li>Productivity, habit, and milestone tracking systems</li>
-                <li>Interactive frontend prototypes &amp; custom tools</li>
-                <li>Performance, accessibility, and responsive upgrades</li>
-              </ul>
-            </div>
-            <a href="#contact" class="cap-action" data-select-service="Web Application Development">Plan a Web Application &rarr;</a>
-          </article>
+          <a href="#contact" class="card visual-tile" data-select-service="Web Application Development">
+            <span class="tile-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 9h18M8 14h4M8 17h8"/>
+              </svg>
+            </span>
+            <h3>Web Apps</h3>
+            <p>Lightweight browser tools and trackers.</p>
+          </a>
 
-          <article class="card capability-card">
-            <div>
-              <div class="cap-top">
-                <div class="cap-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
-                  </svg>
-                </div>
-                <span class="cap-index">04 &bull; Business Web</span>
-              </div>
-              <h3>Business Website Development</h3>
-              <p>Clear, conversion-focused websites for coaching institutes, educators, startups, and local businesses built with strong typography and reliable enquiry forms.</p>
-              <ul class="cap-list">
-                <li>Institutional, coaching, and service company websites</li>
-                <li>Focused product &amp; program launch landing pages</li>
-                <li>Full-site UX, mobile responsiveness, and SEO upgrades</li>
-              </ul>
-            </div>
-            <a href="#contact" class="cap-action" data-select-service="Business Website Development">Build a Business Website &rarr;</a>
-          </article>
+          <a href="#contact" class="card visual-tile" data-select-service="Business Website Development">
+            <span class="tile-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
+              </svg>
+            </span>
+            <h3>Business Sites</h3>
+            <p>Clear, fast sites for institutes and startups.</p>
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- Process: 6 Compact Visual Stages + GSAP Progress Line -->
     <section id="process" aria-labelledby="process-heading">
       <div class="container">
         <div class="section-header">
-          <h2 id="process-heading">Six-Stage Delivery From Discovery to Production</h2>
-          <p class="section-lead">A structured, sequential workflow so you always know what is being designed, built, tested, and shipped next.</p>
+          <h2 id="process-heading">Six-Stage Process</h2>
+          <p class="section-lead">From first scope to live launch — clear at every step.</p>
         </div>
 
-        <div class="process-timeline" id="process-timeline">
+        <div class="process-wrap" id="process-timeline">
           <div class="process-rail" aria-hidden="true">
             <div class="process-rail-fill" id="process-progress-fill"></div>
           </div>
 
-          <ol class="process-list">
-            <li class="process-step">
-              <span class="step-marker" aria-hidden="true">01</span>
-              <div class="step-content">
-                <h3>Discovery</h3>
-                <p>Review your goals, target audience, core workflows, reference links, and existing content to establish a realistic, high-impact scope.</p>
+          <ol class="process-cards">
+            <li class="card process-tile">
+              <div class="process-head">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                  </svg>
+                </span>
+                <span class="step-num">01</span>
               </div>
+              <h3>Discovery</h3>
+              <p>Define goals and scope.</p>
             </li>
-            <li class="process-step">
-              <span class="step-marker" aria-hidden="true">02</span>
-              <div class="step-content">
-                <h3>Planning</h3>
-                <p>Define page hierarchy, user journeys, content structure, and clear deliverables before building the final product.</p>
+
+            <li class="card process-tile">
+              <div class="process-head">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                  </svg>
+                </span>
+                <span class="step-num">02</span>
               </div>
+              <h3>Planning</h3>
+              <p>Map flows and structure.</p>
             </li>
-            <li class="process-step">
-              <span class="step-marker" aria-hidden="true">03</span>
-              <div class="step-content">
-                <h3>Design</h3>
-                <p>Establish visual contrast, typography scales, accessible forms, and responsive mobile-first layouts tailored to your brand identity.</p>
+
+            <li class="card process-tile">
+              <div class="process-head">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                  </svg>
+                </span>
+                <span class="step-num">03</span>
               </div>
+              <h3>Design</h3>
+              <p>Craft mobile-first UI.</p>
             </li>
-            <li class="process-step">
-              <span class="step-marker" aria-hidden="true">04</span>
-              <div class="step-content">
-                <h3>Development</h3>
-                <p>Build fast, responsive user interfaces and reliable enquiry handling with high security and zero unnecessary bloat.</p>
+
+            <li class="card process-tile">
+              <div class="process-head">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                </span>
+                <span class="step-num">04</span>
               </div>
+              <h3>Development</h3>
+              <p>Ship clean, fast code.</p>
             </li>
-            <li class="process-step">
-              <span class="step-marker" aria-hidden="true">05</span>
-              <div class="step-content">
-                <h3>Testing</h3>
-                <p>Verify mobile and desktop viewports, keyboard navigation, form handling, link integrity, and search optimization.</p>
+
+            <li class="card process-tile">
+              <div class="process-head">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </span>
+                <span class="step-num">05</span>
               </div>
+              <h3>Testing</h3>
+              <p>Verify speed and access.</p>
             </li>
-            <li class="process-step">
-              <span class="step-marker" aria-hidden="true">06</span>
-              <div class="step-content">
-                <h3>Deployment</h3>
-                <p>Configure live production hosting, security headers, search indexing, and complete project handover.</p>
+
+            <li class="card process-tile">
+              <div class="process-head">
+                <span class="tile-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </span>
+                <span class="step-num">06</span>
               </div>
+              <h3>Deployment</h3>
+              <p>Launch securely on Vercel.</p>
             </li>
           </ol>
-        </div>
-
-        <div class="scope-note">
-          <strong>Transparent Project Arrangements:</strong> Third-party domain registration, paid hosting tiers, external email/AI subscriptions, and ongoing post-launch content maintenance are scoped transparently according to your project requirements.
         </div>
       </div>
     </section>
 
+    <!-- About: Minimal & Visual -->
     <section id="about" aria-labelledby="about-heading">
-      <div class="container about-layout">
-        <div class="about-copy">
-          <h2 id="about-heading">Useful Software Beats Decorative Noise</h2>
-          <p>ASVIRO Studio is an independent digital product and web engineering studio guided by a simple principle: <strong>Ideas into Intelligent Experiences</strong>.</p>
-          <p>Rather than shipping fragile templates or bloated interfaces, we focus on software that solves concrete problems — whether helping students practice computer-based exams, visualize 95 STEM laboratory experiments, maintain daily study focus, or represent a growing business online with clarity.</p>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="about-heading">Useful Over Decorative</h2>
+          <p class="section-lead">ASVIRO Studio turns ideas into fast, focused browser experiences.</p>
         </div>
 
-        <ul class="principles-list">
+        <ul class="principles-grid">
           <li class="principle-item">
-            <h3>Intentional Design</h3>
-            <p>Every page, interaction, and feature exists to serve a clear user goal.</p>
+            <h3>Intentional UI</h3>
+            <p>Every screen serves one clear goal.</p>
           </li>
           <li class="principle-item">
-            <h3>Security &amp; Reliability</h3>
-            <p>Built with strong input validation, spam protection, and dependable performance.</p>
+            <h3>Secure Defaults</h3>
+            <p>Validated forms and strict headers.</p>
           </li>
           <li class="principle-item">
-            <h3>Mobile-First Precision</h3>
-            <p>Engineered to perform smoothly on Android devices, iPhones, tablets, and desktop monitors.</p>
+            <h3>360px First</h3>
+            <p>Built for phones before desktops.</p>
           </li>
           <li class="principle-item">
             <h3>Honest Iteration</h3>
-            <p>Clear communication, transparent deliverables, and continuous refinement based on real usage.</p>
+            <p>Refined directly from real usage.</p>
           </li>
         </ul>
       </div>
     </section>
 
+    <!-- Contact -->
     <section id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid">
         <div>
-          <h2 id="contact-heading">Tell Us What You Are Building</h2>
-          <p class="section-lead">Whether you need a custom business or coaching website, a focused landing page, an interactive web tool, or an upgrade of an existing site, share your goals below.</p>
+          <h2 id="contact-heading">Start a Project</h2>
+          <p class="section-lead">Share your idea or link — direct reply via email.</p>
 
           <div class="card direct-box">
-            <div class="direct-label">Direct Studio Email</div>
-            <div class="email-row">
-              <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
-              <button type="button" class="btn btn-secondary btn-compact" id="copy-email-btn">Copy Email</button>
-            </div>
+            <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
+            <button type="button" class="btn btn-secondary btn-compact" id="copy-email-btn">Copy Email</button>
           </div>
-
-          <ul class="contact-checklist">
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Direct delivery to ASVIRO Studio with instant confirmation</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>Clear scope, timeline, and design recommendation</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg><span>No obligation — share an early idea or an existing URL</span></li>
-          </ul>
         </div>
 
         <form class="card contact-form" id="contact-form" action="/api/contact" method="POST" novalidate>
           <div class="form-row-2">
             <div class="field-group">
               <label for="contact-name">Your Name *</label>
-              <input type="text" class="input" id="contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="e.g., Aarav Sharma" aria-describedby="error-name">
+              <input type="text" class="input" id="contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Aarav Sharma" aria-describedby="error-name">
               <span class="field-error" id="error-name" role="alert"></span>
             </div>
             <div class="field-group">
-              <label for="contact-email">Email Address *</label>
+              <label for="contact-email">Email *</label>
               <input type="email" class="input" id="contact-email" name="email" required maxlength="160" autocomplete="email" placeholder="you@example.com" aria-describedby="error-email">
               <span class="field-error" id="error-email" role="alert"></span>
             </div>
@@ -650,23 +518,22 @@
               <label for="contact-service">Project Type *</label>
               <select class="input" id="contact-service" name="project_type" required>
                 <option value="Business Website Development">Business Website Development</option>
-                <option value="Educational Technology">Educational Technology Platform / Tool</option>
+                <option value="Educational Technology">Educational Technology</option>
                 <option value="Web Application Development">Web Application Development</option>
                 <option value="AI Product Development">AI Product Development</option>
                 <option value="Website Audit & Redesign">Website Audit &amp; Redesign</option>
-                <option value="Product Feedback / Collaboration">Product Feedback / Collaboration</option>
               </select>
             </div>
             <div class="field-group">
               <label for="contact-subject">Subject *</label>
-              <input type="text" class="input" id="contact-subject" name="subject" required minlength="2" maxlength="120" placeholder="e.g., Coaching website redesign" aria-describedby="error-subject">
+              <input type="text" class="input" id="contact-subject" name="subject" required minlength="2" maxlength="120" placeholder="Coaching site redesign" aria-describedby="error-subject">
               <span class="field-error" id="error-subject" role="alert"></span>
             </div>
           </div>
 
           <div class="field-group">
-            <label for="contact-message">Project Details &amp; Goals *</label>
-            <textarea class="input" id="contact-message" name="message" required minlength="10" maxlength="2500" placeholder="Describe what you want to build, your target users, any reference links, and your expected timeline..." aria-describedby="error-message"></textarea>
+            <label for="contact-message">Project Details *</label>
+            <textarea class="input" id="contact-message" name="message" required minlength="10" maxlength="2500" placeholder="What are you building and when do you need it?" aria-describedby="error-message"></textarea>
             <span class="field-error" id="error-message" role="alert"></span>
           </div>
 
@@ -679,7 +546,7 @@
           <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
           <button type="submit" class="btn btn-primary" id="contact-submit-btn">
-            <span class="btn-label">Send Project Enquiry &rarr;</span>
+            <span class="btn-label">Send Enquiry &rarr;</span>
             <span class="btn-spinner" aria-hidden="true"></span>
           </button>
         </form>
@@ -701,17 +568,17 @@
               <span class="brand-sub">Studio</span>
             </span>
           </a>
-          <p class="footer-tagline">Ideas into Intelligent Experiences. Designing and building practical educational platforms, productivity tools, and custom web applications.</p>
+          <p class="footer-tagline">Ideas into Intelligent Experiences.</p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Live Products</h3>
+          <h3 class="footer-heading">Live Apps</h3>
           <ul class="footer-links">
             <li><a href="/cbt/">ASVIRO CBT Test Studio</a></li>
             <li><a href="/practical-lab/">ASVIRO Practical Lab</a></li>
-            <li><a href="/practical-lab/experiments/">STEM Experiments Directory (95)</a></li>
+            <li><a href="/practical-lab/experiments/">STEM Experiments (95)</a></li>
             <li><a href="/habit-tracker/">HabitTracker Pro</a></li>
-            <li><a href="/ekagrata/">Ekagrata Focus System</a></li>
+            <li><a href="/ekagrata/">Ekagrata Focus</a></li>
             <li><a href="/winter-arc/">Winter Arc</a></li>
           </ul>
         </div>
@@ -719,19 +586,19 @@
         <div>
           <h3 class="footer-heading">Studio</h3>
           <ul class="footer-links">
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#projects">Apps</a></li>
             <li><a href="#services">Services</a></li>
-            <li><a href="#process">Development Process</a></li>
+            <li><a href="#process">Process</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#contact">Start a Project</a></li>
+            <li><a href="#contact">Contact</a></li>
             <li><a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="footer-year">2026</span> ASVIRO Studio. All rights reserved.</span>
-        <span>Ideas into Intelligent Experiences.</span>
+        <span>&copy; <span id="footer-year">2026</span> ASVIRO Studio</span>
+        <span>Built for speed &amp; clarity.</span>
       </div>
     </div>
   </footer>
