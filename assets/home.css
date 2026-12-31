@@ -1,7 +1,6 @@
 /* ==========================================================================
    ASVIRO Studio — Visual-First Slide-by-Slide Design System
    Unbounded (Headings) + Manrope (Body) | 1.25 Scale | 8pt Grid | 360px First
-   Animations strictly use transform and opacity only.
    ========================================================================== */
 
 :root {
@@ -60,7 +59,7 @@
   --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.55);
   --shadow-accent: 0 8px 24px rgba(79, 70, 229, 0.35);
 
-  /* Motion (transform & opacity only) */
+  /* Motion */
   --duration-fast: 160ms;
   --duration-base: 280ms;
   --duration-slow: 420ms;
@@ -189,7 +188,6 @@ p {
   transform: translateY(0);
 }
 
-/* Scroll Progress Bar — GPU transform: scaleX only */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -645,7 +643,6 @@ section {
    Projects: Mobile Swipeable Scroll-Snap Deck + Desktop Sticky Stacked Cards
    ========================================================================== */
 
-/* Mobile First (< 900px): Horizontal scroll-snap cards */
 .projects-deck {
   display: flex;
   gap: var(--space-3);
@@ -674,43 +671,36 @@ section {
   will-change: transform, opacity;
 }
 
-/* Per-Project Distinct Color Identity */
 .project-slide[data-accent="blue"] {
   --card-accent: #3B82F6;
-  --card-tint: rgba(59, 130, 246, 0.16);
   --card-border: rgba(59, 130, 246, 0.45);
   --card-btn-text: #FFFFFF;
 }
 
 .project-slide[data-accent="emerald"] {
   --card-accent: #10B981;
-  --card-tint: rgba(16, 185, 129, 0.16);
   --card-border: rgba(16, 185, 129, 0.45);
   --card-btn-text: #070A12;
 }
 
 .project-slide[data-accent="amber"] {
   --card-accent: #F59E0B;
-  --card-tint: rgba(245, 158, 11, 0.16);
   --card-border: rgba(245, 158, 11, 0.45);
   --card-btn-text: #070A12;
 }
 
 .project-slide[data-accent="violet"] {
   --card-accent: #8B5CF6;
-  --card-tint: rgba(139, 92, 246, 0.18);
   --card-border: rgba(139, 92, 246, 0.48);
   --card-btn-text: #FFFFFF;
 }
 
 .project-slide[data-accent="rose"] {
   --card-accent: #F43F5E;
-  --card-tint: rgba(244, 63, 94, 0.16);
   --card-border: rgba(244, 63, 94, 0.45);
   --card-btn-text: #FFFFFF;
 }
 
-/* Desktop (>= 900px): Sticky Stacked Visual Slides */
 @media (min-width: 900px) {
   .projects-deck {
     display: flex;
@@ -725,7 +715,7 @@ section {
     flex: none;
     position: sticky;
     top: calc(var(--header-height) + var(--space-4) + var(--stack-i, 0) * 16px);
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
     min-height: 440px;
   }
 }
@@ -733,28 +723,16 @@ section {
 .slide-visual {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--color-surface-2);
+  background: var(--color-bg);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
 }
 
 @media (min-width: 900px) {
   .slide-visual {
-    aspect-ratio: auto;
     border-bottom: none;
     border-right: 1px solid var(--color-border);
   }
-}
-
-.slide-shot {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--duration-slow) var(--ease-standard);
-}
-
-.project-slide:hover .slide-shot {
-  transform: scale(1.03);
 }
 
 .slide-info {
@@ -790,7 +768,6 @@ section {
   border-color: rgba(255, 255, 255, 0.16);
 }
 
-/* Mobile Pagination Dots */
 .deck-dots {
   display: flex;
   align-items: center;
@@ -828,280 +805,313 @@ section {
 }
 
 /* ==========================================================================
-   CSS / SVG App Previews (Shown Automatically When Screenshot Is Missing)
+   Inline 16:10 Isometric SVG Stage, Desktop 3D Tilt, Parallax & Animations
+   All looping motion pauses when off-screen or tab hidden.
    ========================================================================== */
 
-.slide-preview {
+.iso-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --px: 0px;
+  --py: 0px;
+}
+
+.iso-tilt {
   width: 100%;
   height: 100%;
-  padding: var(--space-4);
-  background:
-    radial-gradient(circle at 18% 20%, var(--card-tint) 0, transparent 58%),
-    var(--color-bg);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-3);
-  color: var(--card-accent);
+  transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transition: transform var(--duration-base) var(--ease-standard);
+  will-change: transform;
 }
 
-.slide-preview[hidden] {
-  display: none;
+.iso-stage.is-tilting .iso-tilt {
+  transition: transform 90ms linear;
 }
 
-.pv-chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.pv-badge {
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.pv-pill {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-text);
-  background: var(--card-tint);
-  border: 1px solid var(--card-border);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-pill);
-}
-
-.pv-line {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-}
-
-.pv-line-lg { width: 88%; }
-.pv-line-md { width: 62%; }
-
-/* 1. CBT Preview */
-.pv-cbt-layout {
-  display: grid;
-  grid-template-columns: 1.5fr 0.7fr;
-  gap: var(--space-3);
-  flex: 1;
-  align-items: center;
-}
-
-.pv-cbt-main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-}
-
-.pv-opts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.pv-opt {
-  padding: var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  font-weight: 700;
-}
-
-.pv-opt.is-active {
-  background: var(--card-tint);
-  border-color: var(--card-accent);
-  color: var(--color-text);
-}
-
-.pv-palette {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-}
-
-.pv-cell {
-  aspect-ratio: 1;
-  border-radius: var(--space-1);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-}
-
-.pv-cell.is-done {
-  background: rgba(16, 185, 129, 0.25);
-  border-color: rgba(16, 185, 129, 0.5);
-}
-
-.pv-cell.is-active {
-  background: var(--card-tint);
-  border-color: var(--card-accent);
-}
-
-/* 2. Practical Lab Preview */
-.pv-wave-svg {
-  width: 100%;
-  flex: 1;
-  min-height: 96px;
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2);
-}
-
-.pv-sliders {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
-}
-
-.pv-slider {
-  display: block;
-  height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-  overflow: hidden;
-}
-
-.pv-slider i {
-  display: block;
+.iso-svg {
   width: 100%;
   height: 100%;
-  background: var(--card-accent);
-  transform-origin: left center;
-}
-
-/* 3. HabitTracker Preview */
-.pv-habit-rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.pv-habit-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-}
-
-.pv-habit-row span {
-  width: 64%;
-  height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-}
-
-.pv-habit-row i {
-  width: 16px;
-  height: 16px;
-  border-radius: var(--space-1);
-  border: 2px solid var(--color-border-strong);
-}
-
-.pv-habit-row.is-done i {
-  background: var(--card-accent);
-  border-color: var(--card-accent);
-}
-
-.pv-heatmap {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: var(--space-2);
-}
-
-.pv-heatmap span {
-  height: 18px;
-  border-radius: var(--space-1);
-  background: var(--card-accent);
-}
-
-.hm-1 { opacity: 0.25; }
-.hm-2 { opacity: 0.55; }
-.hm-3 { opacity: 0.95; }
-
-/* 4. Ekagrata Preview */
-.pv-focus-svg {
-  width: 100%;
-  flex: 1;
-  min-height: 112px;
-}
-
-.pv-focus-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-}
-
-/* 5. Winter Arc Preview */
-.pv-arc-track {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-}
-
-.pv-arc-bar {
   display: block;
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-  overflow: hidden;
 }
 
-.pv-arc-bar i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--card-accent);
-  transform-origin: left center;
+.iso-layer {
+  transition: transform var(--duration-base) var(--ease-standard);
+  will-change: transform;
 }
 
-.pv-arc-nodes {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-2);
-  text-align: center;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--color-text-muted);
+.iso-stage.is-tilting .iso-layer {
+  transition: transform 90ms linear;
 }
 
-.pv-arc-nodes span {
-  padding: var(--space-1);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
+.iso-layer[data-depth="1"] {
+  transform: translate3d(calc(var(--px) * 0.4), calc(var(--py) * 0.4), 0);
 }
 
-.pv-arc-nodes span.is-done {
-  background: var(--card-tint);
-  border-color: var(--card-border);
-  color: var(--color-text);
+.iso-layer[data-depth="2"] {
+  transform: translate3d(calc(var(--px) * 1), calc(var(--py) * 1), 0);
+}
+
+.iso-layer[data-depth="3"] {
+  transform: translate3d(calc(var(--px) * 1.8), calc(var(--py) * 1.8), 0);
+}
+
+/* Scroll Draw-In (Safe if JS fails: visible by default unless html.iso-js is set) */
+html.iso-js .project-slide .iso-draw {
+  stroke-dasharray: var(--dash, 220);
+  stroke-dashoffset: var(--dash, 220);
+  opacity: 0.2;
+}
+
+html.iso-js .project-slide.is-drawn .iso-draw {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 900ms var(--ease-standard), opacity 420ms var(--ease-standard);
+}
+
+/* Pause all looping SVG animations by default; run only when in view & tab visible */
+.iso-svg .iso-float-slow,
+.iso-svg .cbt-bubble,
+.iso-svg .cbt-timer-arc,
+.iso-svg .lab-current,
+.iso-svg .lab-bubble,
+.iso-svg .lab-dna-spin,
+.iso-svg .habit-tick,
+.iso-svg .habit-flame,
+.iso-svg .habit-spark,
+.iso-svg .ekagrata-orb-wrap,
+.iso-svg .ekagrata-halo,
+.iso-svg .ekagrata-timer-arc,
+.iso-svg .ek-wave,
+.iso-svg .winter-path-lit,
+.iso-svg .winter-summit-pulse,
+.iso-svg .winter-snow {
+  animation-play-state: paused;
+}
+
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .iso-float-slow,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .cbt-bubble,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .cbt-timer-arc,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .lab-current,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .lab-bubble,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .lab-dna-spin,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .habit-tick,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .habit-flame,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .habit-spark,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .ekagrata-orb-wrap,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .ekagrata-halo,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .ekagrata-timer-arc,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .ek-wave,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .winter-path-lit,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .winter-summit-pulse,
+html:not(.is-page-hidden) .project-slide.is-inview .iso-svg .winter-snow {
+  animation-play-state: running;
+}
+
+.iso-float-slow {
+  animation: isoFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes isoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* 1. CBT Animations: Sequential Answer Bubbles & Countdown Ring */
+.cbt-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cbtBubbleFill 4.8s ease-in-out infinite;
+}
+
+.cbt-b1 { animation-delay: 0s; }
+.cbt-b2 { animation-delay: 0.9s; }
+.cbt-b3 { animation-delay: 1.8s; }
+.cbt-b4 { animation-delay: 2.7s; }
+
+@keyframes cbtBubbleFill {
+  0%, 12% { opacity: 0; transform: scale(0.3); }
+  22%, 82% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(0.3); }
+}
+
+.cbt-timer-arc {
+  animation: cbtTimerSweep 6s linear infinite;
+}
+
+@keyframes cbtTimerSweep {
+  0% { stroke-dashoffset: 214; }
+  80% { stroke-dashoffset: 38; }
+  100% { stroke-dashoffset: 214; }
+}
+
+/* 2. Practical Lab Animations: Moving Current, Flask Bubbles, Rotating DNA */
+.lab-current {
+  animation: labCurrentFlow 2.6s linear infinite;
+}
+
+.lab-current-2 {
+  animation-duration: 3.1s;
+  animation-delay: -1.1s;
+}
+
+@keyframes labCurrentFlow {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+
+.lab-bubble {
+  animation: labBubbleRise 3.2s ease-in infinite;
+}
+
+.lab-bub-1 { animation-delay: 0s; }
+.lab-bub-2 { animation-delay: 0.8s; }
+.lab-bub-3 { animation-delay: 1.6s; }
+.lab-bub-4 { animation-delay: 2.2s; }
+
+@keyframes labBubbleRise {
+  0% { transform: translateY(10px) scale(0.7); opacity: 0; }
+  25% { opacity: 0.95; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(-48px) scale(1.1); opacity: 0; }
+}
+
+.lab-dna-spin {
+  animation: labDnaRotate 4.4s ease-in-out infinite;
+}
+
+@keyframes labDnaRotate {
+  0%, 100% { transform: scaleX(1) translateY(0); }
+  25% { transform: scaleX(0.45) translateY(-4px); }
+  50% { transform: scaleX(1) translateY(0); }
+  75% { transform: scaleX(0.45) translateY(4px); }
+}
+
+/* 3. HabitTracker Animations: Ticking Checkmarks & Growing Streak Flame */
+.habit-tick {
+  stroke-dasharray: 42;
+  animation: habitTickDraw 4.5s ease-in-out infinite;
+}
+
+.habit-t1 { animation-delay: 0s; }
+.habit-t2 { animation-delay: 0.9s; }
+.habit-t3 { animation-delay: 1.8s; }
+
+@keyframes habitTickDraw {
+  0%, 10% { stroke-dashoffset: 42; opacity: 0.25; }
+  24%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  94%, 100% { stroke-dashoffset: 42; opacity: 0.25; }
+}
+
+.habit-flame {
+  animation: habitFlameGrow 3.4s ease-in-out infinite;
+}
+
+@keyframes habitFlameGrow {
+  0%, 100% { transform: scale(0.92, 0.9); }
+  50% { transform: scale(1.07, 1.12); }
+}
+
+.habit-spark {
+  animation: habitSparkRise 2.8s ease-out infinite;
+}
+
+.habit-sp-1 { animation-delay: 0s; }
+.habit-sp-2 { animation-delay: 0.9s; }
+.habit-sp-3 { animation-delay: 1.7s; }
+
+@keyframes habitSparkRise {
+  0% { transform: translateY(16px); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translateY(-28px); opacity: 0; }
+}
+
+/* 4. Ekagrata Animations: Breathing Orb, Circular Timer & Sound Waves */
+.ekagrata-orb-wrap {
+  animation: ekOrbBreathe 4.6s ease-in-out infinite;
+}
+
+@keyframes ekOrbBreathe {
+  0%, 100% { transform: scale(0.94) translateY(0); }
+  50% { transform: scale(1.08) translateY(-6px); }
+}
+
+.ekagrata-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ekHaloPulse 4.6s ease-in-out infinite;
+}
+
+@keyframes ekHaloPulse {
+  0%, 100% { opacity: 0.14; transform: scale(0.95); }
+  50% { opacity: 0.34; transform: scale(1.12); }
+}
+
+.ekagrata-timer-arc {
+  animation: ekTimerLoop 7s linear infinite;
+}
+
+@keyframes ekTimerLoop {
+  0% { stroke-dashoffset: 520; }
+  80% { stroke-dashoffset: 90; }
+  100% { stroke-dashoffset: 520; }
+}
+
+.ek-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ekWavePulse 2.4s ease-in-out infinite;
+}
+
+.ek-w1 { animation-delay: 0s; }
+.ek-w2 { animation-delay: 0.35s; }
+.ek-w3 { animation-delay: 0.7s; }
+.ek-w4 { animation-delay: 1.05s; }
+
+@keyframes ekWavePulse {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.45; }
+  50% { transform: scaleY(1.15); opacity: 0.95; }
+}
+
+/* 5. Winter Arc Animations: Summit Path Lighting & Falling Snow */
+.winter-path-lit {
+  animation: winterPathClimb 5.2s ease-in-out infinite;
+}
+
+@keyframes winterPathClimb {
+  0%, 10% { stroke-dashoffset: 330; }
+  68%, 88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 330; }
+}
+
+.winter-summit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: winterSummitGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes winterSummitGlow {
+  0%, 100% { transform: scale(0.8); opacity: 0.25; }
+  50% { transform: scale(1.45); opacity: 0.7; }
+}
+
+.winter-snow {
+  animation: winterSnowFall 5.4s linear infinite;
+}
+
+.ws-1 { animation-delay: 0s; }
+.ws-2 { animation-delay: -0.9s; animation-duration: 4.8s; }
+.ws-3 { animation-delay: -1.8s; animation-duration: 5.8s; }
+.ws-4 { animation-delay: -2.6s; animation-duration: 4.6s; }
+.ws-5 { animation-delay: -3.4s; animation-duration: 5.5s; }
+.ws-6 { animation-delay: -1.2s; animation-duration: 5.1s; }
+.ws-7 { animation-delay: -2.9s; animation-duration: 4.9s; }
+.ws-8 { animation-delay: -4.1s; animation-duration: 5.6s; }
+
+@keyframes winterSnowFall {
+  0% { transform: translate3d(0, -18px, 0); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.75; }
+  100% { transform: translate3d(-24px, 240px, 0); opacity: 0; }
 }
 
 /* ==========================================================================
@@ -1157,7 +1167,6 @@ section {
   flex-shrink: 0;
 }
 
-/* Process Cards + GSAP Progress Line */
 .process-wrap {
   position: relative;
 }
@@ -1438,6 +1447,16 @@ section {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html.iso-js .project-slide .iso-draw {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .iso-tilt,
+  .iso-layer {
+    transform: none !important;
   }
 
   *, *::before, *::after {
