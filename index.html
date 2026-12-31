@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASVIRO Studio — Ideas into Intelligent Experiences | Digital Product Studio</title>
+  <title>ASVIRO Studio — Ideas into Intelligent Experiences | Creative Digital Studio</title>
   <meta name="description" content="ASVIRO Studio designs and builds intelligent educational platforms, computer-based testing systems, interactive STEM simulations, productivity tools, and custom business websites.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#06080F">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASVIRO Studio">
   <meta property="og:title" content="ASVIRO Studio — Ideas into Intelligent Experiences.">
-  <meta property="og:description" content="We design and build digital products that turn ambitious ideas into useful experiences.">
+  <meta property="og:description" content="Turning ambitious ideas into intelligent digital products.">
   <meta property="og:url" content="https://asviro-studio.vercel.app/">
   <meta property="og:image" content="https://asviro-studio.vercel.app/logo.png">
 
@@ -77,14 +77,21 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="#projects" class="nav-link">Work</a>
-        <a href="#about" class="nav-link">Studio</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#process" class="nav-link">Process</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#projects" class="nav-link is-magnetic" data-cursor="action">Work</a>
+        <a href="#ecosystem" class="nav-link is-magnetic" data-cursor="action">Ecosystem</a>
+        <a href="#services" class="nav-link is-magnetic" data-cursor="action">Capabilities</a>
+        <a href="#process" class="nav-link is-magnetic" data-cursor="action">Process</a>
+        <a href="#about" class="nav-link is-magnetic" data-cursor="action">Studio</a>
+        <a href="#contact" class="nav-link is-magnetic" data-cursor="action">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Enable subtle UI sound effects" title="Toggle subtle UI sound">
+          <span class="sound-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="sound-label">SFX</span>
+        </button>
         <a href="#contact" class="btn btn-primary header-cta is-magnetic" data-cursor="action">Start a Project</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
           <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
@@ -99,10 +106,11 @@
   <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <ul class="mobile-nav-list">
       <li><a href="#projects" class="mobile-nav-link"><span>01</span>Selected Work</a></li>
-      <li><a href="#about" class="mobile-nav-link"><span>02</span>Studio Identity</a></li>
-      <li><a href="#services" class="mobile-nav-link"><span>03</span>Services</a></li>
+      <li><a href="#ecosystem" class="mobile-nav-link"><span>02</span>Ecosystem</a></li>
+      <li><a href="#services" class="mobile-nav-link"><span>03</span>Capabilities</a></li>
       <li><a href="#process" class="mobile-nav-link"><span>04</span>Process</a></li>
-      <li><a href="#contact" class="mobile-nav-link"><span>05</span>Contact</a></li>
+      <li><a href="#about" class="mobile-nav-link"><span>05</span>Studio</a></li>
+      <li><a href="#contact" class="mobile-nav-link"><span>06</span>Contact</a></li>
     </ul>
     <div class="mobile-nav-footer">
       <a href="#contact" class="btn btn-primary">Start a Project</a>
@@ -110,39 +118,41 @@
     </div>
   </div>
 
-  <!-- Desktop Animated Section Indicator -->
+  <!-- Desktop Animated Section Rail -->
   <nav class="section-rail" id="section-rail" aria-label="Section progress">
     <a href="#hero" class="rail-item is-active" data-section="hero" aria-label="Hero section"><span>01</span></a>
     <a href="#projects" class="rail-item" data-section="projects" aria-label="Projects section"><span>02</span></a>
-    <a href="#about" class="rail-item" data-section="about" aria-label="Studio identity section"><span>03</span></a>
-    <a href="#services" class="rail-item" data-section="services" aria-label="Services section"><span>04</span></a>
+    <a href="#ecosystem" class="rail-item" data-section="ecosystem" aria-label="Ecosystem section"><span>03</span></a>
+    <a href="#services" class="rail-item" data-section="services" aria-label="Capabilities section"><span>04</span></a>
     <a href="#process" class="rail-item" data-section="process" aria-label="Process section"><span>05</span></a>
-    <a href="#contact" class="rail-item" data-section="contact" aria-label="Contact section"><span>06</span></a>
+    <a href="#about" class="rail-item" data-section="about" aria-label="Studio identity section"><span>06</span></a>
+    <a href="#contact" class="rail-item" data-section="contact" aria-label="Contact section"><span>07</span></a>
   </nav>
 
   <main id="main-content">
     <!-- SECTION 01 — CINEMATIC HERO EXPERIENCE -->
     <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="hero-arch-grid" aria-hidden="true"></div>
+      <div class="hero-arch-grid" id="hero-arch-grid" aria-hidden="true"></div>
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
       <div class="hero-3d-backdrop" id="hero-3d-backdrop" aria-hidden="true">
         <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
         <div class="hero-3d-fallback" id="hero-3d-fallback">
           <svg class="hero-fallback-geo" viewBox="0 0 500 500" fill="none">
-            <circle cx="250" cy="250" r="190" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1"/>
-            <circle cx="250" cy="250" r="134" stroke="#8B5CF6" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8"/>
-            <polygon points="250,74 402,162 402,338 250,426 98,338 98,162" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.2"/>
-            <polygon points="250,126 358,188 358,312 250,374 142,312 142,188" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1"/>
-            <line x1="250" y1="74" x2="250" y2="426" stroke="#38BDF8" stroke-opacity="0.12"/>
-            <line x1="98" y1="162" x2="402" y2="338" stroke="#38BDF8" stroke-opacity="0.12"/>
-            <line x1="402" y1="162" x2="98" y2="338" stroke="#38BDF8" stroke-opacity="0.12"/>
+            <circle cx="250" cy="250" r="196" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1"/>
+            <circle cx="250" cy="250" r="142" stroke="#8B5CF6" stroke-opacity="0.26" stroke-width="1" stroke-dasharray="6 8"/>
+            <polygon points="250,68 408,159 408,341 250,432 92,341 92,159" stroke="#3B82F6" stroke-opacity="0.4" stroke-width="1.2"/>
+            <polygon points="250,124 358,186 358,314 250,376 142,314 142,186" stroke="#22D3EE" stroke-opacity="0.34" stroke-width="1"/>
+            <line x1="250" y1="68" x2="250" y2="432" stroke="#38BDF8" stroke-opacity="0.14"/>
+            <line x1="92" y1="159" x2="408" y2="341" stroke="#38BDF8" stroke-opacity="0.14"/>
+            <line x1="408" y1="159" x2="92" y2="341" stroke="#38BDF8" stroke-opacity="0.14"/>
           </svg>
         </div>
       </div>
 
       <div class="container hero-inner">
         <div class="hero-meta hero-entrance">
-          <span class="meta-index">01 // CREATIVE TECHNOLOGY STUDIO</span>
-          <span aria-hidden="true">5 LIVE PRODUCTS &bull; WEBGL &bull; EDTECH</span>
+          <span class="meta-index">01 // ASVIRO STUDIO</span>
+          <span aria-hidden="true">IDEAS INTO INTELLIGENT EXPERIENCES</span>
         </div>
 
         <div class="hero-wordmark" aria-hidden="true">
@@ -151,12 +161,13 @@
 
         <div class="hero-bottom">
           <div class="hero-copy">
-            <h1 id="hero-heading" class="hero-headline hero-entrance">
-              <span class="line-mask"><span class="line-inner">Ideas into Intelligent</span></span>
-              <span class="line-mask"><span class="line-inner text-cyan">Experiences.</span></span>
+            <h1 id="hero-heading" class="hero-headline">
+              <span class="line-mask"><span class="line-inner">WE CREATE</span></span>
+              <span class="line-mask"><span class="line-inner">DIGITAL</span></span>
+              <span class="line-mask"><span class="line-inner text-cyan">EXPERIENCES.</span></span>
             </h1>
             <p class="hero-lead hero-entrance">
-              We design and build digital products that turn ambitious ideas into useful experiences.
+              Turning ambitious ideas into intelligent digital products.
             </p>
           </div>
 
@@ -165,10 +176,15 @@
             <a href="#contact" class="btn btn-secondary is-magnetic" data-cursor="action">Start a Project</a>
           </div>
         </div>
+
+        <a href="#projects" class="hero-scroll-cue hero-entrance" aria-label="Scroll down to selected projects">
+          <span class="scroll-cue-label">SCROLL</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
-    <!-- SECTION 02 — STAGGERED EDITORIAL PROJECT SHOWCASE -->
+    <!-- SECTION 02 — IMMERSIVE EDITORIAL PROJECT SHOWCASE -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-head-editorial">
@@ -178,12 +194,12 @@
 
         <div class="projects-editorial" id="projects-list" role="region" aria-label="Five live ASVIRO products">
           <!-- 01. ASVIRO CBT -->
-          <article class="project-showcase layout-left" data-product-key="cbt" data-accent="blue">
+          <article class="project-showcase layout-left ratio-wide" data-product-key="cbt" data-accent="blue">
             <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="cbt-svg-title cbt-svg-desc">
-                  <title id="cbt-svg-title">ASVIRO CBT isometric architectural illustration</title>
-                  <desc id="cbt-svg-desc">Isometric exam terminal with countdown timer ring and answer bubbles filling sequentially.</desc>
+                  <title id="cbt-svg-title">ASVIRO CBT isometric examination illustration</title>
+                  <desc id="cbt-svg-desc">Isometric computer-based examination screen with countdown timer ring and answer bubbles filling sequentially.</desc>
                   <defs>
                     <linearGradient id="cbt-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#0B1328"/>
@@ -286,20 +302,20 @@
               <span class="project-index" aria-hidden="true">01</span>
               <span class="project-tag">ASSESSMENT PLATFORM</span>
               <h3 class="project-title">ASVIRO CBT</h3>
-              <p class="project-desc">Timed mock examinations, custom test papers, and AI Study Coach.</p>
+              <p class="project-desc">Timed computer-based examinations, custom test papers, analytics, and AI Study Coach.</p>
               <a href="/cbt/" class="project-link is-magnetic" data-cursor="action">
-                <span>Launch Project</span>
+                <span>Explore Project</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </div>
           </article>
 
-          <!-- 02. ASVIRO Practical Lab -->
-          <article class="project-showcase layout-right" data-product-key="lab" data-accent="cyan">
+          <!-- 02. Practical Lab -->
+          <article class="project-showcase layout-right ratio-balanced" data-product-key="lab" data-accent="cyan">
             <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="lab-svg-title lab-svg-desc">
-                  <title id="lab-svg-title">ASVIRO Practical Lab isometric architectural illustration</title>
+                  <title id="lab-svg-title">Practical Lab isometric scientific illustration</title>
                   <desc id="lab-svg-desc">Isometric STEM bench featuring a bubbling conical flask, animated circuit current, and rotating DNA helix.</desc>
                   <defs>
                     <linearGradient id="lab-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
@@ -400,21 +416,21 @@
             <div class="project-meta">
               <span class="project-index" aria-hidden="true">02</span>
               <span class="project-tag">95 STEM SIMULATIONS</span>
-              <h3 class="project-title">ASVIRO Practical Lab</h3>
-              <p class="project-desc">Interactive Physics, Chemistry, Biology, and Calculus experiments in the browser.</p>
+              <h3 class="project-title">Practical Lab</h3>
+              <p class="project-desc">Interactive Physics, Chemistry, Biology, and Calculus experiments running live in the browser.</p>
               <a href="/practical-lab/" class="project-link is-magnetic" data-cursor="action">
-                <span>Launch Project</span>
+                <span>Explore Project</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </div>
           </article>
 
-          <!-- 03. ASVIRO HabitTracker -->
-          <article class="project-showcase layout-left" data-product-key="habit" data-accent="indigo">
+          <!-- 03. HabitOS -->
+          <article class="project-showcase layout-left ratio-compact" data-product-key="habit" data-accent="indigo">
             <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="habit-svg-title habit-svg-desc">
-                  <title id="habit-svg-title">ASVIRO HabitTracker isometric architectural illustration</title>
+                  <title id="habit-svg-title">HabitOS isometric productivity illustration</title>
                   <desc id="habit-svg-desc">Isometric stacked checklist blocks ticking sequentially beside a rising electric-blue and cyan streak flame.</desc>
                   <defs>
                     <linearGradient id="habit-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
@@ -518,22 +534,22 @@
             <div class="project-meta">
               <span class="project-index" aria-hidden="true">03</span>
               <span class="project-tag">LOCAL-FIRST HABIT SYSTEM</span>
-              <h3 class="project-title">ASVIRO HabitTracker</h3>
-              <p class="project-desc">Zero-login daily check-ins, streak momentum, and consistency heatmaps.</p>
+              <h3 class="project-title">HabitOS</h3>
+              <p class="project-desc">Zero-login daily check-ins, calendar progress visualization, and streak momentum.</p>
               <a href="/habit-tracker/" class="project-link is-magnetic" data-cursor="action">
-                <span>Launch Project</span>
+                <span>Explore Project</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </div>
           </article>
 
-          <!-- 04. ASVIRO Ekagrata -->
-          <article class="project-showcase layout-right" data-product-key="ekagrata" data-accent="violet">
+          <!-- 04. Ekagrata -->
+          <article class="project-showcase layout-right ratio-wide" data-product-key="ekagrata" data-accent="violet">
             <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="ekagrata-svg-title ekagrata-svg-desc">
-                  <title id="ekagrata-svg-title">ASVIRO Ekagrata isometric architectural illustration</title>
-                  <desc id="ekagrata-svg-desc">Isometric violet sanctuary featuring a breathing focus orb, circular countdown timer ring, and ambient sound waves.</desc>
+                  <title id="ekagrata-svg-title">Ekagrata isometric focus workspace illustration</title>
+                  <desc id="ekagrata-svg-desc">Isometric violet focus sanctuary featuring a breathing focus orb, circular countdown timer ring, and ambient sound waves.</desc>
                   <defs>
                     <linearGradient id="ekagrata-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stop-color="#130D26"/>
@@ -620,21 +636,21 @@
             <div class="project-meta">
               <span class="project-index" aria-hidden="true">04</span>
               <span class="project-tag">DEEP FOCUS ENGINE</span>
-              <h3 class="project-title">ASVIRO Ekagrata</h3>
-              <p class="project-desc">Distraction-free study sessions locked to one clear objective.</p>
+              <h3 class="project-title">Ekagrata</h3>
+              <p class="project-desc">Minimal digital workspace for distraction-free study sessions locked to one clear goal.</p>
               <a href="/ekagrata/" class="project-link is-magnetic" data-cursor="action">
-                <span>Launch Project</span>
+                <span>Explore Project</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </div>
           </article>
 
-          <!-- 05. ASVIRO Winter Arc -->
-          <article class="project-showcase layout-left" data-product-key="winter" data-accent="ice">
+          <!-- 05. Winter Arc -->
+          <article class="project-showcase layout-left ratio-balanced" data-product-key="winter" data-accent="ice">
             <div class="project-visual iso-stage" data-cursor="view">
               <div class="iso-tilt">
                 <svg class="iso-svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="winter-svg-title winter-svg-desc">
-                  <title id="winter-svg-title">ASVIRO Winter Arc isometric architectural illustration</title>
+                  <title id="winter-svg-title">Winter Arc isometric personal growth illustration</title>
                   <desc id="winter-svg-desc">Isometric snowy mountain peak under falling snow with a glowing icy-cyan trail lighting up to the summit.</desc>
                   <defs>
                     <linearGradient id="winter-bg-grad" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
@@ -726,11 +742,11 @@
 
             <div class="project-meta">
               <span class="project-index" aria-hidden="true">05</span>
-              <span class="project-tag">SEASONAL SPRINT PROTOCOL</span>
-              <h3 class="project-title">ASVIRO Winter Arc</h3>
-              <p class="project-desc">Structured multi-week transformation sprints with daily quests and milestones.</p>
+              <span class="project-tag">PERSONAL GROWTH PROTOCOL</span>
+              <h3 class="project-title">Winter Arc</h3>
+              <p class="project-desc">Structured multi-week transformation dashboard with daily quests, timelines, and milestones.</p>
               <a href="/winter-arc/" class="project-link is-magnetic" data-cursor="action">
-                <span>Launch Project</span>
+                <span>Explore Project</span>
                 <span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </div>
@@ -739,18 +755,219 @@
       </div>
     </section>
 
-    <!-- SECTION 04 — STUDIO IDENTITY (ASYMMETRIC EDITORIAL + ANIMATED GEOMETRY) -->
+    <!-- SECTION 03 — INTERACTIVE ASVIRO ECOSYSTEM -->
+    <section id="ecosystem" class="ecosystem-section" aria-labelledby="ecosystem-heading">
+      <div class="container">
+        <div class="section-head-editorial">
+          <span class="section-kicker">03 // CONNECTED ARCHITECTURE</span>
+          <h2 id="ecosystem-heading" class="reveal-title">ONE STUDIO. <span class="text-cyan">MULTIPLE DIGITAL EXPERIENCES.</span></h2>
+        </div>
+
+        <div class="ecosystem-layout" id="ecosystem-stage">
+          <div class="ecosystem-map" aria-label="Interactive ASVIRO product ecosystem map">
+            <!-- SVG connection lines (Desktop constellation) -->
+            <svg class="eco-lines" viewBox="0 0 600 460" fill="none" aria-hidden="true">
+              <circle cx="300" cy="230" r="165" stroke="#38BDF8" stroke-opacity="0.12" stroke-dasharray="4 6"/>
+              <line class="eco-line is-active" data-eco-line="cbt" x1="300" y1="230" x2="300" y2="54" stroke="#3B82F6" stroke-width="1.6"/>
+              <line class="eco-line" data-eco-line="lab" x1="300" y1="230" x2="504" y2="146" stroke="#22D3EE" stroke-width="1.6"/>
+              <line class="eco-line" data-eco-line="habit" x1="300" y1="230" x2="462" y2="368" stroke="#6366F1" stroke-width="1.6"/>
+              <line class="eco-line" data-eco-line="ekagrata" x1="300" y1="230" x2="138" y2="368" stroke="#8B5CF6" stroke-width="1.6"/>
+              <line class="eco-line" data-eco-line="winter" x1="300" y1="230" x2="96" y2="146" stroke="#38BDF8" stroke-width="1.6"/>
+            </svg>
+
+            <div class="eco-core" aria-hidden="true">
+              <span class="eco-core-ring"></span>
+              <span class="eco-core-label">ASVIRO</span>
+              <span class="eco-core-sub">CORE</span>
+            </div>
+
+            <div class="eco-nodes" role="tablist" aria-label="Select an ASVIRO product node">
+              <button type="button" class="eco-node node-cbt is-active" data-eco-node="cbt" role="tab" aria-selected="true" aria-controls="eco-detail" data-cursor="action">
+                <span class="eco-node-num">01</span>
+                <span class="eco-node-name">ASVIRO CBT</span>
+              </button>
+              <button type="button" class="eco-node node-lab" data-eco-node="lab" role="tab" aria-selected="false" aria-controls="eco-detail" data-cursor="action">
+                <span class="eco-node-num">02</span>
+                <span class="eco-node-name">Practical Lab</span>
+              </button>
+              <button type="button" class="eco-node node-habit" data-eco-node="habit" role="tab" aria-selected="false" aria-controls="eco-detail" data-cursor="action">
+                <span class="eco-node-num">03</span>
+                <span class="eco-node-name">HabitOS</span>
+              </button>
+              <button type="button" class="eco-node node-ekagrata" data-eco-node="ekagrata" role="tab" aria-selected="false" aria-controls="eco-detail" data-cursor="action">
+                <span class="eco-node-num">04</span>
+                <span class="eco-node-name">Ekagrata</span>
+              </button>
+              <button type="button" class="eco-node node-winter" data-eco-node="winter" role="tab" aria-selected="false" aria-controls="eco-detail" data-cursor="action">
+                <span class="eco-node-num">05</span>
+                <span class="eco-node-name">Winter Arc</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="eco-detail" id="eco-detail" role="tabpanel" aria-live="polite">
+            <span class="eco-detail-kicker" id="eco-detail-cat">01 // ASSESSMENT PLATFORM</span>
+            <h3 class="eco-detail-title" id="eco-detail-title">ASVIRO CBT</h3>
+            <p class="eco-detail-desc" id="eco-detail-desc">Full computer-based examination engine with timed mocks, custom paper imports, result breakdown, and AI Study Coach.</p>
+            <div class="eco-detail-foot">
+              <span class="eco-detail-route" id="eco-detail-route">/cbt/</span>
+              <a href="/cbt/" class="btn btn-primary is-magnetic" id="eco-detail-link" data-cursor="action">Launch System &nearr;</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATIVE TYPOGRAPHY MARQUEE STRIP -->
+    <div class="marquee-band" id="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-solid">DESIGN</span>
+          <span class="marquee-dot">&bull;</span>
+          <span class="marquee-outline">DEVELOP</span>
+          <span class="marquee-dot">&bull;</span>
+          <span class="marquee-solid">INNOVATE</span>
+          <span class="marquee-dot">&bull;</span>
+          <span class="marquee-outline">CREATE</span>
+          <span class="marquee-dot">&bull;</span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-solid">DESIGN</span>
+          <span class="marquee-dot">&bull;</span>
+          <span class="marquee-outline">DEVELOP</span>
+          <span class="marquee-dot">&bull;</span>
+          <span class="marquee-solid">INNOVATE</span>
+          <span class="marquee-dot">&bull;</span>
+          <span class="marquee-outline">CREATE</span>
+          <span class="marquee-dot">&bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 04 — STUDIO CAPABILITIES -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head-editorial">
+          <span class="section-kicker">04 // CAPABILITIES</span>
+          <h2 id="services-heading" class="reveal-title">What We Craft.</h2>
+        </div>
+
+        <ul class="services-editorial">
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Web Development" data-cursor="action">
+              <span class="service-num">01</span>
+              <span class="service-symbol" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg>
+              </span>
+              <span class="service-name">Web Development</span>
+              <span class="service-scope">High-speed architecture &amp; production web apps</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Digital Product Design" data-cursor="action">
+              <span class="service-num">02</span>
+              <span class="service-symbol" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="18" height="8"/></svg>
+              </span>
+              <span class="service-name">Digital Product Design</span>
+              <span class="service-scope">End-to-end systems, dashboards &amp; learning tools</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Interactive Experiences" data-cursor="action">
+              <span class="service-num">03</span>
+              <span class="service-symbol" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/><line x1="22" y1="8.5" x2="12" y2="12"/><line x1="2" y1="8.5" x2="12" y2="12"/></svg>
+              </span>
+              <span class="service-name">Interactive Experiences</span>
+              <span class="service-scope">Motion choreography, WebGL &amp; STEM simulations</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="UI/UX Design" data-cursor="action">
+              <span class="service-num">04</span>
+              <span class="service-symbol" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="service-name">UI/UX Design</span>
+              <span class="service-scope">Design systems, typography &amp; intuitive flows</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="service-row">
+            <a href="#contact" class="service-row-link" data-select-service="Creative Technology" data-cursor="action">
+              <span class="service-num">05</span>
+              <span class="service-symbol" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </span>
+              <span class="service-name">Creative Technology</span>
+              <span class="service-scope">Browser engineering, SVG craft &amp; AI integrations</span>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — CREATIVE PROCESS TIMELINE -->
+    <section id="process" class="process-band" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-head-editorial">
+          <span class="section-kicker">05 // CREATIVE PROCESS</span>
+          <h2 id="process-heading" class="reveal-title">Five-Stage Execution.</h2>
+        </div>
+
+        <div class="process-wrap" id="process-timeline">
+          <div class="process-rail" aria-hidden="true">
+            <div class="process-rail-fill" id="process-progress-fill"></div>
+          </div>
+
+          <ol class="process-strip">
+            <li class="process-step">
+              <span class="step-num">01</span>
+              <h3>DISCOVER</h3>
+              <p>Understanding the idea and requirements.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-num">02</span>
+              <h3>DESIGN</h3>
+              <p>Building the visual and interaction direction.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-num">03</span>
+              <h3>DEVELOP</h3>
+              <p>Turning the design into a working product.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-num">04</span>
+              <h3>TEST</h3>
+              <p>Improving usability, reliability and performance.</p>
+            </li>
+            <li class="process-step">
+              <span class="step-num">05</span>
+              <h3>LAUNCH</h3>
+              <p>Delivering the final experience.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — STUDIO IDENTITY -->
     <section id="about" class="studio-identity" aria-labelledby="about-heading">
+      <div class="identity-watermark" aria-hidden="true">ASVIRO</div>
       <div class="container identity-grid">
         <div class="identity-copy">
-          <span class="section-kicker">03 // STUDIO IDENTITY</span>
+          <span class="section-kicker">06 // STUDIO PHILOSOPHY</span>
           <h2 id="about-heading" class="identity-headline reveal-title">
-            We build<br>
-            <span class="text-cyan">beyond</span><br>
-            ordinary.
+            WE DON&rsquo;T JUST BUILD WEBSITES.<br>
+            <span class="text-cyan">WE BUILD EXPERIENCES.</span>
           </h2>
           <p class="identity-lead">
-            Independent engineering craft — purposeful interfaces, zero bloat, built to perform on real screens.
+            Every interface is engineered with clear architecture, purposeful motion, and zero bloat — built to feel sharp, fast, and unforgettable on real devices.
           </p>
         </div>
 
@@ -781,83 +998,13 @@
       </div>
     </section>
 
-    <!-- SECTION 05 — UNCONVENTIONAL EDITORIAL SERVICES -->
-    <section id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-head-editorial">
-          <span class="section-kicker">04 // CAPABILITIES</span>
-          <h2 id="services-heading" class="reveal-title">What We Craft.</h2>
-        </div>
-
-        <ul class="services-editorial">
-          <li class="service-row">
-            <a href="#contact" class="service-row-link" data-select-service="Web Development" data-cursor="action">
-              <span class="service-num">01</span>
-              <span class="service-name">Web Development</span>
-              <span class="service-scope">High-speed architecture &amp; production sites</span>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="service-row">
-            <a href="#contact" class="service-row-link" data-select-service="Digital Product Design" data-cursor="action">
-              <span class="service-num">02</span>
-              <span class="service-name">Digital Product Design</span>
-              <span class="service-scope">Design systems, clarity &amp; user flows</span>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="service-row">
-            <a href="#contact" class="service-row-link" data-select-service="Interactive Experiences" data-cursor="action">
-              <span class="service-num">03</span>
-              <span class="service-name">Interactive Experiences</span>
-              <span class="service-scope">Motion, WebGL, STEM labs &amp; creative code</span>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-          <li class="service-row">
-            <a href="#contact" class="service-row-link" data-select-service="AI-Powered Applications" data-cursor="action">
-              <span class="service-num">04</span>
-              <span class="service-name">AI-Powered Applications</span>
-              <span class="service-scope">Scoped AI tutors, tools &amp; safe workflows</span>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- COMPACT ARCHITECTURAL PROCESS STRIP (Preserves #process & ScrollTrigger Line) -->
-    <section id="process" class="process-band" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-head-editorial">
-          <span class="section-kicker">05 // EXECUTION</span>
-          <h2 id="process-heading" class="reveal-title">Six-Stage Sequence.</h2>
-        </div>
-
-        <div class="process-wrap" id="process-timeline">
-          <div class="process-rail" aria-hidden="true">
-            <div class="process-rail-fill" id="process-progress-fill"></div>
-          </div>
-
-          <ol class="process-strip">
-            <li class="process-step"><span>01</span><h3>Discovery</h3></li>
-            <li class="process-step"><span>02</span><h3>Architecture</h3></li>
-            <li class="process-step"><span>03</span><h3>Design</h3></li>
-            <li class="process-step"><span>04</span><h3>Engineering</h3></li>
-            <li class="process-step"><span>05</span><h3>Verification</h3></li>
-            <li class="process-step"><span>06</span><h3>Deployment</h3></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 06 — EDITORIAL CONTACT (Preserves Web3Forms /api/contact Backend) -->
+    <!-- SECTION 07 — CONTACT EXPERIENCE (Preserves /api/contact Web3Forms Backend) -->
     <section id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid">
         <div class="contact-intro">
-          <span class="section-kicker">06 // INITIATE</span>
-          <h2 id="contact-heading" class="reveal-title">Start a Project.</h2>
-          <p class="contact-lead">Have an ambitious product or site in mind? Send the brief directly.</p>
+          <span class="section-kicker">07 // INITIATE</span>
+          <h2 id="contact-heading" class="reveal-title">HAVE AN IDEA?<br><span class="text-cyan">LET&rsquo;S MAKE IT REAL.</span></h2>
+          <p class="contact-lead">Every great digital experience starts with an idea.</p>
 
           <div class="direct-box">
             <a href="mailto:asvirostudio@gmail.com" class="email-address">asvirostudio@gmail.com</a>
@@ -886,8 +1033,8 @@
                 <option value="Web Development">Web Development</option>
                 <option value="Digital Product Design">Digital Product Design</option>
                 <option value="Interactive Experiences">Interactive Experiences</option>
-                <option value="AI-Powered Applications">AI-Powered Applications</option>
-                <option value="Educational Technology">Educational Technology</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Creative Technology">Creative Technology</option>
               </select>
             </div>
             <div class="field-group">
@@ -941,11 +1088,11 @@
           <h3 class="footer-heading">Live Systems</h3>
           <ul class="footer-links">
             <li><a href="/cbt/">ASVIRO CBT</a></li>
-            <li><a href="/practical-lab/">ASVIRO Practical Lab</a></li>
+            <li><a href="/practical-lab/">Practical Lab</a></li>
             <li><a href="/practical-lab/experiments/">STEM Experiments (95)</a></li>
-            <li><a href="/habit-tracker/">ASVIRO HabitTracker</a></li>
-            <li><a href="/ekagrata/">ASVIRO Ekagrata</a></li>
-            <li><a href="/winter-arc/">ASVIRO Winter Arc</a></li>
+            <li><a href="/habit-tracker/">HabitOS</a></li>
+            <li><a href="/ekagrata/">Ekagrata</a></li>
+            <li><a href="/winter-arc/">Winter Arc</a></li>
           </ul>
         </div>
 
@@ -953,9 +1100,10 @@
           <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-links">
             <li><a href="#projects">Work</a></li>
-            <li><a href="#about">Studio</a></li>
-            <li><a href="#services">Services</a></li>
+            <li><a href="#ecosystem">Ecosystem</a></li>
+            <li><a href="#services">Capabilities</a></li>
             <li><a href="#process">Process</a></li>
+            <li><a href="#about">Studio</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="mailto:asvirostudio@gmail.com">asvirostudio@gmail.com</a></li>
           </ul>
