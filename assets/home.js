@@ -1,5 +1,6 @@
 /* ==========================================================================
-   ASVIRO Studio — Visual-First Interactions, Isometric SVG Motion, GSAP & Three.js
+   ASVIRO Studio — Creative Motion System, Custom Cursor, Magnetic CTAs,
+   Isometric SVG Parallax/Pause, GSAP ScrollTrigger & Sculptural Three.js Hero
    ========================================================================== */
 
 (function () {
@@ -20,6 +21,7 @@
 
   var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   var reducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  var finePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches);
 
   if (!reducedMotion) {
     document.documentElement.classList.add('iso-js');
@@ -31,41 +33,20 @@
   var tsInput = byId('contact-ts');
   if (tsInput) tsInput.value = String(Date.now());
 
-  /* Pause all looping SVG animations whenever browser tab is hidden */
+  /* Pause all continuous animations when tab is hidden */
   document.addEventListener('visibilitychange', function () {
     document.documentElement.classList.toggle('is-page-hidden', document.hidden);
   });
 
   /* ========================================================================
-     1. Single Shared Product State (Synced Across Project Slides & Three.js)
-     ======================================================================== */
-
-  var PRODUCT_KEYS = ['cbt', 'lab', 'habit', 'ekagrata', 'winter'];
-  var state = {
-    selectedProduct: 'cbt',
-    listeners: []
-  };
-
-  function subscribeProduct(fn) {
-    state.listeners.push(fn);
-  }
-
-  function setSelectedProduct(key) {
-    if (PRODUCT_KEYS.indexOf(key) === -1 || state.selectedProduct === key) return;
-    state.selectedProduct = key;
-    state.listeners.forEach(function (fn) {
-      fn(key);
-    });
-  }
-
-  /* ========================================================================
-     2. Header Scroll State, GPU Progress Bar & Active Nav Highlight
+     1. Scroll Progress, Header State & Section Rail Indicator
      ======================================================================== */
 
   var progressBar = byId('scroll-progress');
   var siteHeader = byId('site-header');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-desktop .nav-link'));
-  var trackedSections = ['projects', 'services', 'process', 'about', 'contact']
+  var railItems = Array.prototype.slice.call(document.querySelectorAll('#section-rail .rail-item'));
+  var trackedSections = ['hero', 'projects', 'about', 'services', 'process', 'contact']
     .map(byId)
     .filter(Boolean);
 
@@ -84,19 +65,28 @@
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
-  if ('IntersectionObserver' in window && trackedSections.length && navLinks.length) {
+  if ('IntersectionObserver' in window && trackedSections.length) {
     var sectionObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var activeId = '#' + entry.target.id;
+        var id = entry.target.id;
+        var activeHref = '#' + id;
+
         navLinks.forEach(function (link) {
-          var isMatch = link.getAttribute('href') === activeId;
+          var isMatch = link.getAttribute('href') === activeHref;
           link.classList.toggle('is-active', isMatch);
           if (isMatch) link.setAttribute('aria-current', 'location');
           else link.removeAttribute('aria-current');
         });
+
+        railItems.forEach(function (item) {
+          var isMatch = item.getAttribute('data-section') === id;
+          item.classList.toggle('is-active', isMatch);
+          if (isMatch) item.setAttribute('aria-current', 'location');
+          else item.removeAttribute('aria-current');
+        });
       });
-    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+    }, { rootMargin: '-32% 0px -52% 0px', threshold: 0 });
 
     trackedSections.forEach(function (sec) {
       sectionObserver.observe(sec);
@@ -104,7 +94,7 @@
   }
 
   /* ========================================================================
-     3. Mobile Navigation Drawer
+     2. Mobile Navigation Drawer
      ======================================================================== */
 
   var menuToggle = byId('mobile-menu-toggle');
@@ -122,7 +112,7 @@
     if (menuIcon) {
       menuIcon.innerHTML = open
         ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
-        : '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+        : '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/>';
     }
   }
 
@@ -140,99 +130,147 @@
   });
 
   /* ========================================================================
-     4. Project Slides: Swipe Dots, Draw-In, Off-Screen Pause & Desktop 3D Tilt
+     3. Custom Desktop Cursor & Magnetic CTA Buttons
      ======================================================================== */
 
-  var deck = byId('projects-list');
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.project-slide'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('#projects-dots .deck-dot'));
+  if (finePointer && !reducedMotion) {
+    var cursorWrap = byId('studio-cursor');
+    var cursorDot = byId('cursor-dot');
+    var cursorRing = byId('cursor-ring');
 
-  function syncDots(activeKey) {
-    var activeIdx = Math.max(0, PRODUCT_KEYS.indexOf(activeKey));
-    dots.forEach(function (dot, idx) {
-      var isCurrent = idx === activeIdx;
-      dot.classList.toggle('is-active', isCurrent);
-      dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-    });
-  }
+    if (cursorWrap && cursorDot && cursorRing) {
+      document.documentElement.classList.add('has-custom-cursor');
+      var cx = -100;
+      var cy = -100;
+      var rx = -100;
+      var ry = -100;
+      var cursorActive = false;
+      var cursorRaf = null;
 
-  subscribeProduct(syncDots);
-
-  dots.forEach(function (dot) {
-    dot.addEventListener('click', function () {
-      var idx = Number(dot.getAttribute('data-slide-index')) || 0;
-      var targetSlide = slides[idx];
-      if (targetSlide && deck) {
-        targetSlide.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-        setSelectedProduct(PRODUCT_KEYS[idx]);
-      }
-    });
-  });
-
-  /* Active product sync + pause off-screen SVG animations + trigger draw-in */
-  if ('IntersectionObserver' in window && slides.length) {
-    var slideVisObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var slide = entry.target;
-        var visible = entry.isIntersecting;
-        slide.classList.toggle('is-inview', visible);
-        if (visible) {
-          slide.classList.add('is-drawn');
+      function renderCursor() {
+        rx += (cx - rx) * 0.18;
+        ry += (cy - ry) * 0.18;
+        cursorDot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+        cursorRing.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+        if (Math.abs(cx - rx) > 0.2 || Math.abs(cy - ry) > 0.2) {
+          cursorRaf = requestAnimationFrame(renderCursor);
+        } else {
+          cursorRaf = null;
         }
-        if (visible && entry.intersectionRatio >= 0.45) {
-          var key = slide.getAttribute('data-product-key');
-          if (key) setSelectedProduct(key);
+      }
+
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        cx = e.clientX;
+        cy = e.clientY;
+        if (!cursorActive) {
+          cursorActive = true;
+          rx = cx;
+          ry = cy;
+          cursorWrap.classList.add('is-visible');
+        }
+        if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', function () {
+        cursorActive = false;
+        cursorWrap.classList.remove('is-visible', 'is-action', 'is-view');
+      });
+
+      document.querySelectorAll('[data-cursor]').forEach(function (el) {
+        var mode = el.getAttribute('data-cursor');
+        el.addEventListener('pointerenter', function () {
+          cursorWrap.classList.toggle('is-action', mode === 'action');
+          cursorWrap.classList.toggle('is-view', mode === 'view');
+        });
+        el.addEventListener('pointerleave', function () {
+          cursorWrap.classList.remove('is-action', 'is-view');
+        });
+      });
+    }
+
+    /* Magnetic CTA Pull */
+    document.querySelectorAll('.is-magnetic').forEach(function (btn) {
+      var magRaf = null;
+      var mx = 0;
+      var my = 0;
+
+      btn.addEventListener('pointermove', function (e) {
+        var rect = btn.getBoundingClientRect();
+        mx = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+        my = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        if (!magRaf) {
+          magRaf = requestAnimationFrame(function () {
+            magRaf = null;
+            btn.style.transform = 'translate3d(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
+          });
         }
       });
-    }, { threshold: [0.08, 0.45] });
 
-    slides.forEach(function (slide) {
-      slideVisObserver.observe(slide);
-    });
-  } else {
-    slides.forEach(function (slide) {
-      slide.classList.add('is-inview', 'is-drawn');
+      btn.addEventListener('pointerleave', function () {
+        btn.style.transform = '';
+      });
     });
   }
 
-  /* Desktop-only layered parallax and 3D tilt (fine pointer + >= 900px + no reduced motion) */
-  var desktopTiltQuery = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 900px)');
+  /* ========================================================================
+     4. Project Showcases & Studio Geometry: Off-Screen Pause, Draw-In & Tilt
+     ======================================================================== */
 
-  if (!reducedMotion && desktopTiltQuery && desktopTiltQuery.matches) {
-    slides.forEach(function (slide) {
-      var stage = slide.querySelector('.iso-stage');
+  var showcases = Array.prototype.slice.call(document.querySelectorAll('.project-showcase'));
+  var identityVisual = byId('identity-visual');
+
+  if ('IntersectionObserver' in window) {
+    var visualObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        var visible = entry.isIntersecting;
+        el.classList.toggle('is-inview', visible);
+        if (visible) el.classList.add('is-drawn');
+      });
+    }, { threshold: 0.12 });
+
+    showcases.forEach(function (card) { visualObserver.observe(card); });
+    if (identityVisual) visualObserver.observe(identityVisual);
+  } else {
+    showcases.forEach(function (card) { card.classList.add('is-inview', 'is-drawn'); });
+    if (identityVisual) identityVisual.classList.add('is-inview');
+  }
+
+  var desktopQuery = window.matchMedia && window.matchMedia('(pointer: fine) and (min-width: 900px)');
+  if (!reducedMotion && desktopQuery && desktopQuery.matches) {
+    showcases.forEach(function (card) {
+      var stage = card.querySelector('.iso-stage');
       if (!stage) return;
       var rafPending = false;
-      var targetX = 0;
-      var targetY = 0;
+      var tx = 0;
+      var ty = 0;
 
       function applyTilt() {
         rafPending = false;
-        stage.style.setProperty('--tilt-x', (targetX * 6).toFixed(2) + 'deg');
-        stage.style.setProperty('--tilt-y', (-targetY * 5).toFixed(2) + 'deg');
-        stage.style.setProperty('--px', (targetX * 9).toFixed(2) + 'px');
-        stage.style.setProperty('--py', (targetY * 7).toFixed(2) + 'px');
+        stage.style.setProperty('--tilt-x', (tx * 6).toFixed(2) + 'deg');
+        stage.style.setProperty('--tilt-y', (-ty * 5).toFixed(2) + 'deg');
+        stage.style.setProperty('--px', (tx * 10).toFixed(2) + 'px');
+        stage.style.setProperty('--py', (ty * 8).toFixed(2) + 'px');
       }
 
-      slide.addEventListener('pointerenter', function () {
+      stage.addEventListener('pointerenter', function () {
         stage.classList.add('is-tilting');
       });
 
-      slide.addEventListener('pointermove', function (e) {
+      stage.addEventListener('pointermove', function (e) {
         var rect = stage.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        targetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-        targetY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+        tx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+        ty = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
         if (!rafPending) {
           rafPending = true;
           requestAnimationFrame(applyTilt);
         }
       });
 
-      slide.addEventListener('pointerleave', function () {
+      stage.addEventListener('pointerleave', function () {
         stage.classList.remove('is-tilting');
-        targetX = 0;
-        targetY = 0;
         stage.style.setProperty('--tilt-x', '0deg');
         stage.style.setProperty('--tilt-y', '0deg');
         stage.style.setProperty('--px', '0px');
@@ -363,7 +401,7 @@
       var payload = {
         name: (byId('contact-name').value || '').trim(),
         email: (byId('contact-email').value || '').trim(),
-        project_type: (byId('contact-service').value || 'General Enquiry').trim(),
+        project_type: (byId('contact-service').value || 'Web Development').trim(),
         subject: (byId('contact-subject').value || '').trim(),
         message: (byId('contact-message').value || '').trim(),
         botcheck: (byId('contact-website').value || '').trim()
@@ -403,7 +441,7 @@
   }
 
   /* ========================================================================
-     7. Pinned GSAP ScrollTrigger (Transform & Opacity Only, Safe on CDN Fail)
+     7. GSAP + ScrollTrigger Motion Choreography (Safe if CDN Fails)
      ======================================================================== */
 
   function initGSAP() {
@@ -415,15 +453,46 @@
     var mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      gsap.from('.hero-entrance', {
-        y: 22,
+      /* Page-load hero wordmark character stagger + line-mask reveal */
+      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.wordmark-char', {
+        yPercent: 110,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power2.out',
+        duration: 0.72,
+        stagger: 0.045,
         clearProps: 'transform,opacity'
+      })
+      .from('.line-inner', {
+        yPercent: 100,
+        duration: 0.65,
+        stagger: 0.1,
+        clearProps: 'transform'
+      }, '-=0.45')
+      .from('.hero-entrance', {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.07,
+        clearProps: 'transform,opacity'
+      }, '-=0.45');
+
+      /* Section headline reveals */
+      gsap.utils.toArray('.reveal-title').forEach(function (title) {
+        gsap.from(title, {
+          y: 28,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: title,
+            start: 'top 86%',
+            once: true
+          }
+        });
       });
 
+      /* Process progress rail */
       var progressFill = byId('process-progress-fill');
       var processTimeline = byId('process-timeline');
       if (progressFill && processTimeline) {
@@ -432,35 +501,56 @@
           ease: 'none',
           scrollTrigger: {
             trigger: processTimeline,
-            start: 'top 80%',
-            end: 'bottom 60%',
+            start: 'top 82%',
+            end: 'bottom 65%',
             scrub: 0.3
           }
         });
       }
     });
 
+    /* Desktop-only alternating left/right editorial project entrances */
     mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
-      slides.forEach(function (slide, idx) {
-        var nextSlide = slides[idx + 1];
-        if (!nextSlide) return;
-        gsap.to(slide, {
-          scale: 0.96,
-          opacity: 0.85,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: nextSlide,
-            start: 'top 85%',
-            end: 'top 25%',
-            scrub: 0.3
-          }
-        });
+      showcases.forEach(function (item) {
+        var fromLeft = item.classList.contains('layout-left');
+        var visual = item.querySelector('.project-visual');
+        var meta = item.querySelector('.project-meta');
+
+        if (visual) {
+          gsap.from(visual, {
+            x: fromLeft ? -48 : 48,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 82%',
+              once: true
+            }
+          });
+        }
+        if (meta) {
+          gsap.from(meta, {
+            x: fromLeft ? 32 : -32,
+            opacity: 0,
+            duration: 0.8,
+            delay: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 82%',
+              once: true
+            }
+          });
+        }
       });
     });
   }
 
   /* ========================================================================
-     8. Lightweight Three.js Hero (5 Connected Product Nodes, Lazy-Loaded)
+     8. Sculptural Geometric 3D Hero (Lazy-Loaded Three.js + Static Fallback)
      ======================================================================== */
 
   function shouldEnableWebGL() {
@@ -490,56 +580,56 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
-    camera.position.z = 5.6;
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+    camera.position.z = 6.2;
 
-    var group = new THREE.Group();
-    scene.add(group);
+    var sculpture = new THREE.Group();
+    scene.add(sculpture);
 
-    var coords = [
-      [1.2, 1.0, 0.1],
-      [2.6, 0.5, -0.2],
-      [2.2, -0.9, 0.2],
-      [0.6, -1.1, 0.1],
-      [0.2, 0.2, -0.2]
-    ];
-    var nodeColors = [0x3B82F6, 0x10B981, 0xF59E0B, 0x8B5CF6, 0xF43F5E];
-    var nodeGeo = new THREE.SphereGeometry(0.14, 16, 16);
-    var nodes = {};
-    var points = [];
+    /* Outer faceted wireframe icosahedron (electric blue / cyan) */
+    var outerGeo = new THREE.IcosahedronGeometry(1.75, 1);
+    var outerEdges = new THREE.EdgesGeometry(outerGeo);
+    var outerLines = new THREE.LineSegments(
+      outerEdges,
+      new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.42 })
+    );
+    sculpture.add(outerLines);
 
-    PRODUCT_KEYS.forEach(function (key, i) {
-      var mat = new THREE.MeshBasicMaterial({ color: nodeColors[i] });
-      var mesh = new THREE.Mesh(nodeGeo, mat);
-      mesh.position.set(coords[i][0], coords[i][1], coords[i][2]);
-      group.add(mesh);
-      nodes[key] = mesh;
-      points.push(mesh.position.clone());
-    });
+    /* Inner geometric octahedron core (controlled violet) */
+    var innerGeo = new THREE.OctahedronGeometry(0.92, 0);
+    var innerEdges = new THREE.EdgesGeometry(innerGeo);
+    var innerLines = new THREE.LineSegments(
+      innerEdges,
+      new THREE.LineBasicMaterial({ color: 0x8B5CF6, transparent: true, opacity: 0.72 })
+    );
+    sculpture.add(innerLines);
 
-    var edgePairs = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 3], [1, 4]];
-    var linePositions = [];
-    edgePairs.forEach(function (pair) {
-      var a = points[pair[0]];
-      var b = points[pair[1]];
-      linePositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
-    });
+    /* Architectural orbital ring */
+    var ringGeo = new THREE.RingGeometry(2.25, 2.275, 72);
+    var ringMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, side: THREE.DoubleSide, transparent: true, opacity: 0.35 });
+    var orbitRing = new THREE.Mesh(ringGeo, ringMat);
+    orbitRing.rotation.x = Math.PI * 0.36;
+    orbitRing.rotation.y = Math.PI * 0.14;
+    sculpture.add(orbitRing);
 
-    var lineGeo = new THREE.BufferGeometry();
-    lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-    var lineMat = new THREE.LineBasicMaterial({ color: 0x818CF8, transparent: true, opacity: 0.28 });
-    group.add(new THREE.LineSegments(lineGeo, lineMat));
-
-    function syncActiveNode(activeKey) {
-      PRODUCT_KEYS.forEach(function (key) {
-        var mesh = nodes[key];
-        if (!mesh) return;
-        mesh.userData.targetScale = key === activeKey ? 1.6 : 0.9;
-      });
+    /* 5 orbital product nodes */
+    var nodeGeo = new THREE.SphereGeometry(0.065, 12, 12);
+    var nodeMat = new THREE.MeshBasicMaterial({ color: 0x67E8F9 });
+    for (var i = 0; i < 5; i++) {
+      var angle = (i / 5) * Math.PI * 2;
+      var node = new THREE.Mesh(nodeGeo, nodeMat);
+      node.position.set(Math.cos(angle) * 2.26, Math.sin(angle) * 2.26, 0);
+      orbitRing.add(node);
     }
 
-    subscribeProduct(syncActiveNode);
-    syncActiveNode(state.selectedProduct);
+    var mouseX = 0;
+    var mouseY = 0;
+    if (finePointer) {
+      window.addEventListener('pointermove', function (e) {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.35;
+      }, { passive: true });
+    }
 
     function resize() {
       var w = backdrop.clientWidth || 320;
@@ -547,6 +637,9 @@
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      sculpture.position.x = w >= 900 ? 1.55 : 0;
+      sculpture.position.y = w >= 900 ? 0.1 : -0.25;
+      sculpture.scale.setScalar(w >= 900 ? 1 : 0.72);
     }
     resize();
     window.addEventListener('resize', resize);
@@ -559,15 +652,14 @@
         rafId = null;
         return;
       }
-      group.rotation.y += 0.002;
-      group.rotation.x = Math.sin(Date.now() * 0.0004) * 0.07;
+      outerLines.rotation.y += 0.0022;
+      outerLines.rotation.x += 0.0009;
+      innerLines.rotation.y -= 0.0038;
+      innerLines.rotation.z += 0.0018;
+      orbitRing.rotation.z += 0.0014;
 
-      PRODUCT_KEYS.forEach(function (key) {
-        var mesh = nodes[key];
-        var target = mesh.userData.targetScale || 1;
-        var next = mesh.scale.x + (target - mesh.scale.x) * 0.1;
-        mesh.scale.set(next, next, next);
-      });
+      sculpture.rotation.y += (mouseX - sculpture.rotation.y) * 0.05;
+      sculpture.rotation.x += (mouseY - sculpture.rotation.x) * 0.05;
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
@@ -602,7 +694,7 @@
       scheduleThree(function () {
         import('https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.min.js')
           .then(mountThreeScene)
-          .catch(function () { /* Static CSS fallback stays active */ });
+          .catch(function () { /* Static geometric SVG fallback stays active */ });
       });
     }, { once: true });
   }
